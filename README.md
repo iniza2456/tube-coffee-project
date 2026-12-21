@@ -91,3 +91,5 @@ Open a pull request into **main**. In the description, list the pages you change
 
 In one browser profile, edit a product as staff, customize it as a customer, add it to the cart, apply **WELCOME10**, complete a demo payment, and update the order status as staff. Repeat at a mobile width and refresh to check that the data persists. GitHub shares the code. Sample products and coupons start from the same defaults on each machine, while orders and edits stay in the browser that created them.
 
+
+hehe
