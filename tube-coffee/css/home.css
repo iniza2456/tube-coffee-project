@@ -24,6 +24,7 @@ body[data-page="index"] .site-header {
 body[data-page="index"] .header-content {
   display: flex;
   align-items: center;
+  
 }
 
 body[data-page="index"] .site-nav {
@@ -205,12 +206,18 @@ body[data-page="index"] .starter-panel .starter-links li:last-child a:hover {
   overflow: hidden;
   background-color: #f7f3eb;
   margin-bottom: 16px;
+  display: flex;             /* Centers the cup inside the frame */
+  align-items: center;
+  justify-content: center;
+  padding: 12px;             /* Gives the cup a little breathing room */
+  box-sizing: border-box;
 }
 
 .drink-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;       /* Shows the full cup instead of cropping it */
+  mix-blend-mode: multiply;  /* Blends pure white image backgrounds into #f7f3eb */
   display: block;
 }
 
