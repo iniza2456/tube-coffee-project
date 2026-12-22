@@ -6,30 +6,30 @@ const prefix = "tube-coffee:";
 const defaults = {
   products: [
     {
-      id: "palm-sugar-latte",
-      name: "Palm Sugar Latte",
-      description: "Palm sugar, espresso and fresh milk.",
+      id: "wildberry-raspberry-tea",
+      name: "Wildberry Raspberry Tea",
+      description: "Wildberry Raspberry Tea, Raspberry Tea.",
+      category: "Matcha",
+      priceCents: 250,
+      image: "../assets/Wildberry-Raspberry-Tea.jpeg",
+      active: true
+    },
+    {
+      id: "fresh-passion-cream",
+      name: "Fresh Passion Cream",
+      description: "Fresh Passion Cream.",
       category: "coffee",
-      priceCents: 350,
-      image: "",
+      priceCents: 250,
+      image: "../assets/Fresh-Passion-Cream.jpeg",
       active: true
     },
     {
-      id: "iced-matcha-latte",
-      name: "Iced Matcha Latte",
-      description: "Matcha with creamy milk.",
-      category: "matcha",
-      priceCents: 375,
-      image: "",
-      active: true
-    },
-    {
-      id: "strawberry-milk",
-      name: "Strawberry Milk",
-      description: "Strawberry purée with fresh milk.",
-      category: "non-coffee",
-      priceCents: 325,
-      image: "",
+      id: "iced-thnol-coffee",
+      name: "Iced Thnol Coffee",
+      description: "Iced Thnol Coffee.",
+      category: "coffee",
+      priceCents: 250,
+      image: "../assets/Iced-Thnol-Coffee.jpeg",
       active: true
     }
   ],

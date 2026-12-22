@@ -3,42 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore coffee, matcha, tea, juice, and frappes at TUBE Coffee.">
   <title>Menu | TUBE Coffee</title>
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/products.css">
   <script type="module" src="../../js/products.js"></script>
 </head>
-<body data-page="menu">
+<body class="menu-page" data-page="menu">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-content">
-      <a class="site-name" href="../index.html">TUBE Coffee</a>
+      <a class="site-name" href="../index.html">TUBE COFFEE</a>
       <nav class="site-nav" aria-label="Customer navigation">
         <a href="../index.html">Home</a>
+        <a href="../index.html#newDrinks">New Drinks</a>
         <a href="menu.html" aria-current="page">Menu</a>
-        <a href="offers.html">Offers</a>
-        <a href="cart.html">Bag</a>
+        <a href="offers.html">Coupons</a>
+        <a class="nav-cart" href="cart.html">Cart · <span id="cartCount">0</span></a>
       </nav>
     </div>
   </header>
 
-  <main class="container page" id="main">
-    <h1>Menu</h1>
-    <!-- Member 2. Render active drinks from storage. Add search and filters. -->
-    <section class="starter-panel" aria-label="Starter content">
-      <p>Render active drinks from storage. Add search and filters.</p>
-      <nav aria-label="Related starter pages">
-        <ul class="starter-links">
-          <li><a href="drink.html">Customize a drink</a></li>
-          <li><a href="cart.html">Your bag</a></li>
-        </ul>
-      </nav>
-    </section>
+  <main class="container page menu-page" id="main">
+    <header class="menu-intro">
+      <p class="products-eyebrow">MADE FRESH AT TUBE</p>
+      <h1>Find your favorite</h1>
+      <p>From Cambodian-style coffee to fruity teas, there’s a cup for every mood.</p>
+    </header>
+
+    <form class="menu-search" role="search" onsubmit="return false">
+      <label class="visually-hidden" for="drinkSearch">Search drinks</label>
+      <input id="drinkSearch" type="search" placeholder="Search drinks..." autocomplete="off">
+    </form>
+
+    <nav class="menu-filters" id="menuFilters" aria-label="Filter drinks by category"></nav>
+    <p class="menu-result-count" id="menuResultCount" aria-live="polite"></p>
+    <div class="menu-groups" id="menuGroups" aria-live="polite"></div>
+    <p class="menu-empty" id="menuEmpty" hidden>No drinks match your search. Try another name or category.</p>
   </main>
 
+  <!-- Site Footer & Staff Demo Link -->
   <footer class="container site-footer">
-    <a href="../../admin/html/login.html">Staff demo</a>
+    <div class="logo">
+      <h2>TUBE COFFEE</h2>
+      <p>A little joy in every cup.</p>
+    </div>
+
+    <div class="footer-right">
+      <nav class="navigation" aria-label="Footer navigation">
+        <a href="../index.html">Explore</a>
+        <a href="menu.html">Menu</a>
+        <a href="offers.html">Coupons</a>
+        <a href="cart.html">Your cart</a>
+      </nav>
+
+      <div class="footer-note">
+        <span>Please support us</span>
+        <span>·</span>
+        <a href="../admin/html/login.html" class="staff-link">Staff demo</a>
+      </div>
+    </div>
   </footer>
+
 </body>
 </html>
-

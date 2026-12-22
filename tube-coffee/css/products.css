@@ -1,2 +1,693 @@
-/* Member 2 owns styles for storefront menu, drink customization, and staff product management. */
+/* Customer menu and drink pages. Keep these rules scoped so the staff pages are unaffected. */
+/* Spacing and text sizes use px, converted from rem at 1rem = 16px. */
+/* Store the colors used across the menu and drink pages. */
+.menu-page,
+.drink-page {
+  --products-cream: #fff8ed;
+  --products-yellow: #ffd400;
+  --products-green: #e0edbd;
+  --products-pink: #f9d7e2;
+  --products-muted: #766f66;
+}
 
+/* Add flexible top spacing to both customer pages. */
+.menu-page .page,
+.drink-page .page {
+  padding-top: clamp(24px, 4vw, 56px);
+}
+
+/* Leave space between the menu title and the search field. */
+.menu-page .menu-intro {
+  margin-bottom: 20px;
+}
+
+/* Style the small uppercase label above each page heading. */
+.menu-page .products-eyebrow,
+.drink-page .products-eyebrow {
+  margin: 0 0 5.6px;
+  color: #6b5a2e;
+  font-size: 11.52px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+/* Set the size and spacing of the menu page title. */
+.menu-page .menu-intro h1 {
+  margin-bottom: 4px;
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -0.045em;
+}
+
+/* Keep the subtitle close to the menu heading. */
+.menu-page .menu-intro > p:last-child {
+  margin: 0;
+  color: var(--products-muted);
+}
+
+/* Space the search form above the category links. */
+.menu-page .menu-search {
+  margin-block: 24px 13.6px;
+}
+
+/* Make the search input easy to tap and read. */
+.menu-page .menu-search input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--color-border);
+  border-radius: 12.8px;
+  background: var(--color-surface);
+  padding: 12px 16px;
+  color: var(--color-text);
+  font: inherit;
+}
+
+/* Lay out category links in a row that can scroll on small screens. */
+.menu-page .menu-filters {
+  display: flex;
+  gap: 8.8px;
+  overflow-x: auto;
+  padding: 3.2px 2.4px 12.8px;
+  scrollbar-width: thin;
+}
+
+/* Style each category link like a rounded pill. */
+.menu-page .filter-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-height: 40px;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: white;
+  padding: 8.8px 16px;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 13.76px;
+  text-decoration: none;
+}
+
+/* Highlight the current category link and links under the pointer. */
+.menu-page .filter-pill:hover,
+.menu-page .filter-pill.is-active {
+  background: var(--products-yellow);
+}
+
+/* Show the number of drinks matching the search. */
+.menu-page .menu-result-count {
+  min-height: 22.4px;
+  margin: 2.4px 0 8px;
+  color: var(--products-muted);
+  font-size: 13.6px;
+}
+
+/* Separate category sections and leave room for in-page scrolling. */
+.menu-page .product-group {
+  margin-block: 19.2px 32px;
+  scroll-margin-top: 16px;
+}
+
+/* Give each category heading its colored bar. */
+.menu-page .product-group h2 {
+  margin: 0 0 12.8px;
+  border-radius: 9.6px;
+  background: var(--products-green);
+  padding: 10.4px 14.4px;
+  font-size: clamp(16.8px, 2vw, 22.4px);
+  line-height: 1.3;
+}
+
+/* Arrange drink cards in three columns on wide screens. */
+.menu-page .product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Set the drink card surface, border, and hover animation. */
+.menu-page .product-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+/* Lift the card slightly when it is hovered. */
+.menu-page .product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8.8px 24px rgb(54 40 20 / 9%);
+}
+
+/* Keep the product photo area square and clip overflow. */
+.menu-page .product-card-image {
+  display: grid;
+  width: 100%;
+  flex: 0 0 auto;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f1eadf;
+  place-items: center;
+  text-decoration: none;
+}
+
+/* Show the complete drink photo without cropping it. */
+.menu-page .product-card-image img {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  object-fit: contain;
+}
+
+/* Show a soft placeholder when a product has no image. */
+.menu-page .product-image-placeholder,
+.drink-page .product-image-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 128px;
+  background: linear-gradient(145deg, #f6eee2, #e6dac7);
+  color: #89785e;
+  font-size: 12.48px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  place-items: center;
+}
+
+/* Stack the name, price, and actions inside each card. */
+.menu-page .product-card-body {
+  display: flex;
+  width: 100%;
+  flex: 1 0 auto;
+  min-height: 115.2px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12.8px 14.4px 14.4px;
+}
+
+/* Mark featured drinks with a small signature badge. */
+.menu-page .product-badge {
+  display: inline-block;
+  margin-bottom: 4.48px;
+  border-radius: 999px;
+  background: var(--products-pink);
+  padding: 2.4px 8px;
+  font-size: 9.92px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+/* Style product names and their detail links. */
+.menu-page .product-card h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.menu-page .product-card h3 a {
+  text-decoration: none;
+}
+
+/* Emphasize the drink price below its name. */
+.menu-page .product-price {
+  margin: 4.8px 0 0;
+  font-weight: 750;
+}
+
+/* Make any extra price note smaller and muted. */
+.menu-page .product-price span {
+  color: var(--products-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Keep the details link and add button apart in the card footer. */
+.menu-page .product-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Set the size of the product details link. */
+.menu-page .product-details-link {
+  font-size: 13.12px;
+}
+
+/* Share the yellow pill button style between menu and drink pages. */
+.menu-page .button,
+.drink-page .button {
+  display: inline-flex;
+  min-height: 43.2px;
+  align-items: center;
+  justify-content: center;
+  gap: 11.2px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--products-yellow, #ffd400);
+  padding: 11.2px 18.4px;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 750;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Slightly darken a button while it is hovered. */
+.menu-page .button:hover,
+.drink-page .button:hover {
+  filter: brightness(0.96);
+}
+
+/* Make add-to-cart buttons compact inside menu cards. */
+.menu-page .button-small {
+  min-height: 36px;
+  padding: 8px 12.8px;
+  font-size: 12.48px;
+  white-space: nowrap;
+}
+
+/* Show a green confirmation state after adding a drink. */
+.menu-page .button.is-added {
+  background: var(--products-green);
+}
+
+/* Style the message shown when a search has no matches. */
+.menu-page .menu-empty {
+  border: 1px dashed var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  padding: 24px;
+  text-align: center;
+}
+
+/* Arrange the Home, Menu, and drink breadcrumb links. */
+.drink-page .drink-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8.8px;
+  margin: 0 0 24px;
+  color: var(--products-muted);
+  font-size: 13.6px;
+}
+
+/* Keep breadcrumb links readable against the page background. */
+.drink-page .drink-breadcrumb a {
+  color: var(--color-text);
+}
+
+/* Place the large product photo beside its customization form. */
+.drink-page .drink-details {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 80px);
+}
+
+/* Size and round the main product photo. */
+.drink-page .drink-photo {
+  position: sticky;
+  top: 20px;
+  overflow: hidden;
+  border-radius: 17.6px;
+  background: #f1eadf;
+  aspect-ratio: 1 / 1.05;
+}
+
+/* Display the full drink photo inside the main image area. */
+.drink-page .drink-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  object-fit: contain;
+}
+
+/* Set the drink name heading size. */
+.drink-page .drink-config h1 {
+  margin: 0 0 8px;
+  font-size: clamp(28.8px, 4vw, 43.2px);
+  letter-spacing: -0.04em;
+}
+
+/* Limit the description line length for easier reading. */
+.drink-page .drink-description {
+  max-width: 672px;
+  margin: 0;
+  color: var(--products-muted);
+}
+
+/* Emphasize the drink price. */
+.drink-page .drink-price {
+  margin: 16px 0 22.4px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+/* Reset fieldset borders and space each customization group. */
+.drink-page .option-group {
+  min-width: 0;
+  margin: 17.6px 0;
+  border: 0;
+  padding: 0;
+}
+
+/* Make option labels easy to distinguish from their choices. */
+.drink-page .option-group legend,
+.drink-page .quantity-control > label {
+  margin-bottom: 8.8px;
+  font-weight: 750;
+}
+
+/* Lay option pills out and let them wrap when needed. */
+.drink-page .option-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Make each option pill clickable. */
+.drink-page .option-pill {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Hide the radio input while keeping it available to keyboard users. */
+.drink-page .option-pill input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Draw the visible pill around each radio option. */
+.drink-page .option-pill span {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  padding: 8.8px 16px;
+  font-size: 14.08px;
+}
+
+/* Highlight the selected radio option. */
+.drink-page .option-pill input:checked + span {
+  border-color: var(--products-yellow);
+  background: var(--products-yellow);
+}
+
+/* Show keyboard focus on the visible option pill. */
+.drink-page .option-pill input:focus-visible + span {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* Add space before the large-size price increase. */
+.drink-page .option-pill small {
+  margin-left: 4px;
+}
+
+/* Stack the quantity label and stepper. */
+.drink-page .quantity-control {
+  display: grid;
+  justify-items: start;
+  gap: 7.2px;
+  margin-block: 19.2px;
+}
+
+/* Draw the quantity stepper container. */
+.drink-page .quantity-stepper {
+  display: inline-flex;
+  min-height: 43.2px;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+/* Size the plus and minus controls. */
+.drink-page .quantity-stepper button {
+  width: 43.2px;
+  height: 43.2px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 19.2px;
+  cursor: pointer;
+}
+
+/* Center the editable quantity value. */
+.drink-page .quantity-stepper input {
+  width: 44.8px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: center;
+  appearance: textfield;
+}
+
+/* Hide browser number arrows so the custom stepper is clear. */
+.drink-page .quantity-stepper input::-webkit-inner-spin-button,
+.drink-page .quantity-stepper input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+/* Make the main add-to-cart action span the form width. */
+.drink-page .drink-add-button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 5.6px;
+}
+
+/* Push the total price to the far end of the button. */
+.drink-page .drink-add-button strong {
+  margin-left: auto;
+}
+
+/* Reserve space for the added-to-cart confirmation. */
+.drink-page .drink-feedback {
+  min-height: 24px;
+  margin: 9.6px 0 0;
+  color: #426428;
+  font-size: 14.4px;
+}
+
+/* Style the message shown when a drink ID is missing or invalid. */
+.drink-page .drink-not-found {
+  max-width: 672px;
+  margin: 32px auto;
+  border-radius: 16px;
+  background: var(--color-surface);
+  padding: clamp(24px, 5vw, 48px);
+  text-align: center;
+}
+
+/* Keep the not-found heading close to its label. */
+.drink-page .drink-not-found h1 {
+  margin-block: 6.4px;
+}
+
+/* Arrange footer content on both customer pages. */
+.menu-page .products-footer,
+.drink-page .products-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Give the cart link its yellow pill appearance. */
+.menu-page .site-nav .nav-cart,
+.drink-page .site-nav .nav-cart {
+  border-radius: 999px;
+  background: var(--products-yellow);
+  padding-inline: 16px;
+  text-decoration: none;
+}
+
+/* Stretch the dark footer background across the screen. */
+.menu-page .site-footer.products-footer,
+.drink-page .site-footer.products-footer {
+  width: 100%;
+  max-width: none;
+  min-height: 144px;
+  align-items: center;
+  margin: 32px 0 0;
+  border: 0;
+  border-radius: 2.4px;
+  background: #222;
+  padding: clamp(24px, 4vw, 48px) max(24px, calc((100% - var(--content-width)) / 2 + 16px));
+  color: #fff;
+}
+
+/* Style the TUBE Coffee name in the footer. */
+.products-footer-brand h2 {
+  margin: 0 0 4px;
+  color: #fff;
+  font-size: 16px;
+}
+
+/* Style the short footer tagline and note. */
+.products-footer-brand p,
+.products-footer-note {
+  margin: 0;
+  color: #b7b7b7;
+  font-size: 12px;
+}
+
+/* Align footer navigation and note on the right. */
+.products-footer-right {
+  display: grid;
+  justify-items: end;
+  gap: 11.2px;
+}
+
+/* Lay footer links out in a row. */
+.products-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+/* Set footer link color and text styling. */
+.products-footer-nav a,
+.products-footer-note a {
+  color: #f0f0f0;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+/* Highlight footer links on hover. */
+.products-footer-nav a:hover,
+.products-footer-note a:hover {
+  color: var(--products-yellow);
+}
+
+/* Hide labels visually while keeping them available to screen readers. */
+.menu-page .visually-hidden,
+.drink-page .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 760px) {
+  /* Align footer content to the left on tablet and phone screens. */
+  .menu-page .products-footer-right,
+  .drink-page .products-footer-right {
+    justify-items: start;
+  }
+
+  /* Keep footer links aligned with the footer text on narrow screens. */
+  .menu-page .products-footer-nav,
+  .drink-page .products-footer-nav {
+    justify-content: flex-start;
+  }
+
+  /* Reduce the menu grid to two cards per row on tablet screens. */
+  .menu-page .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Stack drink details below the photo on narrower screens. */
+  .drink-page .drink-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  /* Remove sticky positioning and resize the photo on narrow screens. */
+  .drink-page .drink-photo {
+    position: static;
+    width: min(100%, 544px);
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Show one menu card per row on phone screens. */
+  .menu-page .product-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Split phone cards into a photo column and a text column. */
+  .menu-page .product-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  /* Keep the square product photo on the left. */
+  .menu-page .product-card-image {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    align-self: start;
+  }
+
+  /* Extend the text panel over the photo's empty right edge, like the reference. */
+  .menu-page .product-card-body {
+    position: relative;
+    z-index: 1;
+    /* width: calc(100% + 60px);
+    margin-left: -60px; */
+    min-width: 0;
+    min-height: 131.2px;
+    flex: initial;
+    background: transparent;
+    padding: 10.4px;
+  }
+
+  /* Slightly reduce product name size on phones. */
+  .menu-page .product-card h3 {
+    font-size: 15.2px;
+  }
+
+  /* Keep card actions on one row when they fit. */
+  .menu-page .product-card-actions {
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  /* Reduce the add button height on phones. */
+  .menu-page .button-small {
+    min-height: 32px;
+  }
+
+  /* Tighten option pill padding on phones. */
+  .drink-page .option-pill span {
+    padding-inline: 12.8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Turn off card movement for users who reduce motion. */
+  .menu-page .product-card {
+    transition: none;
+  }
+}
+
+@media (max-width: 360px) {
+  /* Reduce the text overlap on very narrow phones. */
+  .menu-page .product-card-body {
+    width: calc(100% + 44px);
+    margin-left: -44px;
+  }
+}

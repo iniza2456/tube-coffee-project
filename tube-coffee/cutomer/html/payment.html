@@ -4,40 +4,150 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Demo payment | TUBE Coffee</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/checkout-orders.css">
   <script type="module" src="../../js/checkout-orders.js"></script>
 </head>
 <body data-page="payment">
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="container header-content">
-      <a class="site-name" href="../index.html">TUBE Coffee</a>
+      <a class="site-name" href="../index.html">TUBE COFFEE</a>
       <nav class="site-nav" aria-label="Customer navigation">
         <a href="../index.html">Home</a>
         <a href="menu.html">Menu</a>
         <a href="offers.html">Offers</a>
-        <a href="cart.html">Bag</a>
+        <a href="cart.html" id="navBagLink">Bag (0)</a>
       </nav>
     </div>
   </header>
 
   <main class="container page" id="main">
-    <h1>Demo payment</h1>
-    <!-- Member 4. Show the selected cash, KHQR, or card demo and save the order when confirmed. -->
-    <section class="starter-panel" aria-label="Starter content">
-      <p>Show the selected cash, KHQR, or card demo and save the order when confirmed.</p>
-      <nav aria-label="Related starter pages">
-        <ul class="starter-links">
-          <li><a href="checkout.html">Checkout</a></li>
-          <li><a href="confirmation.html">Order confirmation</a></li>
-        </ul>
-      </nav>
+    <section class="status-card" id="paymentEmpty" hidden>
+      <h1>No checkout in progress</h1>
+      <p class="status-subtitle">Start from checkout to review your pickup details and complete a demo payment.</p>
+      <a href="checkout.html" class="btn-place-order btn-link">Go to checkout</a>
     </section>
+
+    <div class="payment-layout" id="paymentContent" hidden>
+      <section class="payment-card" aria-labelledby="paymentHeading">
+        <p class="order-eyebrow" id="paymentMethodBadge">DEMO PAYMENT</p>
+        <h1 class="checkout-title" id="paymentHeading">Demo payment</h1>
+        <p class="status-subtitle" id="paymentSubtitle"></p>
+
+        <div class="khqr-box" id="khqrPanel" hidden>
+          <div class="khqr-header">KHQR</div>
+          <div class="khqr-body">
+            <svg class="khqr-code" viewBox="0 0 120 120" width="168" height="168" role="img" aria-label="Simulated KHQR code for demo payment">
+              <rect width="120" height="120" fill="#ffffff"/>
+              <rect x="8" y="8" width="32" height="32" fill="#1a1a1a"/>
+              <rect x="14" y="14" width="20" height="20" fill="#ffffff"/>
+              <rect x="18" y="18" width="12" height="12" fill="#1a1a1a"/>
+              <rect x="80" y="8" width="32" height="32" fill="#1a1a1a"/>
+              <rect x="86" y="14" width="20" height="20" fill="#ffffff"/>
+              <rect x="90" y="18" width="12" height="12" fill="#1a1a1a"/>
+              <rect x="8" y="80" width="32" height="32" fill="#1a1a1a"/>
+              <rect x="14" y="86" width="20" height="20" fill="#ffffff"/>
+              <rect x="18" y="90" width="12" height="12" fill="#1a1a1a"/>
+              <rect x="48" y="10" width="8" height="8" fill="#1a1a1a"/>
+              <rect x="62" y="10" width="8" height="8" fill="#1a1a1a"/>
+              <rect x="52" y="24" width="14" height="8" fill="#1a1a1a"/>
+              <rect x="48" y="48" width="24" height="24" rx="4" fill="#b43c2f"/>
+              <text x="60" y="64" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">$</text>
+              <rect x="10" y="50" width="8" height="8" fill="#1a1a1a"/>
+              <rect x="24" y="54" width="12" height="8" fill="#1a1a1a"/>
+              <rect x="12" y="64" width="10" height="8" fill="#1a1a1a"/>
+              <rect x="82" y="50" width="10" height="8" fill="#1a1a1a"/>
+              <rect x="98" y="50" width="12" height="14" fill="#1a1a1a"/>
+              <rect x="84" y="64" width="8" height="8" fill="#1a1a1a"/>
+              <rect x="48" y="82" width="10" height="10" fill="#1a1a1a"/>
+              <rect x="64" y="86" width="10" height="10" fill="#1a1a1a"/>
+              <rect x="84" y="84" width="12" height="8" fill="#1a1a1a"/>
+              <rect x="100" y="82" width="10" height="18" fill="#1a1a1a"/>
+              <rect x="48" y="100" width="14" height="10" fill="#1a1a1a"/>
+              <rect x="70" y="102" width="22" height="8" fill="#1a1a1a"/>
+            </svg>
+            <p class="khqr-merchant">TUBE COFFEE · DEMO</p>
+            <p class="khqr-amount" id="khqrAmount">$0.00</p>
+          </div>
+        </div>
+
+        <div class="demo-panel" id="cashPanel" hidden>
+          <p>No payment is taken online. Pay the total below at the counter when picking up your drinks.</p>
+        </div>
+
+        <div class="demo-panel" id="cardPanel" hidden>
+          <p>Simulated card payment only. No card number, CVV, or banking details are requested or stored.</p>
+        </div>
+
+        <p class="demo-note">This is a student demo. Clicking confirm saves your order locally in this browser.</p>
+
+        <div class="payment-actions">
+          <button type="button" class="btn-place-order" id="confirmPaymentBtn">Confirm demo order</button>
+          <a href="checkout.html" class="back-link">Back to checkout</a>
+        </div>
+      </section>
+
+      <aside class="summary-card" aria-labelledby="paymentSummaryHeading">
+        <h2 id="paymentSummaryHeading">Order summary</h2>
+
+        <dl class="pickup-recap">
+          <div>
+            <dt>Customer</dt>
+            <dd id="payCustomerName"></dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd id="payCustomerPhone"></dd>
+          </div>
+          <div>
+            <dt>Pickup</dt>
+            <dd id="payPickupDetails"></dd>
+          </div>
+        </dl>
+
+        <ul class="summary-items" id="paymentItems"></ul>
+
+        <dl class="summary-totals">
+          <div class="total-row discount-row" id="paymentDiscountRow" hidden>
+            <dt>Coupon discount</dt>
+            <dd id="paymentDiscount">$0.00</dd>
+          </div>
+          <div class="total-row grand-total">
+            <dt>Total payment</dt>
+            <dd id="paymentTotal">$0.00</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
   </main>
 
   <footer class="container site-footer">
-    <a href="../../admin/html/login.html">Staff demo</a>
+    <div class="logo">
+      <h2>TUBE COFFEE</h2>
+      <p>A little joy in every cup.</p>
+    </div>
+
+    <div class="footer-right">
+      <nav class="navigation" aria-label="Footer navigation">
+        <a href="../index.html">Explore</a>
+        <a href="menu.html">Menu</a>
+        <a href="offers.html">Coupons</a>
+        <a href="cart.html">Your cart</a>
+      </nav>
+
+      <div class="footer-note">
+        <span>Please support us</span>
+        <span>·</span>
+        <a href="../../admin/html/login.html" class="staff-link">Staff demo</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>
