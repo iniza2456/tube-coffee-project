@@ -10,36 +10,107 @@
 </head>
 <body data-page="admin-index">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-content">
-      <a class="site-name" href="../cutomer/index.html">TUBE Coffee</a>
-      <nav class="site-nav" aria-label="Staff navigation">
-        <a href="index.html" aria-current="page">Dashboard</a>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" aria-label="Staff sidebar">
+      <a class="admin-brand" href="../cutomer/index.html">
+        
+        <span class="admin-brand-text">
+          <strong>TUBE COFFEE</strong>
+          
+        </span>
+      </a>
+
+      <p class="admin-nav-label">Store management</p>
+      <nav class="admin-nav" aria-label="Staff navigation">
+        <a href="index.html" aria-current="page">Overview</a>
         <a href="html/products.html">Products</a>
         <a href="html/coupons.html">Coupons</a>
         <a href="html/orders.html">Orders</a>
       </nav>
+
+      <div class="admin-sidebar-footer">
+        <a class="admin-btn-outline" href="../cutomer/index.html">Open storefront</a>
+        <a class="admin-exit-link" href="../cutomer/index.html">Exit demo</a>
+      </div>
+    </aside>
+
+    <div class="admin-main-wrap">
+      <header class="admin-topbar">
+        <p class="admin-breadcrumb">STAFF DEMO &rsaquo; <span>Store overview</span></p>
+        <span class="admin-location-pill">BKK1 &middot; Phnom Penh</span>
+      </header>
+
+      <main class="admin-main" id="main">
+        <section class="dashboard-header" aria-label="Dashboard overview">
+          <h1>Store overview</h1>
+          <p>A snapshot of the demo store.</p>
+        </section>
+
+        <section class="pickup-banner" aria-label="Pickup counter">
+          <div class="pickup-banner-copy">
+            <span class="pickup-eyebrow">Pickup counter</span>
+            <h2 id="pickupHeadline">0 orders in the queue.</h2>
+            <p>Review new orders and update their pickup status.</p>
+          </div>
+          <a class="pickup-banner-btn" href="html/orders.html">Open order queue</a>
+        </section>
+
+        <section class="metrics-grid" aria-label="Store metrics">
+          <article class="metric-card">
+            <span class="metric-label">Orders today</span>
+            <strong class="metric-value" id="metricOrdersToday">0</strong>
+            <span class="metric-note" id="metricOrdersNote">0 in the pickup queue</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-label">Sales today</span>
+            <strong class="metric-value" id="metricSalesToday">$0.00</strong>
+            <span class="metric-note">From stored orders</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-label">Active drinks</span>
+            <strong class="metric-value" id="metricActiveDrinks">0</strong>
+            <span class="metric-note" id="metricDrinksNote">Across 0 categories</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-label">Active coupons</span>
+            <strong class="metric-value" id="metricActiveCoupons">0</strong>
+            <span class="metric-note">Ready for checkout</span>
+          </article>
+        </section>
+
+        <section class="recent-orders" aria-label="Recent orders">
+          <div class="recent-orders-header">
+            <h2>Recent orders</h2>
+            <a class="view-all-btn" href="html/orders.html">View all</a>
+          </div>
+
+          <div class="orders-table-card">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th scope="col">Order</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Placed</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Total</th>
+                  <th scope="col"><span class="sr-only">Action</span></th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersBody">
+                <tr>
+                  <td colspan="6">No orders placed yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
     </div>
-  </header>
-
-  <main class="container page" id="main">
-    <h1>Staff dashboard</h1>
-    <!-- Member 1. Summarize the stored products, coupons, and orders. -->
-    <section class="starter-panel" aria-label="Starter content">
-      <p>Summarize the stored products, coupons, and orders.</p>
-      <nav aria-label="Related starter pages">
-        <ul class="starter-links">
-          <li><a href="html/products.html">Manage products</a></li>
-          <li><a href="html/coupons.html">Manage coupons</a></li>
-          <li><a href="html/orders.html">Pickup orders</a></li>
-        </ul>
-      </nav>
-    </section>
-  </main>
-
-  <footer class="container site-footer">
-    <a href="../cutomer/index.html">Return to the storefront</a>
-  </footer>
+  </div>
 </body>
 </html>
 

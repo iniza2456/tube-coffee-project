@@ -120,9 +120,18 @@ function addToCart(product, options = {}) {
 
 function updateCartCount(cart = readStore("cart")) {
   const count = cart.items.reduce((total, item) => total + Number(item.quantity || 0), 0);
-  document.querySelectorAll("#cartCount").forEach((counter) => {
-    counter.textContent = count;
-  });
+  const counters = document.querySelectorAll("#cartCount");
+  if (counters.length > 0) {
+    counters.forEach((counter) => {
+      counter.textContent = count;
+    });
+    return;
+  }
+
+  const cartLink = document.querySelector('.site-nav a[href$="cart.html"]');
+  if (cartLink) {
+    cartLink.textContent = `Bag (${count})`;
+  }
 }
 
 function showMenu() {

@@ -136,3 +136,76 @@ document.addEventListener("click", function (event) {
 if (currentPage === "index") {
   initHome();
 }
+
+/**
+ * Populate the staff dashboard (admin/index.html) from storage.js.
+ */
+function renderAdminDashboard() {
+  const products = readStore("products");
+  const coupons = readStore("coupons");
+  const orders = readStore("orders");
+
+  const activeProducts = products.filter((p) => p.active);
+  const categories = new Set(activeProducts.map((p) => p.category).filter(Boolean));
+  const activeCoupons = coupons.filter((c) => c.active);
+  const queueOrders = orders.filter((o) => o.status !== "Completed");
+  const totalSalesCents = orders.reduce((sum, o) => sum + (o.totalCents || 0), 0);
+
+  const pickupHeadline = document.getElementById("pickupHeadline");
+  const metricOrdersToday = document.getElementById("metricOrdersToday");
+  const metricOrdersNote = document.getElementById("metricOrdersNote");
+  const metricSalesToday = document.getElementById("metricSalesToday");
+  const metricActiveDrinks = document.getElementById("metricActiveDrinks");
+  const metricDrinksNote = document.getElementById("metricDrinksNote");
+  const metricActiveCoupons = document.getElementById("metricActiveCoupons");
+  const recentOrdersBody = document.getElementById("recentOrdersBody");
+
+  if (pickupHeadline) {
+    const qCount = queueOrders.length;
+    pickupHeadline.textContent = `${qCount} ${qCount === 1 ? "order" : "orders"} in the queue.`;
+  }
+  if (metricOrdersToday) metricOrdersToday.textContent = String(orders.length);
+  if (metricOrdersNote) metricOrdersNote.textContent = `${queueOrders.length} in the pickup queue`;
+  if (metricSalesToday) metricSalesToday.textContent = `$${(totalSalesCents / 100).toFixed(2)}`;
+  if (metricActiveDrinks) metricActiveDrinks.textContent = String(activeProducts.length);
+  if (metricDrinksNote) {
+    const catCount = categories.size;
+    metricDrinksNote.textContent = `Across ${catCount} ${catCount === 1 ? "category" : "categories"}`;
+  }
+  if (metricActiveCoupons) metricActiveCoupons.textContent = String(activeCoupons.length);
+
+  if (recentOrdersBody) {
+    if (orders.length === 0) {
+      recentOrdersBody.innerHTML = '<tr><td colspan="6">No orders placed yet.</td></tr>';
+      return;
+    }
+
+    const recent = [...orders].reverse().slice(0, 5);
+    recentOrdersBody.innerHTML = recent
+      .map((order) => {
+        const status = order.status || "Pending";
+        const statusClass =
+          status === "Completed"
+            ? "status-completed"
+            : status === "Preparing"
+              ? "status-preparing"
+              : "status-pending";
+        const total = `$${((order.totalCents || 0) / 100).toFixed(2)}`;
+        return `
+          <tr>
+            <td><strong>${order.id || "—"}</strong></td>
+            <td>${order.customerName || "Guest"}</td>
+            <td>${order.placedAt || "Today"}</td>
+            <td><span class="status-pill ${statusClass}">${status}</span></td>
+            <td><strong>${total}</strong></td>
+            <td class="row-arrow"><a href="html/orders.html" aria-label="View order ${order.id || ""}">&rsaquo;</a></td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+}
+
+if (document.body?.dataset.page === "admin-index") {
+  renderAdminDashboard();
+}
