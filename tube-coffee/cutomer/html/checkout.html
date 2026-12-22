@@ -4,39 +4,129 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Checkout | TUBE Coffee</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/checkout-orders.css">
   <script type="module" src="../../js/checkout-orders.js"></script>
 </head>
 <body data-page="checkout">
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="container header-content">
-      <a class="site-name" href="../index.html">TUBE Coffee</a>
+      <a class="site-name" href="../index.html">TUBE COFFEE</a>
       <nav class="site-nav" aria-label="Customer navigation">
         <a href="../index.html">Home</a>
         <a href="menu.html">Menu</a>
         <a href="offers.html">Offers</a>
-        <a href="cart.html">Bag</a>
+        <a href="cart.html" id="navBagLink">Bag (0)</a>
       </nav>
     </div>
   </header>
 
   <main class="container page" id="main">
-    <h1>Checkout</h1>
-    <!-- Member 4. Collect pickup details and display the total from the shared cart pricing function. -->
-    <section class="starter-panel" aria-label="Starter content">
-      <p>Collect pickup details and display the total from the shared cart pricing function.</p>
-      <nav aria-label="Related starter pages">
-        <ul class="starter-links">
-          <li><a href="cart.html">Your bag</a></li>
-          <li><a href="payment.html">Demo payment</a></li>
-        </ul>
-      </nav>
-    </section>
+    <h1 class="checkout-title">Checkout</h1>
+
+    <div class="checkout-layout">
+      <form id="checkoutForm" class="checkout-form" novalidate>
+        <section class="form-section" aria-labelledby="pickup-heading">
+          <h2 id="pickup-heading">Pickup details</h2>
+
+          <div class="field-group">
+            <label for="customerName">Customer name</label>
+            <input id="customerName" name="customerName" type="text" autocomplete="name" placeholder="Enter your name" required>
+            <p class="field-error" id="customerNameError" role="alert"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="customerPhone">Phone number</label>
+            <input id="customerPhone" name="customerPhone" type="tel" autocomplete="tel" placeholder="Enter your phone number" required>
+            <p class="field-error" id="customerPhoneError" role="alert"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="pickupLocation">Pickup location</label>
+            <select id="pickupLocation" name="pickupLocation" required>
+              <option value="">Select a pickup location</option>
+              <option value="BKK1">BKK1</option>
+              <option value="Toul Kork">Toul Kork</option>
+              <option value="Russian Market">Russian Market</option>
+              <option value="Aeon Mall">Aeon Mall</option>
+            </select>
+            <p class="field-error" id="pickupLocationError" role="alert"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="pickupTime">Pickup time</label>
+            <select id="pickupTime" name="pickupTime" required>
+              <option value="">Choose a time</option>
+              <option value="asap">ASAP (10–15 min)</option>
+              <option value="20m">In 20 minutes</option>
+              <option value="30m">In 30 minutes</option>
+              <option value="45m">In 45 minutes</option>
+              <option value="60m">In 1 hour</option>
+            </select>
+            <p class="field-error" id="pickupTimeError" role="alert"></p>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="payment-heading">
+          <h2 id="payment-heading">Payment method</h2>
+
+          <div class="payment-options" role="radiogroup" aria-labelledby="payment-heading">
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="cash" checked>
+              <span class="payment-option-title">Cash on Pickup</span>
+              <span class="payment-option-desc">Pay at pickup</span>
+            </label>
+
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="khqr">
+              <span class="payment-option-title">KHQR Demo</span>
+              <span class="payment-option-desc">Simulated only</span>
+            </label>
+
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="card">
+              <span class="payment-option-title">Card Payment Demo</span>
+              <span class="payment-option-desc">Simulated only</span>
+            </label>
+          </div>
+
+          <p class="demo-note">Demo payments only. No card or banking details are collected.</p>
+        </section>
+      </form>
+
+      <aside class="summary-card" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Order summary</h2>
+
+        <div id="emptyCartNotice" class="empty-cart" hidden>
+          <p>Your bag is empty.</p>
+          <a href="menu.html" class="browse-link">Browse menu</a>
+        </div>
+
+        <ul class="summary-items" id="summaryItems"></ul>
+
+        <dl class="summary-totals">
+          <div class="total-row discount-row">
+            <dt>Coupon discount</dt>
+            <dd id="summaryDiscount">$0.00</dd>
+          </div>
+          <div class="total-row grand-total">
+            <dt>Total payment</dt>
+            <dd id="summaryTotal">$0.00</dd>
+          </div>
+        </dl>
+
+        <button type="submit" form="checkoutForm" class="btn-place-order" id="submitCheckout">Place demo order</button>
+      </aside>
+    </div>
   </main>
 
-  <!-- Site Footer & Staff Demo Link -->
   <footer class="container site-footer">
     <div class="logo">
       <h2>TUBE COFFEE</h2>
@@ -54,10 +144,9 @@
       <div class="footer-note">
         <span>Please support us</span>
         <span>·</span>
-        <a href="../admin/html/login.html" class="staff-link">Staff demo</a>
+        <a href="../../admin/html/login.html" class="staff-link">Staff demo</a>
       </div>
     </div>
   </footer>
 </body>
 </html>
-
