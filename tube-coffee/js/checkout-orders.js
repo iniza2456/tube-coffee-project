@@ -1,12 +1,36 @@
 // Member 4 owns the behavior for checkout, demo payments, confirmation, and staff order management.
 // Use document.body.dataset.page to identify the current page.
 // Import readStore and writeStore from "./storage.js" when this page needs shared data.
-import { readStore } from "./storage.js";
+import { readStore, writeStore } from "./storage.js";
 
 const CHECKOUT_DRAFT_KEY = "tube-coffee:checkout-draft";
+const PICKUP_TIME_LABELS = {
+  asap: "10–15 minutes",
+  "20m": "In 20 minutes",
+  "30m": "In 30 minutes",
+  "45m": "In 45 minutes",
+  "60m": "In 1 hour"
+};
+const PAYMENT_LABELS = {
+  cash: { title: "Cash on Pickup", badge: "CASH · DEMO", subtitle: "Pay at the counter when your order is ready." },
+  khqr: { title: "KHQR Demo", badge: "KHQR · DEMO", subtitle: "Simulated KHQR screen only. No real scan or transfer required." },
+  card: { title: "Card Payment Demo", badge: "CARD · DEMO", subtitle: "Simulated card payment only. No card details are collected." }
+};
 
 function formatCents(cents) {
   return `$${(cents / 100).toFixed(2)}`;
+}
+
+function updateBagCount(count) {
+  const bagLink = document.getElementById("navBagLink");
+  if (bagLink) bagLink.textContent = `Bag (${count})`;
+}
+
+function cartItemCount(cart = readStore("cart")) {
+  return (cart.items || []).reduce((sum, entry) => {
+    const qty = Math.floor(entry.quantity);
+    return Number.isFinite(qty) && qty > 0 ? sum + qty : sum;
+  }, 0);
 }
 
 // Compute cart line items, coupon discount, and total in integer cents.
@@ -19,16 +43,26 @@ function calculateCartPricing() {
     .map(entry => {
       const product = products.find(p => p.id === entry.productId);
       const quantity = Math.floor(entry.quantity);
-      if (!product || !product.active || !Number.isFinite(quantity) || quantity <= 0) {
-        return null;
-      }
+      if (!Number.isFinite(quantity) || quantity <= 0) return null;
+      if (product && !product.active) return null;
+
+      // Support items added from menu/drink (which store name + unitPriceCents + size/ice/sugar)
+      // even when the product is not yet saved in localStorage defaults.
+      const unitPriceCents = Number.isFinite(entry.unitPriceCents)
+        ? entry.unitPriceCents
+        : product?.priceCents;
+      const name = entry.name || product?.name;
+      if (!name || !Number.isFinite(unitPriceCents)) return null;
+
+      const options = entry.options || [entry.size, entry.ice, entry.sugar].filter(Boolean).join(" · ");
+
       return {
-        productId: product.id,
-        name: product.name,
-        options: entry.options || "",
-        unitPriceCents: product.priceCents,
+        productId: entry.productId,
+        name,
+        options,
+        unitPriceCents,
         quantity,
-        lineTotalCents: product.priceCents * quantity
+        lineTotalCents: unitPriceCents * quantity
       };
     })
     .filter(Boolean);
@@ -61,25 +95,9 @@ function calculateCartPricing() {
   };
 }
 
-function renderSummary(pricing) {
-  const bagLink = document.getElementById("navBagLink");
-  const itemsList = document.getElementById("summaryItems");
-  const emptyNotice = document.getElementById("emptyCartNotice");
-  const discountEl = document.getElementById("summaryDiscount");
-  const totalEl = document.getElementById("summaryTotal");
-  const submitBtn = document.getElementById("submitCheckout");
-
-  if (bagLink) {
-    bagLink.textContent = `Bag (${pricing.itemCount})`;
-  }
-
-  const hasItems = pricing.items.length > 0;
-  emptyNotice.hidden = hasItems;
-  itemsList.hidden = !hasItems;
-  submitBtn.disabled = !hasItems;
-
-  itemsList.replaceChildren();
-  pricing.items.forEach(item => {
+function renderItemList(listEl, items) {
+  listEl.replaceChildren();
+  items.forEach(item => {
     const li = document.createElement("li");
     li.className = "summary-item";
 
@@ -99,11 +117,28 @@ function renderSummary(pricing) {
 
     const price = document.createElement("span");
     price.className = "summary-item-price";
-    price.textContent = formatCents(item.lineTotalCents);
+    price.textContent = formatCents(item.lineTotalCents ?? item.unitPriceCents * item.quantity);
 
     li.append(info, price);
-    itemsList.appendChild(li);
+    listEl.appendChild(li);
   });
+}
+
+function renderSummary(pricing) {
+  const itemsList = document.getElementById("summaryItems");
+  const emptyNotice = document.getElementById("emptyCartNotice");
+  const discountEl = document.getElementById("summaryDiscount");
+  const totalEl = document.getElementById("summaryTotal");
+  const submitBtn = document.getElementById("submitCheckout");
+
+  updateBagCount(pricing.itemCount);
+
+  const hasItems = pricing.items.length > 0;
+  emptyNotice.hidden = hasItems;
+  itemsList.hidden = !hasItems;
+  submitBtn.disabled = !hasItems;
+
+  renderItemList(itemsList, pricing.items);
 
   discountEl.textContent = pricing.discountCents > 0
     ? `-${formatCents(pricing.discountCents)}`
@@ -186,9 +221,130 @@ function initCheckout() {
   });
 }
 
-if (document.body.dataset.page === "checkout") {
+function readCheckoutDraft() {
+  try {
+    return JSON.parse(sessionStorage.getItem(CHECKOUT_DRAFT_KEY) || "null");
+  } catch {
+    sessionStorage.removeItem(CHECKOUT_DRAFT_KEY);
+    return null;
+  }
+}
+
+function nextOrderId(orders) {
+  const maxNum = orders.reduce((max, order) => {
+    const match = /^TC-(\d+)$/.exec(String(order.id || ""));
+    return match ? Math.max(max, Number(match[1])) : max;
+  }, 0);
+  return `TC-${String(maxNum + 1).padStart(4, "0")}`;
+}
+
+function initPayment() {
+  updateBagCount(cartItemCount());
+
+  const draft = readCheckoutDraft();
+  const emptyEl = document.getElementById("paymentEmpty");
+  const contentEl = document.getElementById("paymentContent");
+  if (!draft || !Array.isArray(draft.items) || !draft.items.length) {
+    emptyEl.hidden = false;
+    contentEl.hidden = true;
+    return;
+  }
+
+  emptyEl.hidden = true;
+  contentEl.hidden = false;
+
+  const requestedMethod = new URLSearchParams(window.location.search).get("method") || draft.paymentMethod;
+  const method = Object.hasOwn(PAYMENT_LABELS, requestedMethod) ? requestedMethod : "cash";
+  const info = PAYMENT_LABELS[method];
+
+  document.getElementById("paymentMethodBadge").textContent = info.badge;
+  document.getElementById("paymentHeading").textContent = info.title;
+  document.getElementById("paymentSubtitle").textContent = info.subtitle;
+
+  document.getElementById("khqrPanel").hidden = method !== "khqr";
+  document.getElementById("cashPanel").hidden = method !== "cash";
+  document.getElementById("cardPanel").hidden = method !== "card";
+  document.getElementById("khqrAmount").textContent = formatCents(draft.totalCents);
+
+  const timeLabel = PICKUP_TIME_LABELS[draft.pickupTime] || draft.pickupTime;
+  document.getElementById("payCustomerName").textContent = draft.customerName;
+  document.getElementById("payCustomerPhone").textContent = draft.customerPhone;
+  document.getElementById("payPickupDetails").textContent = `${draft.pickupLocation} · ${timeLabel}`;
+
+  renderItemList(document.getElementById("paymentItems"), draft.items);
+
+  const discountRow = document.getElementById("paymentDiscountRow");
+  if (draft.discountCents > 0) {
+    discountRow.hidden = false;
+    document.getElementById("paymentDiscount").textContent = `-${formatCents(draft.discountCents)}`;
+  } else {
+    discountRow.hidden = true;
+  }
+  document.getElementById("paymentTotal").textContent = formatCents(draft.totalCents);
+
+  const confirmBtn = document.getElementById("confirmPaymentBtn");
+  confirmBtn.addEventListener("click", () => {
+    confirmBtn.disabled = true;
+    const orders = readStore("orders");
+    const order = {
+      id: nextOrderId(orders),
+      createdAt: new Date().toISOString(),
+      customerName: draft.customerName,
+      phone: draft.customerPhone,
+      pickupLocation: draft.pickupLocation,
+      pickupTime: draft.pickupTime,
+      paymentMethod: method,
+      items: draft.items.map(item => ({ ...item })),
+      couponCode: draft.couponCode || null,
+      subtotalCents: draft.subtotalCents,
+      discountCents: draft.discountCents,
+      totalCents: draft.totalCents,
+      status: "pending"
+    };
+
+    orders.push(order);
+    writeStore("orders", orders);
+    writeStore("cart", { items: [], couponCode: null });
+    sessionStorage.removeItem(CHECKOUT_DRAFT_KEY);
+
+    window.location.href = `confirmation.html?id=${encodeURIComponent(order.id)}`;
+  });
+}
+
+function initConfirmation() {
+  updateBagCount(cartItemCount());
+
+  const orderId = new URLSearchParams(window.location.search).get("id");
+  const order = orderId ? readStore("orders").find(o => o.id === orderId) : null;
+  const emptyEl = document.getElementById("confirmationEmpty");
+  const contentEl = document.getElementById("confirmationContent");
+
+  if (!order) {
+    emptyEl.hidden = false;
+    contentEl.hidden = true;
+    return;
+  }
+
+  emptyEl.hidden = true;
+  contentEl.hidden = false;
+
+  document.getElementById("confirmOrderCode").textContent = `ORDER #${order.id} · DEMO`;
+  renderItemList(document.getElementById("confirmItems"), order.items || []);
+
+  const timeLabel = PICKUP_TIME_LABELS[order.pickupTime] || order.pickupTime;
+  document.getElementById("confirmPickup").textContent = `Pickup: ${order.pickupLocation} · ${timeLabel}`;
+  const methodLabel = PAYMENT_LABELS[order.paymentMethod]?.title || order.paymentMethod;
+  document.getElementById("confirmPaymentMethod").textContent = `Payment: ${methodLabel} · Total ${formatCents(order.totalCents)}`;
+}
+
+const currentPage = document.body.dataset.page;
+if (currentPage === "checkout") {
   initCheckout();
   window.addEventListener("pageshow", event => {
     if (event.persisted) renderSummary(calculateCartPricing());
   });
+} else if (currentPage === "payment") {
+  initPayment();
+} else if (currentPage === "confirmation") {
+  initConfirmation();
 }
