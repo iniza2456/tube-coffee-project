@@ -10,14 +10,15 @@
 </head>
 <body data-page="offers">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
+<header class="site-header">
     <div class="container header-content">
-      <a class="site-name" href="../index.html">TUBE Coffee</a>
+      <a class="site-name" href="index.html">TUBE COFFEE</a>
       <nav class="site-nav" aria-label="Customer navigation">
-        <a href="../index.html">Home</a>
-        <a href="menu.html">Menu</a>
-        <a href="offers.html" aria-current="page">Offers</a>
-        <a href="cart.html">Bag</a>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="html/menu.html">Menu</a>
+        <a href="html/offers.html">Offers</a>
+        <!-- Bag count is updated dynamically by home.js -->
+        <a href="html/cart.html">Bag (0)</a>
       </nav>
     </div>
   </header>
@@ -35,8 +36,26 @@
     </section>
   </main>
 
-  <footer class="container site-footer">
-    <a href="../../admin/html/login.html">Staff demo</a>
+<footer class="container site-footer">
+    <div class="logo">
+      <h2>TUBE COFFEE</h2>
+      <p>A little joy in every cup.</p>
+    </div>
+
+    <div class="footer-right">
+      <nav class="navigation" aria-label="Footer navigation">
+        <a href="index.html">Explore</a>
+        <a href="html/menu.html">Menu</a>
+        <a href="html/offers.html">Coupons</a>
+        <a href="html/cart.html">Your cart</a>
+      </nav>
+
+      <div class="footer-note">
+        <span>Please support us</span>
+        <span>·</span>
+        <a href="../admin/html/login.html" class="staff-link">Staff demo</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

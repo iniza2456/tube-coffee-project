@@ -4,8 +4,7 @@
 // Member 3: customer cart and coupons.
 // Run only on the offers page
 if (document.body.dataset.page === "offers") {
-
-  // 1. Show the three coupon cards
+  //the coupon card
   document.getElementById("main").innerHTML = `
     <h1>A little extra joy.</h1>
     <div class="coupon-grid">
@@ -36,7 +35,7 @@ if (document.body.dataset.page === "offers") {
     </div>
   `;
 
-  // 2. Add a "Copy code" button to each card
+  //  Add  the"Copy code" button to each card
   document.querySelectorAll(".coupon").forEach(function (card) {
     const code = card.lastElementChild.textContent.replace("CODE: ", "");
 

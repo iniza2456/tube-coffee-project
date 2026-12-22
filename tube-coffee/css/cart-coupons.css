@@ -47,3 +47,29 @@ button,
   padding: 10px 20px;
   cursor: pointer;
 }
+
+body[data-page="cart"] .site-footer,
+body[data-page="offers"] .site-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: 100%;
+  max-width: none;
+  padding: 40px 5%;
+  background: #252525;
+  color: white;
+  border: none;
+  font-size: 14px;
+}
+
+.site-footer a {
+  color: white;
+  text-decoration: none;
+  margin-right: 15px;
+}
+
+.site-footer p {
+  color: #bbb;
+  margin: 5px 0;
+}
