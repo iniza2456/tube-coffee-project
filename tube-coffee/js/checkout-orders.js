@@ -19,7 +19,7 @@ function calculateCartPricing() {
     .map(entry => {
       const product = products.find(p => p.id === entry.productId);
       const quantity = Math.floor(entry.quantity);
-      if (!product || quantity <= 0) {
+      if (!product || !product.active || !Number.isFinite(quantity) || quantity <= 0) {
         return null;
       }
       return {
@@ -188,4 +188,7 @@ function initCheckout() {
 
 if (document.body.dataset.page === "checkout") {
   initCheckout();
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) renderSummary(calculateCartPricing());
+  });
 }
