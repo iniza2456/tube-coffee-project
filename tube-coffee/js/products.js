@@ -79,7 +79,6 @@ function getCategoryId(product) {
 }
 
 function makeCard(product) {
-  const categoryId = getCategoryId(product);
   const productId = encodeURIComponent(product.id);
   const image = product.image ? `../../${escapeHTML(product.image)}` : "";
   const imageMarkup = image
@@ -133,11 +132,23 @@ function showMenu() {
   const resultCount = document.querySelector("#menuResultCount");
   const emptyMessage = document.querySelector("#menuEmpty");
   const products = getProducts().filter((product) => product.active !== false);
+  const requestedCategory = new URLSearchParams(window.location.search).get("category");
+  const knownSlugs = new Set(["best-sellers", "coffee", "matcha", "tea", "fruit-drinks", "yogurt", "special-drinks", "non-coffee"]);
+  const activeCategory = requestedCategory && (categories.some((category) => category.id === requestedCategory) || knownSlugs.has(requestedCategory))
+    ? getCategoryId({ category: requestedCategory })
+    : null;
 
   function renderMenu() {
     const searchTerm = searchInput.value.trim().toLowerCase();
     const matchesSearch = (product) => `${product.name} ${product.description || ""}`.toLowerCase().includes(searchTerm);
-    const featured = products.filter((product) => featuredIds.has(product.id) && matchesSearch(product));
+    const matchesCategory = (product) => {
+      if (!activeCategory) return true;
+      return activeCategory === "best-sellers" ? featuredIds.has(product.id) : getCategoryId(product) === activeCategory;
+    };
+    const matches = (product) => matchesCategory(product) && matchesSearch(product);
+    const featured = activeCategory && activeCategory !== "best-sellers"
+      ? []
+      : products.filter((product) => featuredIds.has(product.id) && matchesSearch(product));
     const groupMarkup = [];
     const visibleCategories = [];
 
@@ -147,6 +158,7 @@ function showMenu() {
     }
 
     categories.slice(1).forEach((category) => {
+      if (activeCategory && activeCategory !== category.id) return;
       const groupProducts = products.filter((product) => getCategoryId(product) === category.id && matchesSearch(product));
       if (groupProducts.length) {
         visibleCategories.push(category);
@@ -154,10 +166,11 @@ function showMenu() {
       }
     });
 
-    filterContainer.innerHTML = `<a class="filter-pill is-active" href="#menuGroups">All drinks</a>${visibleCategories.map((category) => `<a class="filter-pill" href="#group-${category.id}">${category.label}</a>`).join("")}`;
+    const allDrinksHref = activeCategory ? "menu.html" : "#menuGroups";
+    filterContainer.innerHTML = `<a class="filter-pill${activeCategory ? "" : " is-active"}" href="${allDrinksHref}">All drinks</a>${visibleCategories.map((category) => `<a class="filter-pill${activeCategory === category.id ? " is-active" : ""}" href="#group-${category.id}">${category.label}</a>`).join("")}`;
     groupsContainer.innerHTML = groupMarkup.join("");
 
-    const visibleCount = products.filter(matchesSearch).length;
+    const visibleCount = products.filter(matches).length;
     resultCount.textContent = `${visibleCount} ${visibleCount === 1 ? "drink" : "drinks"}`;
     emptyMessage.hidden = visibleCount > 0;
 
