@@ -39,7 +39,7 @@ function calculateCartPricing() {
   const coupons = readStore("coupons");
   const cart = readStore("cart");
 
-  const items = cart.items
+  const items = (Array.isArray(cart.items) ? cart.items : [])
     .map(entry => {
       const product = products.find(p => p.id === entry.productId);
       const quantity = Math.floor(entry.quantity);
@@ -77,11 +77,14 @@ function calculateCartPricing() {
       c => c.active && c.code.toUpperCase() === cart.couponCode.toUpperCase()
     );
     if (coupon && subtotalCents >= coupon.minSubtotalCents) {
-      discountCents = coupon.type === "percent"
-        ? Math.round((subtotalCents * coupon.amount) / 100)
-        : coupon.amount;
-      discountCents = Math.min(discountCents, subtotalCents);
-      couponCode = coupon.code;
+      const amount = Number(coupon.amount);
+      if (Number.isFinite(amount) && amount > 0) {
+        const raw = coupon.type === "percent"
+          ? (subtotalCents * amount) / 100
+          : amount;
+        discountCents = Math.min(Math.max(0, Math.round(raw)), subtotalCents);
+        couponCode = coupon.code;
+      }
     }
   }
 
@@ -240,7 +243,9 @@ function initPayment() {
   const draft = readCheckoutDraft();
   const emptyEl = document.getElementById("paymentEmpty");
   const contentEl = document.getElementById("paymentContent");
-  if (!draft || !Array.isArray(draft.items) || !draft.items.length) {
+  let displayedPricing = calculateCartPricing();
+  if (!draft || !displayedPricing.items.length) {
+    if (!displayedPricing.items.length) sessionStorage.removeItem(CHECKOUT_DRAFT_KEY);
     emptyEl.hidden = false;
     contentEl.hidden = true;
     return;
@@ -260,31 +265,43 @@ function initPayment() {
   document.getElementById("khqrPanel").hidden = method !== "khqr";
   document.getElementById("cashPanel").hidden = method !== "cash";
   document.getElementById("cardPanel").hidden = method !== "card";
-  document.getElementById("khqrAmount").textContent = formatCents(draft.totalCents);
 
   const timeLabel = PICKUP_TIME_LABELS[draft.pickupTime] || draft.pickupTime;
   document.getElementById("payCustomerName").textContent = draft.customerName;
   document.getElementById("payCustomerPhone").textContent = draft.customerPhone;
   document.getElementById("payPickupDetails").textContent = `${draft.pickupLocation} · ${timeLabel}`;
 
-  renderItemList(document.getElementById("paymentItems"), draft.items);
-
-  const discountRow = document.getElementById("paymentDiscountRow");
-  if (draft.discountCents > 0) {
-    discountRow.hidden = false;
-    document.getElementById("paymentDiscount").textContent = `-${formatCents(draft.discountCents)}`;
-  } else {
-    discountRow.hidden = true;
-  }
-  document.getElementById("paymentTotal").textContent = formatCents(draft.totalCents);
+  const renderPaymentPricing = pricing => {
+    document.getElementById("khqrAmount").textContent = formatCents(pricing.totalCents);
+    renderItemList(document.getElementById("paymentItems"), pricing.items);
+    const discountRow = document.getElementById("paymentDiscountRow");
+    if (pricing.discountCents > 0) {
+      discountRow.hidden = false;
+      document.getElementById("paymentDiscount").textContent = `-${formatCents(pricing.discountCents)}`;
+    } else {
+      discountRow.hidden = true;
+    }
+    document.getElementById("paymentTotal").textContent = formatCents(pricing.totalCents);
+  };
+  renderPaymentPricing(displayedPricing);
 
   const confirmBtn = document.getElementById("confirmPaymentBtn");
   confirmBtn.addEventListener("click", () => {
     confirmBtn.disabled = true;
     const pricing = calculateCartPricing();
     if (!pricing.items.length) {
+      sessionStorage.removeItem(CHECKOUT_DRAFT_KEY);
       emptyEl.hidden = false;
       contentEl.hidden = true;
+      return;
+    }
+    if (
+      pricing.totalCents !== displayedPricing.totalCents ||
+      pricing.items.length !== displayedPricing.items.length
+    ) {
+      displayedPricing = pricing;
+      renderPaymentPricing(pricing);
+      confirmBtn.disabled = false;
       return;
     }
 
