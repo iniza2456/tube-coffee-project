@@ -1,66 +1,44 @@
 /* Member 4 owns styles for checkout, demo payments, confirmation, and staff order management. */
 
 /* === Typography & Header (scoped to checkout, payment, confirmation) === */
-body[data-page="checkout"],
-body[data-page="payment"],
-body[data-page="confirmation"] {
+:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) {
   font-family: 'DM Sans', sans-serif;
   color: #1a1a1a;
 }
 
-body[data-page="checkout"] h1,
-body[data-page="checkout"] h2,
-body[data-page="checkout"] .site-name,
-body[data-page="payment"] h1,
-body[data-page="payment"] h2,
-body[data-page="payment"] .site-name,
-body[data-page="confirmation"] h1,
-body[data-page="confirmation"] h2,
-body[data-page="confirmation"] .site-name {
+:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) :is(h1, h2, .site-name) {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
 }
 
-body[data-page="checkout"] .site-header,
-body[data-page="payment"] .site-header,
-body[data-page="confirmation"] .site-header {
+:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .site-header {
   display: flex;
   padding: 10px;
 }
 
-body[data-page="checkout"] .header-content,
-body[data-page="payment"] .header-content,
-body[data-page="confirmation"] .header-content {
+:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .header-content {
   display: flex;
   align-items: center;
 }
 
-body[data-page="checkout"] .site-nav,
-body[data-page="payment"] .site-nav,
-body[data-page="confirmation"] .site-nav {
+:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .site-nav {
   display: flex;
   align-items: center;
   flex: 1;
   gap: 32px;
 }
 
-body[data-page="checkout"] .site-nav a,
-body[data-page="payment"] .site-nav a,
-body[data-page="confirmation"] .site-nav a {
+:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .site-nav a {
   color: var(--color-text);
   padding: 8px 14px;
   text-decoration: none;
 }
 
-body[data-page="checkout"] .site-nav a:first-child,
-body[data-page="payment"] .site-nav a:first-child,
-body[data-page="confirmation"] .site-nav a:first-child {
+:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .site-nav a:first-child {
   margin-left: auto;
 }
 
-body[data-page="checkout"] .site-nav a:last-child,
-body[data-page="payment"] .site-nav a:last-child,
-body[data-page="confirmation"] .site-nav a:last-child {
+:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .site-nav a:last-child {
   margin-left: auto;
   background-color: var(--color-accent);
   padding: 10px 28px;
@@ -510,17 +488,13 @@ body[data-page="confirmation"] .site-nav a:last-child {
     padding: 28px 22px;
   }
 
-  body[data-page="checkout"] .site-footer,
-  body[data-page="payment"] .site-footer,
-  body[data-page="confirmation"] .site-footer {
+  :is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .site-footer {
     flex-direction: column;
     align-items: flex-start;
     padding: 40px 28px;
   }
 
-  body[data-page="checkout"] .site-footer .footer-right,
-  body[data-page="payment"] .site-footer .footer-right,
-  body[data-page="confirmation"] .site-footer .footer-right {
+  :is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .site-footer .footer-right {
     align-items: flex-start;
   }
 }

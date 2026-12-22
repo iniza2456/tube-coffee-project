@@ -52,7 +52,7 @@ function calculateCartPricing() {
         ? entry.unitPriceCents
         : product?.priceCents;
       const name = entry.name || product?.name;
-      if (!name || !Number.isFinite(unitPriceCents)) return null;
+      if (!name || !Number.isFinite(unitPriceCents) || unitPriceCents < 0) return null;
 
       const options = entry.options || [entry.size, entry.ice, entry.sugar].filter(Boolean).join(" · ");
 
@@ -152,19 +152,15 @@ function setFieldError(input, errorId, message) {
 }
 
 function loadDraft(form) {
-  try {
-    const draft = JSON.parse(sessionStorage.getItem(CHECKOUT_DRAFT_KEY) || "null");
-    if (!draft) return;
-    if (draft.customerName) form.customerName.value = draft.customerName;
-    if (draft.customerPhone) form.customerPhone.value = draft.customerPhone;
-    if (draft.pickupLocation) form.pickupLocation.value = draft.pickupLocation;
-    if (draft.pickupTime) form.pickupTime.value = draft.pickupTime;
-    if (draft.paymentMethod) {
-      const radio = form.querySelector(`input[name="paymentMethod"][value="${CSS.escape(draft.paymentMethod)}"]`);
-      if (radio) radio.checked = true;
-    }
-  } catch {
-    sessionStorage.removeItem(CHECKOUT_DRAFT_KEY);
+  const draft = readCheckoutDraft();
+  if (!draft) return;
+  if (draft.customerName) form.customerName.value = draft.customerName;
+  if (draft.customerPhone) form.customerPhone.value = draft.customerPhone;
+  if (draft.pickupLocation) form.pickupLocation.value = draft.pickupLocation;
+  if (draft.pickupTime) form.pickupTime.value = draft.pickupTime;
+  if (draft.paymentMethod) {
+    const radio = form.querySelector(`input[name="paymentMethod"][value="${CSS.escape(draft.paymentMethod)}"]`);
+    if (radio) radio.checked = true;
   }
 }
 
@@ -285,6 +281,13 @@ function initPayment() {
   const confirmBtn = document.getElementById("confirmPaymentBtn");
   confirmBtn.addEventListener("click", () => {
     confirmBtn.disabled = true;
+    const pricing = calculateCartPricing();
+    if (!pricing.items.length) {
+      emptyEl.hidden = false;
+      contentEl.hidden = true;
+      return;
+    }
+
     const orders = readStore("orders");
     const order = {
       id: nextOrderId(orders),
@@ -294,11 +297,11 @@ function initPayment() {
       pickupLocation: draft.pickupLocation,
       pickupTime: draft.pickupTime,
       paymentMethod: method,
-      items: draft.items.map(item => ({ ...item })),
-      couponCode: draft.couponCode || null,
-      subtotalCents: draft.subtotalCents,
-      discountCents: draft.discountCents,
-      totalCents: draft.totalCents,
+      items: pricing.items.map(item => ({ ...item })),
+      couponCode: pricing.couponCode || null,
+      subtotalCents: pricing.subtotalCents,
+      discountCents: pricing.discountCents,
+      totalCents: pricing.totalCents,
       status: "pending"
     };
 
@@ -331,6 +334,17 @@ function initConfirmation() {
   document.getElementById("confirmOrderCode").textContent = `ORDER #${order.id} · DEMO`;
   renderItemList(document.getElementById("confirmItems"), order.items || []);
 
+  const discountEl = document.getElementById("confirmDiscount");
+  if (discountEl) {
+    if (order.discountCents > 0) {
+      const label = order.couponCode ? `Coupon (${order.couponCode})` : "Coupon discount";
+      discountEl.textContent = `${label}: -${formatCents(order.discountCents)}`;
+      discountEl.hidden = false;
+    } else {
+      discountEl.hidden = true;
+    }
+  }
+
   const timeLabel = PICKUP_TIME_LABELS[order.pickupTime] || order.pickupTime;
   document.getElementById("confirmPickup").textContent = `Pickup: ${order.pickupLocation} · ${timeLabel}`;
   const methodLabel = PAYMENT_LABELS[order.paymentMethod]?.title || order.paymentMethod;
@@ -345,6 +359,9 @@ if (currentPage === "checkout") {
   });
 } else if (currentPage === "payment") {
   initPayment();
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) window.location.reload();
+  });
 } else if (currentPage === "confirmation") {
   initConfirmation();
 }
