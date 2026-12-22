@@ -1,2 +1,49 @@
-/* Member 3 owns styles for cart, offers, and staff coupon management. */
+body[data_page="cart"],
+body[data-page="offers"] {
+  background: #fff9ed;
+  color: #222;
+  font-family: Arial, sans-serif;
+}
 
+.coupon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.coupon {
+  width: 250px;
+  padding: 25px;
+  border-radius: 20px;
+  background: #fedb29;
+}
+
+.coupon:nth-child(2) {
+  background: #f9d6e1;
+}
+
+.coupon:nth-child(3) {
+  background: #ddebbe;
+}
+
+.coupon:nth-child(4) {
+  background: #cfe6f7;
+}
+
+.coupon h2 {
+  font-size: 30px;
+  margin: 0 0 5px;
+}
+
+.coupon p {
+  margin: 5px 0;
+}
+
+button,
+.button {
+  background: #fefefe;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
