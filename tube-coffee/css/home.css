@@ -17,20 +17,23 @@ h3,
 /* === Homepage Header & Navigation === */
 /* Scoped under body[data-page="index"] so admin pages loading home.css keep their base.css layout. */
 body[data-page="index"] .site-header,
-body[data-page="menu"] .site-header {
+body[data-page="menu"] .site-header,
+body[data-page="offers"] .site-header {
   display: flex;
   padding: 10px;
 }
 
 body[data-page="index"] .header-content,
-body[data-page="menu"] .header-content {
+body[data-page="menu"] .header-content,
+body[data-page="offers"] .header-content {
   display: flex;
   align-items: center;
   
 }
 
 body[data-page="index"] .site-nav,
-body[data-page="menu"] .site-nav {
+body[data-page="menu"] .site-nav,
+body[data-page="offers"] .site-nav {
   display: flex;
   align-items: center;
   flex: 1;
@@ -38,7 +41,8 @@ body[data-page="menu"] .site-nav {
 }
 
 body[data-page="index"] .site-nav a,
-body[data-page="menu"] .site-nav a {
+body[data-page="menu"] .site-nav a,
+body[data-page="offers"] .site-nav a {
   color: var(--color-text);
   padding: 8px 14px;
   text-decoration: none;
@@ -46,12 +50,14 @@ body[data-page="menu"] .site-nav a {
 
 /* margin-left: auto on both first and last links centers the middle nav links while pushing Bag to the far right. */
 body[data-page="index"] .site-nav a:first-child,
-body[data-page="menu"] .site-nav a:first-child {
+body[data-page="menu"] .site-nav a:first-child,
+body[data-page="offers"] .site-nav a:first-child {
   margin-left: auto;
 }
 
 body[data-page="index"] .site-nav a:last-child,
-body[data-page="menu"] .site-nav a:last-child {
+body[data-page="menu"] .site-nav a:last-child,
+body[data-page="offers"] .site-nav a:last-child {
   margin-left: auto;
   background-color: var(--color-accent);
   padding: 10px 28px;
@@ -376,7 +382,8 @@ body[data-page="index"] .starter-panel .starter-links li:last-child a:hover {
 
 /* === Homepage Footer === */
 /* Scoped to index so .container.site-footer on admin pages keeps base.css styling. */
-body[data-page="index"] .container.site-footer {
+body[data-page="index"] .container.site-footer,
+body[data-page="offers"] .container.site-footer {
   max-width: 100%;
   width: 100%;
   box-sizing: border-box;
@@ -415,13 +422,15 @@ body[data-page="index"] .container.site-footer {
     padding: 36px 28px;
   }
 
-  body[data-page="index"] .container.site-footer {
+  body[data-page="index"] .container.site-footer,
+body[data-page="offers"] .container.site-footer {
     flex-direction: column;
     align-items: flex-start;
     padding: 40px 28px;
   }
 
-  body[data-page="index"] .site-footer .footer-right {
+  body[data-page="index"] .site-footer .footer-right,
+  body[data-page="offers"] .site-footer .footer-right {
     align-items: flex-start;
   }
 }
