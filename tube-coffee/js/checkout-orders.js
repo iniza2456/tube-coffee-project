@@ -368,6 +368,182 @@ function initConfirmation() {
   document.getElementById("confirmPaymentMethod").textContent = `Payment: ${methodLabel} · Total ${formatCents(order.totalCents)}`;
 }
 
+function formatOrderPlaced(placedAt) {
+  if (!placedAt) return "—";
+  const date = new Date(placedAt);
+  if (Number.isNaN(date.getTime())) return String(placedAt);
+  const now = new Date();
+  const isToday = date.toDateString() === now.toDateString();
+  const timeStr = date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  return isToday ? `Today, ${timeStr}` : `${date.toLocaleDateString([], { month: "short", day: "numeric" })}, ${timeStr}`;
+}
+
+function initAdminOrders() {
+  const tbody = document.getElementById("ordersTableBody");
+  const emptyState = document.getElementById("ordersEmptyState");
+  const searchInput = document.getElementById("orderSearchInput");
+  const filterButtons = Array.from(document.querySelectorAll(".filter-pill"));
+  if (!tbody) return;
+
+  let activeStatus = "all";
+  let searchQuery = "";
+
+  function renderOrders() {
+    const orders = readStore("orders") || [];
+    const filtered = orders.filter(order => {
+      const status = String(order.status || "pending").toLowerCase();
+      const matchesStatus = activeStatus === "all" || status === activeStatus;
+      const q = searchQuery.trim().toLowerCase();
+      const matchesSearch =
+        !q ||
+        String(order.id || "").toLowerCase().includes(q) ||
+        String(order.customerName || "").toLowerCase().includes(q);
+      return matchesStatus && matchesSearch;
+    });
+
+    tbody.innerHTML = "";
+    if (emptyState) emptyState.hidden = filtered.length > 0;
+
+    filtered.forEach(order => {
+      const tr = document.createElement("tr");
+      const status = String(order.status || "pending").toLowerCase();
+      const statusClass = status === "completed" ? "status-completed" : status === "preparing" ? "status-preparing" : "status-pending";
+
+      tr.innerHTML = `
+        <td class="order-id-cell">${order.id || "—"}</td>
+        <td>${order.customerName || "Guest"}</td>
+        <td>${formatOrderPlaced(order.placedAt || order.createdAt)}</td>
+        <td><span class="status-pill ${statusClass}">${status}</span></td>
+        <td class="order-total-cell">${formatCents(order.totalCents || 0)}</td>
+        <td class="row-arrow"><a href="order.html?id=${encodeURIComponent(order.id || "")}" aria-label="View order ${order.id || ""}">&rsaquo;</a></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeStatus = btn.dataset.status || "all";
+      filterButtons.forEach(b => b.classList.toggle("is-active", b === btn));
+      renderOrders();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      renderOrders();
+    });
+  }
+
+  renderOrders();
+}
+
+function initAdminOrderDetail() {
+  const params = new URLSearchParams(window.location.search);
+  const orderId = params.get("id");
+  const orders = readStore("orders") || [];
+  const order = orders.find(o => String(o.id) === String(orderId));
+
+  const grid = document.getElementById("orderDetailGrid");
+  const notFound = document.getElementById("orderNotFound");
+
+  if (!order) {
+    if (grid) grid.hidden = true;
+    if (notFound) notFound.hidden = false;
+    return;
+  }
+
+  document.getElementById("orderTitle").textContent = `Order ${order.id}`;
+  document.getElementById("orderPlaced").textContent = `Placed ${formatOrderPlaced(order.placedAt || order.createdAt)}`;
+
+  const itemsList = document.getElementById("orderItemsList");
+  if (itemsList) {
+    itemsList.innerHTML = "";
+    (order.items || []).forEach(item => {
+      const row = document.createElement("div");
+      row.className = "detail-item-row";
+      const qty = item.quantity || 1;
+      const lineTotal = item.lineTotalCents ?? (item.unitPriceCents || 0) * qty;
+      const metaParts = [item.size, item.ice, item.sugar].filter(Boolean);
+      const metaText = metaParts.length ? metaParts.join(" · ") : "Standard";
+      row.innerHTML = `
+        <div>
+          <p class="detail-item-name">${item.name || "Drink"} &times; ${qty}</p>
+          <p class="detail-item-meta">${metaText}</p>
+        </div>
+        <span class="detail-item-price">${formatCents(lineTotal)}</span>
+      `;
+      itemsList.appendChild(row);
+    });
+  }
+
+  const discountRow = document.getElementById("orderDiscountRow");
+  if (discountRow && (order.discountCents || 0) > 0) {
+    document.getElementById("orderDiscountLabel").textContent = order.couponCode || "Coupon";
+    document.getElementById("orderDiscountAmount").textContent = `-${formatCents(order.discountCents)}`;
+    discountRow.hidden = false;
+  }
+
+  document.getElementById("orderTotalAmount").textContent = formatCents(order.totalCents || 0);
+  document.getElementById("detailCustomer").textContent = order.customerName || "Guest";
+  document.getElementById("detailPhone").textContent = order.customerPhone || order.phone || "—";
+  document.getElementById("detailPickup").textContent = order.pickupLocation || "BKK1, Phnom Penh";
+  document.getElementById("detailPayment").textContent = PAYMENT_LABELS[order.paymentMethod]?.title || order.paymentMethod || "—";
+
+  const badge = document.getElementById("orderStatusBadge");
+  const select = document.getElementById("orderStatusSelect");
+  const actionBtn = document.getElementById("orderActionBtn");
+  const breadcrumb = document.getElementById("orderBreadcrumb");
+
+  function syncStatusUI(status) {
+    const normalized = String(status || "pending").toLowerCase();
+    if (badge) {
+      badge.textContent = normalized;
+      badge.className = `status-pill ${normalized === "completed" ? "status-completed" : normalized === "preparing" ? "status-preparing" : "status-pending"}`;
+    }
+    if (select) select.value = normalized;
+    if (breadcrumb) breadcrumb.textContent = normalized === "preparing" ? "Order preparing" : "Order detail";
+    if (actionBtn) {
+      if (normalized === "pending") {
+        actionBtn.textContent = "Mark as preparing";
+      } else if (normalized === "preparing") {
+        actionBtn.textContent = "Return to orders";
+      } else {
+        actionBtn.textContent = "Return to orders";
+      }
+    }
+  }
+
+  function saveStatus(newStatus) {
+    const currentOrders = readStore("orders") || [];
+    const target = currentOrders.find(o => String(o.id) === String(order.id));
+    if (target) {
+      target.status = newStatus;
+      writeStore("orders", currentOrders);
+    }
+    order.status = newStatus;
+    syncStatusUI(newStatus);
+  }
+
+  if (select) {
+    select.addEventListener("change", () => saveStatus(select.value));
+  }
+
+  if (actionBtn) {
+    actionBtn.addEventListener("click", () => {
+      const current = String(order.status || "pending").toLowerCase();
+      if (current === "pending") {
+        saveStatus("preparing");
+      } else {
+        window.location.href = "orders.html";
+      }
+    });
+  }
+
+  syncStatusUI(order.status);
+}
+
 const currentPage = document.body.dataset.page;
 if (currentPage === "checkout") {
   initCheckout();
@@ -381,4 +557,8 @@ if (currentPage === "checkout") {
   });
 } else if (currentPage === "confirmation") {
   initConfirmation();
+} else if (currentPage === "admin-orders") {
+  initAdminOrders();
+} else if (currentPage === "admin-order") {
+  initAdminOrderDetail();
 }

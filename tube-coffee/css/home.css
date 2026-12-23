@@ -18,14 +18,16 @@ h3,
 /* Scoped under body[data-page="index"] so admin pages loading home.css keep their base.css layout. */
 body[data-page="index"] .site-header,
 body[data-page="menu"] .site-header,
-body[data-page="offers"] .site-header {
+body[data-page="offers"] .site-header,
+body[data-page="admin-login"] .site-header {
   display: flex;
   padding: 10px;
 }
 
 body[data-page="index"] .header-content,
 body[data-page="menu"] .header-content,
-body[data-page="offers"] .header-content {
+body[data-page="offers"] .header-content,
+body[data-page="admin-login"] .header-content {
   display: flex;
   align-items: center;
   
@@ -33,7 +35,8 @@ body[data-page="offers"] .header-content {
 
 body[data-page="index"] .site-nav,
 body[data-page="menu"] .site-nav,
-body[data-page="offers"] .site-nav {
+body[data-page="offers"] .site-nav,
+body[data-page="admin-login"] .site-nav {
   display: flex;
   align-items: center;
   flex: 1;
@@ -42,7 +45,8 @@ body[data-page="offers"] .site-nav {
 
 body[data-page="index"] .site-nav a,
 body[data-page="menu"] .site-nav a,
-body[data-page="offers"] .site-nav a {
+body[data-page="offers"] .site-nav a,
+body[data-page="admin-login"] .site-nav a {
   color: var(--color-text);
   padding: 8px 14px;
   text-decoration: none;
@@ -51,13 +55,15 @@ body[data-page="offers"] .site-nav a {
 /* margin-left: auto on both first and last links centers the middle nav links while pushing Bag to the far right. */
 body[data-page="index"] .site-nav a:first-child,
 body[data-page="menu"] .site-nav a:first-child,
-body[data-page="offers"] .site-nav a:first-child {
+body[data-page="offers"] .site-nav a:first-child,
+body[data-page="admin-login"] .site-nav a:first-child {
   margin-left: auto;
 }
 
 body[data-page="index"] .site-nav a:last-child,
 body[data-page="menu"] .site-nav a:last-child,
-body[data-page="offers"] .site-nav a:last-child {
+body[data-page="offers"] .site-nav a:last-child,
+body[data-page="admin-login"] .site-nav a:last-child {
   margin-left: auto;
   background-color: var(--color-accent);
   padding: 10px 28px;
@@ -466,16 +472,7 @@ body[data-page="admin-index"] .admin-brand {
   padding: 0 8px 24px;
 }
 
-body[data-page="admin-index"] .admin-brand-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background-color: var(--color-accent, #ffd633);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-}
+
 
 body[data-page="admin-index"] .admin-brand-text {
   display: flex;
