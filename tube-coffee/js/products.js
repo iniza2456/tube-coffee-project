@@ -293,3 +293,15 @@ function showDrink() {
 if (page === "menu") showMenu();
 if (page === "drink") showDrink();
 if (page === "menu" || page === "drink") updateCartCount();
+
+window.addEventListener("pageshow", () => {
+  if (page === "menu" || page === "drink") {
+    updateCartCount();
+  }
+});
+
+window.addEventListener("storage", (event) => {
+  if (event.key === "tube-coffee:cart" && (page === "menu" || page === "drink")) {
+    updateCartCount();
+  }
+});

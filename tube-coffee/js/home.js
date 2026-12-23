@@ -209,3 +209,15 @@ function renderAdminDashboard() {
 if (document.body?.dataset.page === "admin-index") {
   renderAdminDashboard();
 }
+
+window.addEventListener("pageshow", () => {
+  if (document.body?.dataset.page === "index") {
+    updateCartCount();
+  }
+});
+
+window.addEventListener("storage", (event) => {
+  if (event.key === "tube-coffee:cart" && document.body?.dataset.page === "index") {
+    updateCartCount();
+  }
+});

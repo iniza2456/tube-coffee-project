@@ -50,3 +50,29 @@ if (document.body.dataset.page === "offers") {
     card.appendChild(button);
   });
 }
+
+function updateBagCount() {
+  const cart = readStore("cart");
+  const items = Array.isArray(cart.items) ? cart.items : [];
+  const total = items.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+  const cartLink = document.querySelector('.site-nav a[href$="cart.html"]');
+  if (cartLink) {
+    cartLink.textContent = `Bag (${total})`;
+  }
+}
+
+if (document.body?.dataset.page === "offers") {
+  updateBagCount();
+}
+
+window.addEventListener("pageshow", () => {
+  if (document.body?.dataset.page === "offers") {
+    updateBagCount();
+  }
+});
+
+window.addEventListener("storage", (event) => {
+  if (event.key === "tube-coffee:cart" && document.body?.dataset.page === "offers") {
+    updateBagCount();
+  }
+});
