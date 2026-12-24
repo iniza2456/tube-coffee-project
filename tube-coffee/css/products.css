@@ -576,8 +576,7 @@
 }
 
 /* Hide labels visually while keeping them available to screen readers. */
-.menu-page .visually-hidden,
-.drink-page .visually-hidden {
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -690,4 +689,255 @@
     width: calc(100% + 44px);
     margin-left: -44px;
   }
+}
+
+/* Set the staff product pages' colors and basic type. */
+.admin-products-page,
+.admin-product-form-page {
+  min-height: 100vh;
+  background: #fbf6ed;
+  color: #29231c;
+}
+
+/* Keep the admin page content inside the same centered width as the shared header. */
+.admin-content {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.admin-breadcrumb { margin: 0 0 12px; color: #80786e; font-size: 11px; }
+.admin-breadcrumb a { color: #29231c; }
+
+.admin-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.admin-page-heading h1 {
+  margin: 0 0 4px;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.admin-page-heading p {
+  margin: 0;
+  color: #80786e;
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+}
+
+/* Use consistent styles for save, cancel, and remove actions. */
+.admin-primary-button,
+.admin-secondary-button,
+.admin-danger-button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 15px;
+  color: #29231c;
+  font-family: system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-primary-button { background: #ffd438; }
+.admin-secondary-button { border: 1px solid #e9e0d4; background: #fffdfa; }
+.admin-danger-button { background: #29231c; color: #fff; }
+
+/* Lay out search and category/status filters. */
+.admin-product-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px 150px;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-family: system-ui, sans-serif;
+}
+
+.admin-search {
+  display: flex;
+  min-width: 0;
+  min-height: 36px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e9e0d4;
+  border-radius: 8px;
+  background: #fffdfa;
+  padding: 0 10px;
+}
+
+.admin-search > span:first-child { color: #80786e; font-size: 19px; }
+
+.admin-search input,
+.admin-select {
+  min-width: 0;
+  border: 1px solid #e9e0d4;
+  border-radius: 8px;
+  background: #fffdfa;
+  color: #29231c;
+  font: inherit;
+  font-size: 11px;
+}
+
+.admin-search input { width: 100%; border: 0; outline: 0; }
+.admin-select { width: 100%; min-height: 36px; padding: 0 10px; }
+
+/* Make the products table scroll horizontally when needed. */
+.admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e9e0d4;
+  border-radius: 10px;
+  background: #fffdfa;
+}
+
+.admin-products-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: system-ui, sans-serif;
+  font-size: 11px;
+  text-align: left;
+}
+
+.admin-products-table th { color: #80786e; font-size: 9px; font-weight: 600; }
+
+.admin-products-table th,
+.admin-products-table td {
+  border-bottom: 1px solid #f0ebe4;
+  padding: 8px 10px;
+  vertical-align: middle;
+}
+
+.admin-products-table tbody tr:last-child td { border-bottom: 0; }
+
+.admin-product-cell { display: flex; min-width: 180px; align-items: center; gap: 9px; }
+
+.admin-product-thumb {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #f5eddf;
+  place-items: center;
+}
+
+.admin-product-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.admin-product-thumb span { color: #80786e; font-size: 9px; }
+.admin-product-name { display: block; font-weight: 650; }
+
+.admin-product-description {
+  display: block;
+  max-width: 280px;
+  overflow: hidden;
+  color: #80786e;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-status-pill { display: inline-block; border-radius: 999px; background: #e3efcf; padding: 4px 8px; font-size: 9px; font-weight: 650; }
+.admin-status-pill.is-hidden { background: #eee9e2; color: #80786e; }
+
+.admin-edit-link {
+  display: inline-grid;
+  width: 27px;
+  height: 27px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #29231c;
+  font-size: 14px;
+  place-items: center;
+  text-decoration: none;
+}
+
+.admin-edit-link:hover { border-color: #e9e0d4; background: #fff8e4; }
+.admin-empty { margin: 0; padding: 24px; color: #80786e; font: 12px system-ui, sans-serif; text-align: center; }
+
+/* Arrange the product form and image preview in two columns. */
+.admin-back-link { display: inline-block; margin-bottom: 14px; color: #29231c; font: 11px system-ui, sans-serif; text-decoration: none; }
+.admin-form-heading { margin-bottom: 16px; }
+.admin-form-layout { display: grid; grid-template-columns: 2fr 1fr; align-items: start; gap: 16px; }
+
+.admin-product-form,
+.admin-photo-panel,
+.admin-remove-confirm {
+  border: 1px solid #e9e0d4;
+  border-radius: 10px;
+  background: #fffdfa;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+}
+
+/* Set the form field grid and label styles. */
+.admin-product-form { display: grid; gap: 12px; }
+.admin-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.admin-field { display: grid; min-width: 0; gap: 5px; font-size: 10px; font-weight: 700; }
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+  width: 100%;
+  min-height: 34px;
+  border: 1px solid #e9e0d4;
+  border-radius: 7px;
+  background: #fff;
+  padding: 8px 10px;
+  color: #29231c;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.admin-field textarea { min-height: 72px; resize: vertical; }
+.admin-form-error { min-height: 0; margin: 0; color: #a32d21; font-size: 11px; }
+
+.admin-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #f0ebe4;
+  padding-top: 10px;
+}
+
+.admin-danger-link { margin-left: auto; color: #5b5147; font-size: 10px; text-decoration: none; }
+
+/* Show a selected photo and the upload control. */
+.admin-photo-panel h2 { margin: 0 0 9px; font-size: 13px; font-weight: 650; }
+.admin-photo-preview { display: grid; min-height: 130px; overflow: hidden; border-radius: 7px; background: #f7f0e5; color: #80786e; font-size: 10px; place-items: center; }
+.admin-photo-preview img { width: 100%; max-height: 220px; object-fit: contain; }
+
+.admin-image-path-field { margin-top: 10px; }
+.admin-photo-note { margin: 8px 0 0; color: #80786e; font-size: 9px; }
+
+/* Give product removal its own confirmation panel. */
+.admin-remove-confirm { max-width: 500px; }
+.admin-remove-icon { display: grid; width: 30px; height: 30px; border-radius: 8px; background: #fbe3d8; place-items: center; }
+.admin-remove-confirm h2 { margin: 10px 0 5px; font-size: 24px; font-weight: 500; }
+.admin-remove-confirm p { color: #80786e; font-size: 11px; }
+
+/* Stack the image panel above the form on smaller screens. */
+@media (max-width: 760px) {
+  .admin-form-layout { grid-template-columns: 1fr; }
+  .admin-photo-panel { order: -1; }
+}
+
+/* Tighten the product table and form layout on phones. */
+@media (max-width: 480px) {
+  .admin-content { padding-top: 20px; padding-bottom: 20px; }
+  .admin-page-heading { align-items: flex-start; flex-direction: column; }
+  .admin-product-toolbar { grid-template-columns: 1fr 1fr; }
+  .admin-search { grid-column: 1 / 3; }
+  .admin-select { min-width: 0; }
+  .admin-form-row { grid-template-columns: 1fr; }
+  .admin-products-table { min-width: 620px; }
 }
