@@ -148,7 +148,7 @@ function renderAdminDashboard() {
   const activeProducts = products.filter((p) => p.active);
   const categories = new Set(activeProducts.map((p) => p.category).filter(Boolean));
   const activeCoupons = coupons.filter((c) => c.active);
-  const queueOrders = orders.filter((o) => o.status !== "Completed");
+  const queueOrders = orders.filter((o) => String(o.status || "").toLowerCase() !== "completed");
   const totalSalesCents = orders.reduce((sum, o) => sum + (o.totalCents || 0), 0);
 
   const pickupHeadline = document.getElementById("pickupHeadline");
@@ -184,10 +184,11 @@ function renderAdminDashboard() {
     recentOrdersBody.innerHTML = recent
       .map((order) => {
         const status = order.status || "Pending";
+        const normalizedStatus = String(status).toLowerCase();
         const statusClass =
-          status === "Completed"
+          normalizedStatus === "completed"
             ? "status-completed"
-            : status === "Preparing"
+            : normalizedStatus === "preparing"
               ? "status-preparing"
               : "status-pending";
         const total = `$${((order.totalCents || 0) / 100).toFixed(2)}`;

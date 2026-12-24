@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manage products | TUBE Coffee</title>
+  <meta name="description" content="Manage drinks shown in the TUBE Coffee menu.">
+  <title>Products | TUBE Coffee Staff</title>
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/products.css">
   <script type="module" src="../../js/products.js"></script>
 </head>
-<body data-page="admin-products">
+<body class="admin-products-page" data-page="admin-products">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-content">
@@ -22,17 +23,47 @@
     </div>
   </header>
 
-  <main class="container page" id="main">
-    <h1>Manage products</h1>
-    <!-- Member 2. List drinks and add links to create, edit, and remove products. -->
-    <section class="starter-panel" aria-label="Starter content">
-      <p>List drinks and add links to create, edit, and remove products.</p>
-      <nav aria-label="Related starter pages">
-        <ul class="starter-links">
-          <li><a href="product-form.html">Product form</a></li>
-        </ul>
-      </nav>
-    </section>
+  <main class="container page admin-content" id="main">
+    <div class="admin-page-heading">
+      <div>
+        <h1>Products</h1>
+        <p>Manage drinks and how they appear on the menu.</p>
+      </div>
+      <a class="admin-primary-button" href="product-form.html">Add product</a>
+    </div>
+    <div class="admin-product-toolbar">
+      <label class="admin-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="adminProductSearch" type="search" placeholder="Search drinks" autocomplete="off">
+      </label>
+      <label class="visually-hidden" for="adminCategoryFilter">Filter by category</label>
+      <select id="adminCategoryFilter" class="admin-select">
+        <option value="all">All categories</option>
+      </select>
+      <label class="visually-hidden" for="adminStatusFilter">Filter by status</label>
+      <select id="adminStatusFilter" class="admin-select">
+        <option value="all">All status</option>
+        <option value="active">Active</option>
+        <option value="hidden">Hidden</option>
+      </select>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-products-table">
+        <thead>
+          <tr>
+            <th scope="col">Product</th>
+            <th scope="col">Category</th>
+            <th scope="col">Price</th>
+            <th scope="col">Visibility</th>
+            <th scope="col">
+              <span class="visually-hidden">Actions</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="adminProductRows"></tbody>
+      </table>
+      <p class="admin-empty" id="adminProductEmpty" hidden>No products match those filters.</p>
+    </div>
   </main>
 
   <footer class="container site-footer">
@@ -40,4 +71,3 @@
   </footer>
 </body>
 </html>
-
