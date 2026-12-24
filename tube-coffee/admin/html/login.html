@@ -10,34 +10,44 @@
 </head>
 <body data-page="admin-login">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-content">
-      <a class="site-name" href="../../cutomer/index.html">TUBE Coffee</a>
-      <nav class="site-nav" aria-label="Staff navigation">
-        <a href="../index.html">Dashboard</a>
-        <a href="products.html">Products</a>
-        <a href="coupons.html">Coupons</a>
-        <a href="orders.html">Orders</a>
-      </nav>
+  <header class="login-topbar">
+    <div class="login-topbar-inner">
+      <a class="admin-brand" href="../../cutomer/index.html">
+        <span class="admin-brand-icon" aria-hidden="true">☕</span>
+        <span class="admin-brand-text">
+          <strong>TUBE</strong>
+          <small>COFFEE</small>
+        </span>
+      </a>
+      <a class="login-storefront-btn" href="../../cutomer/index.html">Storefront</a>
     </div>
   </header>
 
-  <main class="container page" id="main">
-    <h1>Staff sign-in</h1>
-    <!-- Member 1. Add the demo entry form and link it to the staff dashboard. -->
-    <section class="starter-panel" aria-label="Starter content">
-      <p>Add the demo entry form and link it to the staff dashboard.</p>
-      <nav aria-label="Related starter pages">
-        <ul class="starter-links">
-          <li><a href="../index.html">Staff dashboard</a></li>
-        </ul>
-      </nav>
+  <main class="login-main" id="main">
+    <section class="login-grid" aria-label="Staff sign-in">
+      <div class="login-media">
+        <img src="../../assets/Tube-alldrinks.jpg" alt="TUBE Coffee drinks">
+      </div>
+
+      <div class="login-card">
+        <div class="login-lock-badge" aria-hidden="true">🔒</div>
+        <h1>Staff access</h1>
+        <p class="login-subtitle">Enter the demo workspace to manage drinks, coupons and pickup orders.</p>
+
+        <form class="login-form" action="../index.html" method="get">
+          <label for="demoEmail">Demo email</label>
+          <input id="demoEmail" name="email" type="email" value="staff@example.com" required>
+
+          <label for="demoPasscode">Demo passcode</label>
+          <input id="demoPasscode" name="passcode" type="password" value="••••••••" required>
+
+          <button class="login-submit-btn" type="submit">Enter demo workspace</button>
+        </form>
+
+        <p class="login-note">This preview uses sample data.</p>
+      </div>
     </section>
   </main>
-
-  <footer class="container site-footer">
-    <a href="../../cutomer/index.html">Return to the storefront</a>
-  </footer>
 </body>
 </html>
 
