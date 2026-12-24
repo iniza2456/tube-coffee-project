@@ -5,39 +5,108 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Order details | TUBE Coffee</title>
   <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/checkout-orders.css">
+  <link rel="stylesheet" href="../../css/order.css">
   <script type="module" src="../../js/checkout-orders.js"></script>
 </head>
 <body data-page="admin-order">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-content">
-      <a class="site-name" href="../../cutomer/index.html">TUBE Coffee</a>
-      <nav class="site-nav" aria-label="Staff navigation">
-        <a href="../index.html">Dashboard</a>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" aria-label="Staff sidebar">
+      <a class="admin-brand" href="../../cutomer/index.html">
+        <span class="admin-brand-text">
+          <strong>TUBE COFFEE</strong>
+        </span>
+      </a>
+
+      <p class="admin-nav-label">Store management</p>
+      <nav class="admin-nav" aria-label="Staff navigation">
+        <a href="../index.html">Overview</a>
         <a href="products.html">Products</a>
         <a href="coupons.html">Coupons</a>
-        <a href="orders.html">Orders</a>
+        <a href="orders.html" aria-current="page">Orders</a>
       </nav>
+
+      <div class="admin-sidebar-footer">
+        <a class="admin-btn-outline" href="../../cutomer/index.html">Open storefront</a>
+        <a class="admin-exit-link" href="../../cutomer/index.html">Exit demo</a>
+      </div>
+    </aside>
+
+    <div class="admin-main-wrap">
+      <header class="admin-topbar">
+        <p class="admin-breadcrumb">STAFF DEMO &rsaquo; <span id="orderBreadcrumb">Order detail</span></p>
+        <span class="admin-location-pill">BKK1 &middot; Phnom Penh</span>
+      </header>
+
+      <main class="admin-main" id="main">
+        <a class="back-link" href="orders.html">&larr; Pickup orders</a>
+
+        <section class="order-detail-header" aria-label="Order header">
+          <h1 id="orderTitle">Order</h1>
+          <p id="orderPlaced">Placed —</p>
+        </section>
+
+        <p class="orders-empty" id="orderNotFound" hidden>Order not found. <a href="orders.html">Return to pickup orders</a>.</p>
+
+        <div class="order-detail-grid" id="orderDetailGrid">
+          <div class="order-detail-left">
+            <section class="detail-card" aria-label="Order items">
+              <h2>Order items</h2>
+              <div class="detail-items-list" id="orderItemsList"></div>
+              <div class="detail-discount-row" id="orderDiscountRow" hidden>
+                <span id="orderDiscountLabel">Coupon</span>
+                <span id="orderDiscountAmount">-$0.00</span>
+              </div>
+              <div class="detail-total-row">
+                <strong>Order total</strong>
+                <strong id="orderTotalAmount">$0.00</strong>
+              </div>
+            </section>
+
+            <section class="detail-card" aria-label="Pickup details">
+              <h2>Pickup details</h2>
+              <dl class="pickup-details-list">
+                <div class="pickup-detail-row">
+                  <dt>Customer</dt>
+                  <dd id="detailCustomer">—</dd>
+                </div>
+                <div class="pickup-detail-row">
+                  <dt>Phone</dt>
+                  <dd id="detailPhone">—</dd>
+                </div>
+                <div class="pickup-detail-row">
+                  <dt>Pickup</dt>
+                  <dd id="detailPickup">—</dd>
+                </div>
+                <div class="pickup-detail-row">
+                  <dt>Payment</dt>
+                  <dd id="detailPayment">—</dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+
+          <aside class="order-detail-right">
+            <section class="detail-card" aria-label="Order status">
+              <div class="status-card-header">
+                <h2>Order status</h2>
+                <span class="status-pill status-pending" id="orderStatusBadge">Pending</span>
+              </div>
+
+              <label class="status-select-label" for="orderStatusSelect">Update status</label>
+              <select id="orderStatusSelect" class="status-select">
+                <option value="pending">Pending</option>
+                <option value="preparing">Preparing</option>
+                <option value="completed">Completed</option>
+              </select>
+
+              <button type="button" class="status-action-btn" id="orderActionBtn">Mark as preparing</button>
+            </section>
+          </aside>
+        </div>
+      </main>
     </div>
-  </header>
-
-  <main class="container page" id="main">
-    <h1>Order details</h1>
-    <!-- Member 4. Read the order ID from the URL and add controls to update its status. -->
-    <section class="starter-panel" aria-label="Starter content">
-      <p>Read the order ID from the URL and add controls to update its status.</p>
-      <nav aria-label="Related starter pages">
-        <ul class="starter-links">
-          <li><a href="orders.html">Pickup orders</a></li>
-        </ul>
-      </nav>
-    </section>
-  </main>
-
-  <footer class="container site-footer">
-    <a href="../../cutomer/index.html">Return to the storefront</a>
-  </footer>
+  </div>
 </body>
 </html>
-
