@@ -1,53 +1,4 @@
-/* Member 4 owns styles for checkout, demo payments, confirmation, and staff order management. */
-
-/* === Typography & Header (scoped to checkout, payment, confirmation) === */
-:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) {
-  font-family: 'DM Sans', sans-serif;
-  color: #1a1a1a;
-}
-
-:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) :is(h1, h2, .site-name) {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 800;
-}
-
-:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .site-header {
-  display: flex;
-  padding: 10px;
-}
-
-:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .header-content {
-  display: flex;
-  align-items: center;
-}
-
-:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .site-nav {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  gap: 32px;
-}
-
-:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .site-nav a {
-  color: var(--color-text);
-  padding: 8px 14px;
-  text-decoration: none;
-}
-
-:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .site-nav a:first-child {
-  margin-left: auto;
-}
-
-:is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .site-nav a:last-child {
-  margin-left: auto;
-  background-color: var(--color-accent);
-  padding: 10px 28px;
-  border-radius: 999px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
+/* Styles for checkout.html, payment.html, and confirmation.html. */
 
 /* === Checkout Layout === */
 .checkout-title {
@@ -91,8 +42,8 @@
   font: inherit;
   font-size: 14px;
   color: var(--color-text);
-  background: #ffffff;
-  border: 1px solid transparent;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
   border-radius: 14px;
   padding: 14px 16px;
 }
@@ -101,20 +52,14 @@
   color: #9e9e9e;
 }
 
-.field-group input:focus,
-.field-group select:focus {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
-}
-
 .field-group [aria-invalid="true"] {
-  border-color: #b43c2f;
+  border-color: var(--color-danger);
 }
 
 .field-error {
   margin: 0;
   font-size: 12px;
-  color: #b43c2f;
+  color: var(--color-danger);
 }
 
 .field-error:empty {
@@ -134,10 +79,13 @@
   flex-direction: column;
   gap: 4px;
   padding: 18px 16px;
-  background: #ffffff;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
   border-radius: 14px;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .payment-option input[type="radio"] {
@@ -154,6 +102,7 @@
 
 .payment-option:has(input:checked) {
   background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .payment-option-title {
@@ -163,7 +112,7 @@
 
 .payment-option-desc {
   font-size: 12px;
-  color: #666666;
+  color: var(--color-muted);
 }
 
 .payment-option:has(input:checked) .payment-option-desc {
@@ -173,19 +122,20 @@
 .demo-note {
   margin: 16px 0 0;
   font-size: 12px;
-  color: #777777;
+  color: var(--color-muted);
 }
 
 /* === Order Summary Card === */
 .summary-card {
-  background: #ffffff;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
   border-radius: 24px;
   padding: 28px;
 }
 
 .empty-cart {
   margin-bottom: 16px;
-  color: #666666;
+  color: var(--color-muted);
   font-size: 14px;
 }
 
@@ -223,7 +173,7 @@
 
 .summary-item-meta {
   font-size: 12px;
-  color: #777777;
+  color: var(--color-muted);
 }
 
 .summary-item-price {
@@ -233,9 +183,11 @@
 
 .summary-totals {
   margin: 0 0 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .total-row {
@@ -247,7 +199,7 @@
 
 .discount-row dt,
 .discount-row dd {
-  color: #777777;
+  color: #166534;
 }
 
 .total-row dd {
@@ -264,7 +216,7 @@
   font: inherit;
   font-size: 14px;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--color-text);
   background: var(--color-accent);
   border: none;
   border-radius: 999px;
@@ -274,7 +226,7 @@
 }
 
 .btn-place-order:hover:not(:disabled) {
-  background: #f2c800;
+  background: var(--color-accent-hover);
 }
 
 .btn-place-order:disabled {
@@ -298,7 +250,8 @@
 
 .payment-card,
 .status-card {
-  background: #ffffff;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
   border-radius: 24px;
   padding: 36px;
 }
@@ -312,7 +265,7 @@
 .status-subtitle {
   margin: 0 0 24px;
   font-size: 14px;
-  color: #666666;
+  color: var(--color-muted);
 }
 
 .order-eyebrow {
@@ -326,7 +279,7 @@
 
 .khqr-box {
   max-width: 240px;
-  margin: 0 0 20px;
+  margin: 0 auto 20px;
   border: 1px solid var(--color-border);
   border-radius: 16px;
   overflow: hidden;
@@ -334,9 +287,9 @@
 }
 
 .khqr-header {
-  background: #b43c2f;
+  background: var(--color-danger);
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-heading);
   font-weight: 800;
   letter-spacing: 0.08em;
   padding: 10px;
@@ -344,7 +297,7 @@
 
 .khqr-body {
   padding: 16px;
-  background: #ffffff;
+  background: var(--color-card);
 }
 
 .khqr-code {
@@ -356,7 +309,7 @@
   margin: 0 0 4px;
   font-size: 12px;
   font-weight: 700;
-  color: #666666;
+  color: var(--color-muted);
 }
 
 .khqr-amount {
@@ -389,7 +342,7 @@
   text-align: center;
   font-size: 14px;
   font-weight: 700;
-  color: #666666;
+  color: var(--color-muted);
   text-decoration: none;
 }
 
@@ -414,7 +367,7 @@
 }
 
 .pickup-recap dt {
-  color: #777777;
+  color: var(--color-muted);
 }
 
 .pickup-recap dd {
@@ -449,7 +402,7 @@
 .confirmation-meta {
   text-align: left;
   font-size: 13px;
-  color: #666666;
+  color: var(--color-muted);
   margin: 0 0 28px;
 }
 
@@ -457,7 +410,7 @@
   margin: 0 0 4px;
 }
 
-/* === Mobile (matches Figma mobile stack) === */
+/* === Mobile === */
 @media (max-width: 768px) {
   .checkout-layout,
   .payment-layout {
@@ -477,24 +430,9 @@
     display: none;
   }
 
-  .summary-card {
-    background: transparent;
-    padding: 0;
-    border-radius: 0;
-  }
-
+  .summary-card,
   .payment-card,
   .status-card {
-    padding: 28px 22px;
-  }
-
-  :is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .site-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 40px 28px;
-  }
-
-  :is(body[data-page="checkout"], body[data-page="payment"], body[data-page="confirmation"]) .site-footer .footer-right {
-    align-items: flex-start;
+    padding: 24px 20px;
   }
 }

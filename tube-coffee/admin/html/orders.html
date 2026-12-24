@@ -1,87 +1,107 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pickup orders | TUBE Coffee</title>
-  <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/order.css">
-  <script type="module" src="../../js/checkout-orders.js"></script>
-</head>
-<body data-page="admin-orders">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pickup orders | TUBE Coffee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="../../css/order.css" />
+    <script type="module" src="../../js/checkout-orders.js"></script>
+  </head>
+  <body data-page="admin-orders">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="admin-shell">
-    <aside class="admin-sidebar" aria-label="Staff sidebar">
-      <a class="admin-brand" href="../../cutomer/index.html">
-        <span class="admin-brand-text">
-          <strong>TUBE COFFEE</strong>
-        </span>
-      </a>
+    <div class="admin-shell">
+      <aside class="admin-sidebar" aria-label="Staff sidebar">
+        <a class="admin-brand" href="../../cutomer/index.html">
+          <span class="admin-brand-text">
+            <strong>TUBE COFFEE</strong>
+          </span>
+        </a>
 
-      <p class="admin-nav-label">Store management</p>
-      <nav class="admin-nav" aria-label="Staff navigation">
-        <a href="../index.html">Overview</a>
-        <a href="products.html">Products</a>
-        <a href="coupons.html">Coupons</a>
-        <a href="orders.html" aria-current="page">Orders</a>
-      </nav>
+        <p class="admin-nav-label">Store management</p>
+        <nav class="admin-nav" aria-label="Staff navigation">
+          <a href="../index.html">Overview</a>
+          <a href="products.html">Products</a>
+          <a href="coupons.html">Coupons</a>
+          <a href="orders.html" aria-current="page">Orders</a>
+        </nav>
 
-      <div class="admin-sidebar-footer">
-        <a class="admin-btn-outline" href="../../cutomer/index.html">Open storefront</a>
-        <a class="admin-exit-link" href="../../cutomer/index.html">Exit demo</a>
+        <div class="admin-sidebar-footer">
+          <a class="admin-btn-outline" href="../../cutomer/index.html">Open storefront</a>
+          <a class="admin-exit-link" href="../../cutomer/index.html">Exit demo</a>
+        </div>
+      </aside>
+
+      <div class="admin-main-wrap">
+        <header class="admin-topbar">
+          <p class="admin-breadcrumb">STAFF DEMO / <span>Pickup orders</span></p>
+          <span class="admin-location-pill">BKK1 / Phnom Penh</span>
+        </header>
+
+        <main class="admin-main" id="main">
+          <section class="orders-header" aria-label="Pickup orders header">
+            <h1>Pickup orders</h1>
+            <p>Review the demo store's orders and update their status.</p>
+          </section>
+
+          <section class="orders-toolbar" aria-label="Filter orders">
+            <div class="orders-search">
+              <span class="orders-search-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                </svg>
+              </span>
+              <input
+                id="orderSearchInput"
+                type="search"
+                placeholder="Search order number or customer"
+                aria-label="Search order number or customer"
+              />
+            </div>
+
+            <div class="orders-filters" role="group" aria-label="Filter by status">
+              <button type="button" class="filter-pill is-active" data-status="all">All</button>
+              <button type="button" class="filter-pill" data-status="pending">Pending</button>
+              <button type="button" class="filter-pill" data-status="preparing">Preparing</button>
+              <button type="button" class="filter-pill" data-status="completed">Completed</button>
+            </div>
+          </section>
+
+          <section class="admin-table-card" aria-label="Orders list">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th scope="col">Order</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Placed</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Total</th>
+                  <th scope="col"><span class="sr-only">Details</span></th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+            <p class="admin-empty" id="ordersEmptyState" hidden>No orders match your filter.</p>
+          </section>
+        </main>
       </div>
-    </aside>
-
-    <div class="admin-main-wrap">
-      <header class="admin-topbar">
-        <p class="admin-breadcrumb">STAFF DEMO &rsaquo; <span>Pickup orders</span></p>
-        <span class="admin-location-pill">BKK1 &middot; Phnom Penh</span>
-      </header>
-
-      <main class="admin-main" id="main">
-        <section class="orders-header" aria-label="Pickup orders header">
-          <h1>Pickup orders</h1>
-          <p>Review the demo store's orders and update their status.</p>
-        </section>
-
-        <section class="orders-toolbar" aria-label="Filter orders">
-          <div class="orders-search">
-            <span class="orders-search-icon" aria-hidden="true">&#128269;</span>
-            <input
-              id="orderSearchInput"
-              type="search"
-              placeholder="Search order number or customer"
-              aria-label="Search order number or customer"
-            >
-          </div>
-
-          <div class="orders-filters" role="group" aria-label="Filter by status">
-            <button type="button" class="filter-pill is-active" data-status="all">All</button>
-            <button type="button" class="filter-pill" data-status="pending">Pending</button>
-            <button type="button" class="filter-pill" data-status="preparing">Preparing</button>
-            <button type="button" class="filter-pill" data-status="completed">Completed</button>
-          </div>
-        </section>
-
-        <section class="orders-table-card" aria-label="Orders list">
-          <table class="orders-table">
-            <thead>
-              <tr>
-                <th scope="col">Order</th>
-                <th scope="col">Customer</th>
-                <th scope="col">Placed</th>
-                <th scope="col">Status</th>
-                <th scope="col">Total</th>
-                <th scope="col"><span class="sr-only">Details</span></th>
-              </tr>
-            </thead>
-            <tbody id="ordersTableBody"></tbody>
-          </table>
-          <p class="orders-empty" id="ordersEmptyState" hidden>No orders match your filter.</p>
-        </section>
-      </main>
     </div>
-  </div>
-</body>
+  </body>
 </html>

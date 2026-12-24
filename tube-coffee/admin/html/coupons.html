@@ -1,43 +1,93 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manage coupons | TUBE Coffee</title>
-  <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/cart-coupons.css">
-  <script type="module" src="../../js/cart-coupons.js"></script>
-</head>
-<body data-page="admin-coupons">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-content">
-      <a class="site-name" href="../../cutomer/index.html">TUBE Coffee</a>
-      <nav class="site-nav" aria-label="Staff navigation">
-        <a href="../index.html">Dashboard</a>
-        <a href="products.html">Products</a>
-        <a href="coupons.html" aria-current="page">Coupons</a>
-        <a href="orders.html">Orders</a>
-      </nav>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coupons | TUBE Coffee Staff</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="../../css/cart-coupons.css" />
+    <script type="module" src="../../js/cart-coupons.js"></script>
+  </head>
+  <body data-page="admin-coupons">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="admin-shell">
+      <aside class="admin-sidebar" aria-label="Staff sidebar">
+        <a class="admin-brand" href="../../cutomer/index.html">
+          <span class="admin-brand-text">
+            <strong>TUBE COFFEE</strong>
+          </span>
+        </a>
+
+        <p class="admin-nav-label">Store management</p>
+        <nav class="admin-nav" aria-label="Staff navigation">
+          <a href="../index.html">Overview</a>
+          <a href="products.html">Products</a>
+          <a href="coupons.html" aria-current="page">Coupons</a>
+          <a href="orders.html">Orders</a>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+          <a class="admin-btn-outline" href="../../cutomer/index.html">Open storefront</a>
+          <a class="admin-exit-link" href="../../cutomer/index.html">Exit demo</a>
+        </div>
+      </aside>
+
+      <div class="admin-main-wrap">
+        <header class="admin-topbar">
+          <p class="admin-breadcrumb">STAFF DEMO / <span>Coupons</span></p>
+          <span class="admin-location-pill">BKK1 / Phnom Penh</span>
+        </header>
+
+        <main class="admin-main" id="main">
+          <div class="admin-page-heading">
+            <div>
+              <h1>Coupons</h1>
+              <p>Create and manage promo codes customers can apply in their bag.</p>
+            </div>
+            <a class="admin-primary-button" href="coupon-form.html">Add coupon</a>
+          </div>
+
+          <div class="admin-coupon-toolbar">
+            <label class="visually-hidden" for="adminCouponSearch">Search coupon code</label>
+            <input
+              id="adminCouponSearch"
+              type="search"
+              placeholder="Search coupon code..."
+              autocomplete="off"
+            />
+            <label class="visually-hidden" for="adminCouponStatusFilter">Filter by status</label>
+            <select id="adminCouponStatusFilter">
+              <option value="all">All status</option>
+              <option value="active">Active</option>
+              <option value="hidden">Hidden</option>
+            </select>
+          </div>
+
+          <div class="admin-table-card">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th scope="col">Code</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Discount</th>
+                  <th scope="col">Min order</th>
+                  <th scope="col">Status</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="adminCouponRows"></tbody>
+            </table>
+            <p class="admin-empty" id="adminCouponEmpty" hidden>No coupons match those filters.</p>
+          </div>
+        </main>
+      </div>
     </div>
-  </header>
-
-  <main class="container page" id="main">
-    <h1>Manage coupons</h1>
-    <!-- Member 3. List coupons and add links to create, edit, and remove them. -->
-    <section class="starter-panel" aria-label="Starter content">
-      <p>List coupons and add links to create, edit, and remove them.</p>
-      <nav aria-label="Related starter pages">
-        <ul class="starter-links">
-          <li><a href="coupon-form.html">Coupon form</a></li>
-        </ul>
-      </nav>
-    </section>
-  </main>
-
-  <footer class="container site-footer">
-    <a href="../../cutomer/index.html">Return to the storefront</a>
-  </footer>
-</body>
+  </body>
 </html>
-

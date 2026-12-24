@@ -1,67 +1,64 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Offers | TUBE Coffee</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/home.css">
-  <link rel="stylesheet" href="../../css/cart-coupons.css">
-  <script type="module" src="../../js/cart-coupons.js"></script>
-</head>
-<body data-page="offers">
-  <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-    <div class="container header-content">
-      <a class="site-name" href="../index.html">TUBE COFFEE</a>
-      <nav class="site-nav" aria-label="Customer navigation">
-        <a href="../index.html">Home</a>
-        <a href="menu.html">Menu</a>
-        <a href="offers.html" aria-current="page">Coupons</a>
-        <!-- Bag count is updated dynamically -->
-        <a href="cart.html">Bag (0)</a>
-      </nav>
-    </div>
-  </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coupons | TUBE Coffee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="../../css/cart-coupons.css" />
+    <script type="module" src="../../js/cart-coupons.js"></script>
+  </head>
+  <body data-page="offers">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-  <main class="container page" id="main">
-    <h1>Offers</h1>
-    <!-- Member 3. List active offers and show their coupon codes and conditions. -->
-    <section class="starter-panel" aria-label="Starter content">
-      <p>List active offers and show their coupon codes and conditions.</p>
-      <nav aria-label="Related starter pages">
-        <ul class="starter-links">
-          <li><a href="cart.html">Your bag</a></li>
-        </ul>
-      </nav>
-    </section>
-  </main>
-
-<footer class="container site-footer">
-    <div class="logo">
-      <h2>TUBE COFFEE</h2>
-      <p>A little joy in every cup.</p>
-    </div>
-
-    <div class="footer-right">
-      <nav class="navigation" aria-label="Footer navigation">
-        <a href="../index.html">Explore</a>
-        <a href="menu.html">Menu</a>
-        <a href="offers.html">Coupons</a>
-        <a href="cart.html">Your cart</a>
-      </nav>
-
-      <div class="footer-note">
-        <span>Please support us</span>
-        <span>·</span>
-        <a href="../../admin/html/login.html" class="staff-link">Staff demo</a>
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="site-name" href="../index.html">TUBE COFFEE</a>
+        <nav class="site-nav" aria-label="Customer navigation">
+          <a href="../index.html">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="offers.html" aria-current="page">Coupons</a>
+          <a class="nav-bag" href="cart.html">Bag (0)</a>
+        </nav>
       </div>
-    </div>
-  </footer>
+    </header>
 
-</body>
+    <main class="container page" id="main">
+      <header class="offers-intro">
+        <h1>A little extra joy.</h1>
+        <p>Copy any active promo code below and apply it in your bag before checkout.</p>
+      </header>
+
+      <div class="coupon-grid" id="offersGrid"></div>
+      <p id="offersEmpty" class="cart-empty" hidden>
+        No active coupons right now. Check back soon.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="logo">
+        <h2>TUBE COFFEE</h2>
+        <p>A little joy in every cup.</p>
+      </div>
+      <div class="footer-right">
+        <nav class="navigation" aria-label="Footer navigation">
+          <a href="../index.html">Explore</a>
+          <a href="menu.html">Menu</a>
+          <a href="offers.html">Coupons</a>
+          <a href="cart.html">Your bag</a>
+        </nav>
+        <div class="footer-note">
+          <span>Please support us</span>
+          <span>/</span>
+          <a href="../../admin/html/login.html" class="staff-link">Staff demo</a>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>
-

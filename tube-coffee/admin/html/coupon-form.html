@@ -1,43 +1,133 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Coupon form | TUBE Coffee</title>
-  <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/cart-coupons.css">
-  <script type="module" src="../../js/cart-coupons.js"></script>
-</head>
-<body data-page="admin-coupon-form">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-content">
-      <a class="site-name" href="../../cutomer/index.html">TUBE Coffee</a>
-      <nav class="site-nav" aria-label="Staff navigation">
-        <a href="../index.html">Dashboard</a>
-        <a href="products.html">Products</a>
-        <a href="coupons.html">Coupons</a>
-        <a href="orders.html">Orders</a>
-      </nav>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coupon form | TUBE Coffee Staff</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="../../css/cart-coupons.css" />
+    <script type="module" src="../../js/cart-coupons.js"></script>
+  </head>
+  <body data-page="admin-coupon-form">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="admin-shell">
+      <aside class="admin-sidebar" aria-label="Staff sidebar">
+        <a class="admin-brand" href="../../cutomer/index.html">
+          <span class="admin-brand-text">
+            <strong>TUBE COFFEE</strong>
+          </span>
+        </a>
+
+        <p class="admin-nav-label">Store management</p>
+        <nav class="admin-nav" aria-label="Staff navigation">
+          <a href="../index.html">Overview</a>
+          <a href="products.html">Products</a>
+          <a href="coupons.html" aria-current="page">Coupons</a>
+          <a href="orders.html">Orders</a>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+          <a class="admin-btn-outline" href="../../cutomer/index.html">Open storefront</a>
+          <a class="admin-exit-link" href="../../cutomer/index.html">Exit demo</a>
+        </div>
+      </aside>
+
+      <div class="admin-main-wrap">
+        <header class="admin-topbar">
+          <p class="admin-breadcrumb">
+            <a href="coupons.html">Coupons</a> /
+            <strong id="couponFormBreadcrumb">New coupon</strong>
+          </p>
+          <span class="admin-location-pill">BKK1 / Phnom Penh</span>
+        </header>
+
+        <main class="admin-main" id="main">
+          <a class="admin-back-link" href="coupons.html">&lt; Back to coupons</a>
+
+          <div class="admin-page-heading">
+            <div>
+              <h1 id="couponFormTitle">New coupon</h1>
+              <p>Set a promo code, discount value, and optional minimum order amount.</p>
+            </div>
+          </div>
+
+          <form class="admin-coupon-form" id="adminCouponForm" novalidate>
+            <div class="admin-form-row">
+              <label class="admin-field" for="couponCode">
+                Coupon code
+                <input
+                  id="couponCode"
+                  name="code"
+                  type="text"
+                  maxlength="24"
+                  placeholder="WELCOME10"
+                  required
+                />
+              </label>
+
+              <label class="admin-field" for="couponType">
+                Discount type
+                <select id="couponType" name="type">
+                  <option value="percent">Percentage (%)</option>
+                  <option value="fixed">Fixed amount (USD)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="admin-form-row">
+              <label class="admin-field" for="couponAmount">
+                <span id="couponAmountLabel">Discount (%)</span>
+                <input
+                  id="couponAmount"
+                  name="amount"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="10"
+                  required
+                />
+              </label>
+
+              <label class="admin-field" for="couponMinSubtotal">
+                Minimum order (USD)
+                <input
+                  id="couponMinSubtotal"
+                  name="minSubtotal"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0.00"
+                />
+              </label>
+            </div>
+
+            <label class="admin-field" for="couponStatus">
+              Status
+              <select id="couponStatus" name="status">
+                <option value="active">Active</option>
+                <option value="hidden">Hidden</option>
+              </select>
+            </label>
+
+            <p class="admin-form-error" id="couponFormError" role="alert"></p>
+
+            <div class="admin-form-actions">
+              <button class="admin-primary-button" type="submit">Save coupon</button>
+              <a class="admin-secondary-button" href="coupons.html">Cancel</a>
+              <button class="admin-danger-button" id="deleteCouponBtn" type="button" hidden>
+                Delete coupon
+              </button>
+            </div>
+          </form>
+        </main>
+      </div>
     </div>
-  </header>
-
-  <main class="container page" id="main">
-    <h1>Coupon form</h1>
-    <!-- Member 3. Use this page to add a coupon or edit an existing coupon by code. -->
-    <section class="starter-panel" aria-label="Starter content">
-      <p>Use this page to add a coupon or edit an existing coupon by code.</p>
-      <nav aria-label="Related starter pages">
-        <ul class="starter-links">
-          <li><a href="coupons.html">Manage coupons</a></li>
-        </ul>
-      </nav>
-    </section>
-  </main>
-
-  <footer class="container site-footer">
-    <a href="../../cutomer/index.html">Return to the storefront</a>
-  </footer>
-</body>
+  </body>
 </html>
-

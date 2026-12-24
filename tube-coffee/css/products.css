@@ -1,955 +1,692 @@
-/* Customer menu and drink pages. Keep these rules scoped so the staff pages are unaffected. */
-/* Spacing and text sizes use px, converted from rem at 1rem = 16px. */
-/* Store the colors used across the menu and drink pages. */
-.menu-page,
-.drink-page {
-  --products-cream: #fff8ed;
-  --products-yellow: #ffd400;
-  --products-green: #e0edbd;
-  --products-pink: #f9d7e2;
-  --products-muted: #766f66;
-}
+/* Styles for menu.html, drink.html, admin/html/products.html, and admin/html/product-form.html. */
 
-/* Add flexible top spacing to both customer pages. */
-.menu-page .page,
-.drink-page .page {
-  padding-top: clamp(24px, 4vw, 56px);
-}
-
-/* Leave space between the menu title and the search field. */
-.menu-page .menu-intro {
+/* === Menu Page === */
+.menu-intro {
   margin-bottom: 20px;
 }
 
-/* Style the small uppercase label above each page heading. */
-.menu-page .products-eyebrow,
-.drink-page .products-eyebrow {
-  margin: 0 0 5.6px;
+.products-eyebrow {
+  margin: 0 0 6px;
   color: #6b5a2e;
-  font-size: 11.52px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-/* Set the size and spacing of the menu page title. */
-.menu-page .menu-intro h1 {
-  margin-bottom: 4px;
+.menu-intro h1 {
+  margin: 0 0 6px;
   font-size: clamp(32px, 4vw, 48px);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
 }
 
-/* Keep the subtitle close to the menu heading. */
-.menu-page .menu-intro > p:last-child {
+.menu-intro > p:last-child {
   margin: 0;
-  color: var(--products-muted);
+  color: var(--color-muted);
 }
 
-/* Space the search form above the category links. */
-.menu-page .menu-search {
-  margin-block: 24px 13.6px;
+.menu-search {
+  margin-block: 24px 14px;
 }
 
-/* Make the search input easy to tap and read. */
-.menu-page .menu-search input {
+.menu-search input {
   width: 100%;
   min-height: 48px;
   border: 1px solid var(--color-border);
-  border-radius: 12.8px;
-  background: var(--color-surface);
+  border-radius: 12px;
+  background: var(--color-card);
   padding: 12px 16px;
   color: var(--color-text);
   font: inherit;
 }
 
-/* Lay out category links in a row that can scroll on small screens. */
-.menu-page .menu-filters {
+.menu-filters {
   display: flex;
-  gap: 8.8px;
-  overflow-x: auto;
-  padding: 3.2px 2.4px 12.8px;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 0 12px;
 }
 
-/* Style each category link like a rounded pill. */
-.menu-page .filter-pill {
+.filter-pill {
   display: inline-flex;
   flex: 0 0 auto;
   min-height: 40px;
   align-items: center;
-  border: 1px solid transparent;
+  border: 1px solid var(--color-border);
   border-radius: 999px;
-  background: white;
-  padding: 8.8px 16px;
+  background: var(--color-card);
+  padding: 8px 16px;
   color: var(--color-text);
   font: inherit;
-  font-size: 13.76px;
-  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
-/* Highlight the current category link and links under the pointer. */
-.menu-page .filter-pill:hover,
-.menu-page .filter-pill.is-active {
-  background: var(--products-yellow);
+.filter-pill:hover,
+.filter-pill.is-active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
-/* Show the number of drinks matching the search. */
-.menu-page .menu-result-count {
-  min-height: 22.4px;
-  margin: 2.4px 0 8px;
-  color: var(--products-muted);
-  font-size: 13.6px;
+.menu-result-count {
+  min-height: 22px;
+  margin: 4px 0 8px;
+  color: var(--color-muted);
+  font-size: 14px;
 }
 
-/* Separate category sections and leave room for in-page scrolling. */
-.menu-page .product-group {
-  margin-block: 19.2px 32px;
+.product-group {
+  margin-block: 20px 36px;
   scroll-margin-top: 16px;
 }
 
-/* Give each category heading its colored bar. */
-.menu-page .product-group h2 {
-  margin: 0 0 12.8px;
-  border-radius: 9.6px;
-  background: var(--products-green);
-  padding: 10.4px 14.4px;
-  font-size: clamp(16.8px, 2vw, 22.4px);
+.product-group h2 {
+  margin: 0 0 14px;
+  border-radius: 12px;
+  background: var(--color-green);
+  padding: 10px 16px;
+  font-size: clamp(18px, 2vw, 22px);
   line-height: 1.3;
 }
 
-/* Arrange drink cards in three columns on wide screens. */
-.menu-page .product-grid {
+.product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
-/* Set the drink card surface, border, and hover animation. */
-.menu-page .product-card {
+.product-card {
   display: flex;
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: 16px;
-  background: var(--color-surface);
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  background: var(--color-card);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
-/* Lift the card slightly when it is hovered. */
-.menu-page .product-card:hover {
+.product-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8.8px 24px rgb(54 40 20 / 9%);
+  box-shadow: 0 8px 24px rgba(54, 40, 20, 0.08);
 }
 
-/* Keep the product photo area square and clip overflow. */
-.menu-page .product-card-image {
+.product-card-image {
   display: grid;
   width: 100%;
-  flex: 0 0 auto;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: #f1eadf;
+  background: #ffffff;
   place-items: center;
+  padding: 12px;
   text-decoration: none;
 }
 
-/* Show the complete drink photo without cropping it. */
-.menu-page .product-card-image img {
+.product-card-image img {
   width: 100%;
   height: 100%;
-  background: #fff;
   object-fit: contain;
 }
 
-/* Show a soft placeholder when a product has no image. */
-.menu-page .product-image-placeholder,
-.drink-page .product-image-placeholder {
+.product-image-placeholder {
   display: grid;
   width: 100%;
   height: 100%;
   min-height: 128px;
   background: linear-gradient(145deg, #f6eee2, #e6dac7);
   color: #89785e;
-  font-size: 12.48px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
   place-items: center;
 }
 
-/* Stack the name, price, and actions inside each card. */
-.menu-page .product-card-body {
+.product-card-body {
   display: flex;
-  width: 100%;
-  flex: 1 0 auto;
-  min-height: 115.2px;
+  flex: 1;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
-  padding: 12.8px 14.4px 14.4px;
+  padding: 14px 16px 16px;
 }
 
-/* Mark featured drinks with a small signature badge. */
-.menu-page .product-badge {
+.product-badge {
   display: inline-block;
-  margin-bottom: 4.48px;
+  margin-bottom: 6px;
   border-radius: 999px;
-  background: var(--products-pink);
-  padding: 2.4px 8px;
-  font-size: 9.92px;
+  background: var(--color-pink);
+  padding: 3px 9px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.05em;
 }
 
-/* Style product names and their detail links. */
-.menu-page .product-card h3 {
+.product-card h3 {
   margin: 0;
   font-size: 16px;
   line-height: 1.3;
 }
 
-.menu-page .product-card h3 a {
+.product-card h3 a {
   text-decoration: none;
 }
 
-/* Emphasize the drink price below its name. */
-.menu-page .product-price {
-  margin: 4.8px 0 0;
-  font-weight: 750;
+.product-price {
+  margin: 6px 0 0;
+  font-weight: 700;
 }
 
-/* Make any extra price note smaller and muted. */
-.menu-page .product-price span {
-  color: var(--products-muted);
-  font-size: 12px;
-  font-weight: 400;
-}
-
-/* Keep the details link and add button apart in the card footer. */
-.menu-page .product-card-actions {
+.product-card-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
-/* Set the size of the product details link. */
-.menu-page .product-details-link {
-  font-size: 13.12px;
+.product-details-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-muted);
 }
 
-/* Share the yellow pill button style between menu and drink pages. */
+.product-details-link:hover {
+  color: var(--color-text);
+}
+
 .menu-page .button,
 .drink-page .button {
   display: inline-flex;
-  min-height: 43.2px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
-  gap: 11.2px;
+  gap: 12px;
   border: 0;
   border-radius: 999px;
-  background: var(--products-yellow, #ffd400);
-  padding: 11.2px 18.4px;
+  background: var(--color-accent);
+  padding: 10px 20px;
   color: var(--color-text);
   font: inherit;
-  font-weight: 750;
+  font-weight: 700;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
-/* Slightly darken a button while it is hovered. */
 .menu-page .button:hover,
 .drink-page .button:hover {
-  filter: brightness(0.96);
+  background: var(--color-accent-hover);
 }
 
-/* Make add-to-cart buttons compact inside menu cards and match home .btn-cart. */
 .menu-page .button-small {
   min-height: 36px;
-  padding: 10px 14px;
-  border: none;
-  border-radius: 999px;
-  background-color: var(--color-accent);
-  color: var(--color-text);
-  font-size: 14px;
-  font-weight: 700;
+  padding: 8px 14px;
+  font-size: 13px;
   white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.menu-page .button-small:hover {
-  background-color: var(--color-surface);
-  transform: translateY(-1px);
-}
-
-/* Show a green confirmation state after adding a drink. */
 .menu-page .button.is-added {
-  background: var(--products-green);
+  background: var(--color-green);
 }
 
-/* Style the message shown when a search has no matches. */
-.menu-page .menu-empty {
+.menu-empty {
   border: 1px dashed var(--color-border);
   border-radius: 16px;
-  background: var(--color-surface);
-  padding: 24px;
+  background: var(--color-card);
+  padding: 32px;
   text-align: center;
+  color: var(--color-muted);
 }
 
-/* Arrange the Home, Menu, and drink breadcrumb links. */
-.drink-page .drink-breadcrumb {
+/* === Drink Customizer Page === */
+.drink-breadcrumb {
   display: flex;
   flex-wrap: wrap;
-  gap: 8.8px;
+  gap: 8px;
   margin: 0 0 24px;
-  color: var(--products-muted);
-  font-size: 13.6px;
+  color: var(--color-muted);
+  font-size: 14px;
 }
 
-/* Keep breadcrumb links readable against the page background. */
-.drink-page .drink-breadcrumb a {
+.drink-breadcrumb a {
   color: var(--color-text);
 }
 
-/* Place the large product photo beside its customization form. */
-.drink-page .drink-details {
+.drink-details {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: start;
-  gap: clamp(32px, 6vw, 80px);
+  gap: clamp(28px, 5vw, 72px);
 }
 
-/* Size and round the main product photo. */
-.drink-page .drink-photo {
+.drink-photo {
   position: sticky;
   top: 20px;
   overflow: hidden;
-  border-radius: 17.6px;
-  background: #f1eadf;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: #ffffff;
   aspect-ratio: 1 / 1.05;
+  padding: 20px;
+  display: grid;
+  place-items: center;
 }
 
-/* Display the full drink photo inside the main image area. */
-.drink-page .drink-photo img {
+.drink-photo img {
   display: block;
   width: 100%;
   height: 100%;
-  background: #fff;
   object-fit: contain;
 }
 
-/* Set the drink name heading size. */
-.drink-page .drink-config h1 {
+.drink-config h1 {
   margin: 0 0 8px;
-  font-size: clamp(28.8px, 4vw, 43.2px);
-  letter-spacing: -0.04em;
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -0.03em;
 }
 
-/* Limit the description line length for easier reading. */
-.drink-page .drink-description {
-  max-width: 672px;
+.drink-description {
+  max-width: 600px;
   margin: 0;
-  color: var(--products-muted);
+  color: var(--color-muted);
 }
 
-/* Emphasize the drink price. */
-.drink-page .drink-price {
-  margin: 16px 0 22.4px;
+.drink-price {
+  margin: 16px 0 22px;
   font-size: 24px;
   font-weight: 800;
 }
 
-/* Reset fieldset borders and space each customization group. */
-.drink-page .option-group {
+.option-group {
   min-width: 0;
-  margin: 17.6px 0;
+  margin: 18px 0;
   border: 0;
   padding: 0;
 }
 
-/* Make option labels easy to distinguish from their choices. */
-.drink-page .option-group legend,
-.drink-page .quantity-control > label {
-  margin-bottom: 8.8px;
-  font-weight: 750;
+.option-group legend,
+.quantity-control > label {
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 14px;
 }
 
-/* Lay option pills out and let them wrap when needed. */
-.drink-page .option-list {
+.option-list {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-/* Make each option pill clickable. */
-.drink-page .option-pill {
+.option-pill {
   position: relative;
   cursor: pointer;
 }
 
-/* Hide the radio input while keeping it available to keyboard users. */
-.drink-page .option-pill input {
+.option-pill input {
   position: absolute;
   width: 1px;
   height: 1px;
   opacity: 0;
 }
 
-/* Draw the visible pill around each radio option. */
-.drink-page .option-pill span {
+.option-pill span {
   display: inline-flex;
   min-height: 40px;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  background: var(--color-surface);
-  padding: 8.8px 16px;
-  font-size: 14.08px;
+  background: var(--color-card);
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-/* Highlight the selected radio option. */
-.drink-page .option-pill input:checked + span {
-  border-color: var(--products-yellow);
-  background: var(--products-yellow);
+.option-pill input:checked + span {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
 }
 
-/* Show keyboard focus on the visible option pill. */
-.drink-page .option-pill input:focus-visible + span {
+.option-pill input:focus-visible + span {
   outline: 2px solid var(--color-text);
   outline-offset: 3px;
 }
 
-/* Add space before the large-size price increase. */
-.drink-page .option-pill small {
-  margin-left: 4px;
-}
-
-/* Stack the quantity label and stepper. */
-.drink-page .quantity-control {
+.quantity-control {
   display: grid;
   justify-items: start;
-  gap: 7.2px;
-  margin-block: 19.2px;
+  gap: 8px;
+  margin-block: 20px;
 }
 
-/* Draw the quantity stepper container. */
-.drink-page .quantity-stepper {
+.quantity-stepper {
   display: inline-flex;
-  min-height: 43.2px;
+  min-height: 44px;
   align-items: center;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  background: var(--color-surface);
+  background: var(--color-card);
 }
 
-/* Size the plus and minus controls. */
-.drink-page .quantity-stepper button {
-  width: 43.2px;
-  height: 43.2px;
+.quantity-stepper button {
+  width: 44px;
+  height: 44px;
   border: 0;
   background: transparent;
   font: inherit;
-  font-size: 19.2px;
+  font-size: 20px;
   cursor: pointer;
 }
 
-/* Center the editable quantity value. */
-.drink-page .quantity-stepper input {
-  width: 44.8px;
+.quantity-stepper input {
+  width: 48px;
   border: 0;
   background: transparent;
   color: var(--color-text);
   font: inherit;
+  font-weight: 700;
   text-align: center;
   appearance: textfield;
 }
 
-/* Hide browser number arrows so the custom stepper is clear. */
-.drink-page .quantity-stepper input::-webkit-inner-spin-button,
-.drink-page .quantity-stepper input::-webkit-outer-spin-button {
+.quantity-stepper input::-webkit-inner-spin-button,
+.quantity-stepper input::-webkit-outer-spin-button {
   margin: 0;
   appearance: none;
 }
 
-/* Make the main add-to-cart action span the form width. */
-.drink-page .drink-add-button {
+.drink-add-button {
   width: 100%;
   min-height: 52px;
-  margin-top: 5.6px;
+  margin-top: 6px;
 }
 
-/* Push the total price to the far end of the button. */
-.drink-page .drink-add-button strong {
+.drink-add-button strong {
   margin-left: auto;
 }
 
-/* Reserve space for the added-to-cart confirmation. */
-.drink-page .drink-feedback {
+.drink-feedback {
   min-height: 24px;
-  margin: 9.6px 0 0;
-  color: #426428;
-  font-size: 14.4px;
+  margin: 10px 0 0;
+  color: #2f5e24;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-/* Style the message shown when a drink ID is missing or invalid. */
-.drink-page .drink-not-found {
-  max-width: 672px;
+.drink-not-found {
+  max-width: 600px;
   margin: 32px auto;
-  border-radius: 16px;
-  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-card);
   padding: clamp(24px, 5vw, 48px);
   text-align: center;
 }
 
-/* Keep the not-found heading close to its label. */
-.drink-page .drink-not-found h1 {
-  margin-block: 6.4px;
-}
-
-/* Arrange footer content on both customer pages. */
-.menu-page .products-footer,
-.drink-page .products-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 16px;
-}
-
-/* Give the cart link its yellow pill appearance. */
-.menu-page .site-nav .nav-cart,
-.drink-page .site-nav .nav-cart {
-  border-radius: 999px;
-  background: var(--products-yellow);
-  padding-inline: 16px;
-  text-decoration: none;
-}
-
-/* Stretch the dark footer background across the screen. */
-.menu-page .site-footer.products-footer,
-.drink-page .site-footer.products-footer {
-  width: 100%;
-  max-width: none;
-  min-height: 144px;
-  align-items: center;
-  margin: 32px 0 0;
-  border: 0;
-  border-radius: 2.4px;
-  background: #222;
-  padding: clamp(24px, 4vw, 48px) max(24px, calc((100% - var(--content-width)) / 2 + 16px));
-  color: #fff;
-}
-
-/* Style the TUBE Coffee name in the footer. */
-.products-footer-brand h2 {
-  margin: 0 0 4px;
-  color: #fff;
-  font-size: 16px;
-}
-
-/* Style the short footer tagline and note. */
-.products-footer-brand p,
-.products-footer-note {
-  margin: 0;
-  color: #b7b7b7;
-  font-size: 12px;
-}
-
-/* Align footer navigation and note on the right. */
-.products-footer-right {
-  display: grid;
-  justify-items: end;
-  gap: 11.2px;
-}
-
-/* Lay footer links out in a row. */
-.products-footer-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 16px;
-}
-
-/* Set footer link color and text styling. */
-.products-footer-nav a,
-.products-footer-note a {
-  color: #f0f0f0;
-  font-size: 12px;
-  text-decoration: none;
-}
-
-/* Highlight footer links on hover. */
-.products-footer-nav a:hover,
-.products-footer-note a:hover {
-  color: var(--products-yellow);
-}
-
-/* Hide labels visually while keeping them available to screen readers. */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
-}
-
-@media (max-width: 760px) {
-  /* Align footer content to the left on tablet and phone screens. */
-  .menu-page .products-footer-right,
-  .drink-page .products-footer-right {
-    justify-items: start;
-  }
-
-  /* Keep footer links aligned with the footer text on narrow screens. */
-  .menu-page .products-footer-nav,
-  .drink-page .products-footer-nav {
-    justify-content: flex-start;
-  }
-
-  /* Reduce the menu grid to two cards per row on tablet screens. */
-  .menu-page .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* Stack drink details below the photo on narrower screens. */
-  .drink-page .drink-details {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-
-  /* Remove sticky positioning and resize the photo on narrow screens. */
-  .drink-page .drink-photo {
-    position: static;
-    width: min(100%, 544px);
-    aspect-ratio: 4 / 3;
-  }
-}
-
-@media (max-width: 480px) {
-  /* Show one menu card per row on phone screens. */
-  .menu-page .product-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  /* Split phone cards into a photo column and a text column. */
-  .menu-page .product-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: stretch;
-  }
-
-  /* Keep the square product photo on the left. */
-  .menu-page .product-card-image {
-    height: auto;
-    aspect-ratio: 1 / 1;
-    align-self: start;
-  }
-
-  /* Extend the text panel over the photo's empty right edge, like the reference. */
-  .menu-page .product-card-body {
-    position: relative;
-    z-index: 1;
-    /* width: calc(100% + 60px);
-    margin-left: -60px; */
-    min-width: 0;
-    min-height: 131.2px;
-    flex: initial;
-    background: transparent;
-    padding: 10.4px;
-  }
-
-  /* Slightly reduce product name size on phones. */
-  .menu-page .product-card h3 {
-    font-size: 15.2px;
-  }
-
-  /* Keep card actions on one row when they fit. */
-  .menu-page .product-card-actions {
-    align-items: center;
-    flex-direction: row;
-    gap: 8px;
-    justify-content: space-between;
-  }
-
-  /* Reduce the add button height on phones. */
-  .menu-page .button-small {
-    min-height: 32px;
-  }
-
-  /* Tighten option pill padding on phones. */
-  .drink-page .option-pill span {
-    padding-inline: 12.8px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  /* Turn off card movement for users who reduce motion. */
-  .menu-page .product-card {
-    transition: none;
-  }
-}
-
-@media (max-width: 360px) {
-  /* Reduce the text overlap on very narrow phones. */
-  .menu-page .product-card-body {
-    width: calc(100% + 44px);
-    margin-left: -44px;
-  }
-}
-
-/* Set the staff product pages' colors and basic type. */
-.admin-products-page,
-.admin-product-form-page {
-  min-height: 100vh;
-  background: #fbf6ed;
-  color: #29231c;
-}
-
-/* Keep the admin page content inside the same centered width as the shared header. */
-.admin-content {
-  padding-top: 32px;
-  padding-bottom: 32px;
-}
-
-.admin-breadcrumb { margin: 0 0 12px; color: #80786e; font-size: 11px; }
-.admin-breadcrumb a { color: #29231c; }
-
-.admin-page-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 20px;
-}
-
-.admin-page-heading h1 {
-  margin: 0 0 4px;
-  font-size: 32px;
-  font-weight: 500;
-  letter-spacing: -0.035em;
-}
-
-.admin-page-heading p {
-  margin: 0;
-  color: #80786e;
-  font-family: system-ui, sans-serif;
-  font-size: 12px;
-}
-
-/* Use consistent styles for save, cancel, and remove actions. */
-.admin-primary-button,
-.admin-secondary-button,
-.admin-danger-button {
-  display: inline-flex;
-  min-height: 36px;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: 999px;
-  padding: 8px 15px;
-  color: #29231c;
-  font-family: system-ui, sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.admin-primary-button { background: #ffd438; }
-.admin-secondary-button { border: 1px solid #e9e0d4; background: #fffdfa; }
-.admin-danger-button { background: #29231c; color: #fff; }
-
-/* Lay out search and category/status filters. */
+/* === Admin Products & Product Form === */
 .admin-product-toolbar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 190px 150px;
-  gap: 8px;
-  margin-bottom: 10px;
-  font-family: system-ui, sans-serif;
+  grid-template-columns: minmax(0, 1fr) 200px 160px;
+  gap: 10px;
+  margin-bottom: 16px;
 }
-
-.admin-search {
-  display: flex;
-  min-width: 0;
-  min-height: 36px;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid #e9e0d4;
-  border-radius: 8px;
-  background: #fffdfa;
-  padding: 0 10px;
-}
-
-.admin-search > span:first-child { color: #80786e; font-size: 19px; }
 
 .admin-search input,
 .admin-select {
-  min-width: 0;
-  border: 1px solid #e9e0d4;
-  border-radius: 8px;
-  background: #fffdfa;
-  color: #29231c;
-  font: inherit;
-  font-size: 11px;
-}
-
-.admin-search input { width: 100%; border: 0; outline: 0; }
-.admin-select { width: 100%; min-height: 36px; padding: 0 10px; }
-
-/* Make the products table scroll horizontally when needed. */
-.admin-table-wrap {
-  overflow-x: auto;
-  border: 1px solid #e9e0d4;
-  border-radius: 10px;
-  background: #fffdfa;
-}
-
-.admin-products-table {
   width: 100%;
-  border-collapse: collapse;
-  font-family: system-ui, sans-serif;
-  font-size: 11px;
-  text-align: left;
+  min-height: 42px;
+  border: 1px solid #e5e0d5;
+  border-radius: 12px;
+  background: var(--color-card);
+  padding: 0 14px;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
 }
 
-.admin-products-table th { color: #80786e; font-size: 9px; font-weight: 600; }
-
-.admin-products-table th,
-.admin-products-table td {
-  border-bottom: 1px solid #f0ebe4;
-  padding: 8px 10px;
-  vertical-align: middle;
+.admin-product-cell {
+  display: flex;
+  min-width: 200px;
+  align-items: center;
+  gap: 12px;
 }
-
-.admin-products-table tbody tr:last-child td { border-bottom: 0; }
-
-.admin-product-cell { display: flex; min-width: 180px; align-items: center; gap: 9px; }
 
 .admin-product-thumb {
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 10px;
   background: #f5eddf;
   place-items: center;
 }
 
-.admin-product-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.admin-product-thumb span { color: #80786e; font-size: 9px; }
-.admin-product-name { display: block; font-weight: 650; }
+.admin-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-product-thumb span {
+  color: #80786e;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.admin-product-name {
+  display: block;
+  font-weight: 700;
+}
 
 .admin-product-description {
   display: block;
-  max-width: 280px;
+  max-width: 300px;
   overflow: hidden;
-  color: #80786e;
-  font-size: 9px;
+  color: var(--color-muted);
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.admin-status-pill { display: inline-block; border-radius: 999px; background: #e3efcf; padding: 4px 8px; font-size: 9px; font-weight: 650; }
-.admin-status-pill.is-hidden { background: #eee9e2; color: #80786e; }
-
-.admin-edit-link {
-  display: inline-grid;
-  width: 27px;
-  height: 27px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  color: #29231c;
+.admin-back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #57534e;
   font-size: 14px;
-  place-items: center;
+  font-weight: 600;
   text-decoration: none;
 }
 
-.admin-edit-link:hover { border-color: #e9e0d4; background: #fff8e4; }
-.admin-empty { margin: 0; padding: 24px; color: #80786e; font: 12px system-ui, sans-serif; text-align: center; }
+.admin-back-link:hover {
+  color: var(--color-text);
+}
 
-/* Arrange the product form and image preview in two columns. */
-.admin-back-link { display: inline-block; margin-bottom: 14px; color: #29231c; font: 11px system-ui, sans-serif; text-decoration: none; }
-.admin-form-heading { margin-bottom: 16px; }
-.admin-form-layout { display: grid; grid-template-columns: 2fr 1fr; align-items: start; gap: 16px; }
+.admin-form-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: start;
+  gap: 20px;
+}
 
 .admin-product-form,
 .admin-photo-panel,
 .admin-remove-confirm {
-  border: 1px solid #e9e0d4;
-  border-radius: 10px;
-  background: #fffdfa;
-  padding: 16px;
-  font-family: system-ui, sans-serif;
+  border: 1px solid #ece7dc;
+  border-radius: 16px;
+  background: var(--color-card);
+  padding: 24px;
 }
 
-/* Set the form field grid and label styles. */
-.admin-product-form { display: grid; gap: 12px; }
-.admin-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.admin-field { display: grid; min-width: 0; gap: 5px; font-size: 10px; font-weight: 700; }
+.admin-product-form {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.admin-field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
 
 .admin-field input,
 .admin-field select,
 .admin-field textarea {
   width: 100%;
-  min-height: 34px;
-  border: 1px solid #e9e0d4;
-  border-radius: 7px;
-  background: #fff;
-  padding: 8px 10px;
-  color: #29231c;
+  min-height: 42px;
+  border: 1px solid #e5e0d5;
+  border-radius: 12px;
+  background: var(--color-card);
+  padding: 10px 14px;
+  color: var(--color-text);
   font: inherit;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 400;
 }
 
-.admin-field textarea { min-height: 72px; resize: vertical; }
-.admin-form-error { min-height: 0; margin: 0; color: #a32d21; font-size: 11px; }
+.admin-field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.admin-form-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-form-error:empty {
+  display: none;
+}
 
 .admin-form-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   border-top: 1px solid #f0ebe4;
-  padding-top: 10px;
+  padding-top: 14px;
 }
 
-.admin-danger-link { margin-left: auto; color: #5b5147; font-size: 10px; text-decoration: none; }
+.admin-danger-link {
+  margin-left: auto;
+  color: var(--color-danger);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
 
-/* Show a selected photo and the upload control. */
-.admin-photo-panel h2 { margin: 0 0 9px; font-size: 13px; font-weight: 650; }
-.admin-photo-preview { display: grid; min-height: 130px; overflow: hidden; border-radius: 7px; background: #f7f0e5; color: #80786e; font-size: 10px; place-items: center; }
-.admin-photo-preview img { width: 100%; max-height: 220px; object-fit: contain; }
+.admin-photo-panel h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
 
-.admin-image-path-field { margin-top: 10px; }
-.admin-photo-note { margin: 8px 0 0; color: #80786e; font-size: 9px; }
+.admin-photo-preview {
+  display: grid;
+  min-height: 160px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f7f3eb;
+  color: var(--color-muted);
+  font-size: 13px;
+  place-items: center;
+  padding: 12px;
+}
 
-/* Give product removal its own confirmation panel. */
-.admin-remove-confirm { max-width: 500px; }
-.admin-remove-icon { display: grid; width: 30px; height: 30px; border-radius: 8px; background: #fbe3d8; place-items: center; }
-.admin-remove-confirm h2 { margin: 10px 0 5px; font-size: 24px; font-weight: 500; }
-.admin-remove-confirm p { color: #80786e; font-size: 11px; }
+.admin-photo-preview img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+}
 
-/* Stack the image panel above the form on smaller screens. */
+.admin-image-path-field {
+  margin-top: 12px;
+}
+
+.admin-photo-note {
+  margin: 8px 0 0;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.admin-remove-confirm {
+  max-width: 500px;
+}
+
+.admin-remove-confirm h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.admin-remove-confirm p {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+/* === Responsive === */
+@media (max-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-photo-panel {
+    order: -1;
+  }
+}
+
 @media (max-width: 760px) {
-  .admin-form-layout { grid-template-columns: 1fr; }
-  .admin-photo-panel { order: -1; }
+  .drink-details {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .drink-photo {
+    position: static;
+    width: min(100%, 480px);
+    aspect-ratio: 4 / 3;
+  }
+
+  .admin-product-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-search {
+    grid-column: 1 / -1;
+  }
 }
 
-/* Tighten the product table and form layout on phones. */
-@media (max-width: 480px) {
-  .admin-content { padding-top: 20px; padding-bottom: 20px; }
-  .admin-page-heading { align-items: flex-start; flex-direction: column; }
-  .admin-product-toolbar { grid-template-columns: 1fr 1fr; }
-  .admin-search { grid-column: 1 / 3; }
-  .admin-select { min-width: 0; }
-  .admin-form-row { grid-template-columns: 1fr; }
-  .admin-products-table { min-width: 620px; }
+@media (max-width: 520px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card {
+    transition: none;
+  }
 }

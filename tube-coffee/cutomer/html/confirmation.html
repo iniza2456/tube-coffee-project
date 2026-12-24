@@ -1,85 +1,99 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Order confirmation | TUBE Coffee</title>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Order confirmation | TUBE Coffee</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/checkout-orders.css">
-  <script type="module" src="../../js/checkout-orders.js"></script>
-</head>
-<body data-page="confirmation">
-  <a class="skip-link" href="#main">Skip to content</a>
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="../../css/checkout-orders.css" />
+    <script type="module" src="../../js/checkout-orders.js"></script>
+  </head>
+  <body data-page="confirmation">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container header-content">
-      <a class="site-name" href="../index.html">TUBE COFFEE</a>
-      <nav class="site-nav" aria-label="Customer navigation">
-        <a href="../index.html">Home</a>
-        <a href="menu.html">Menu</a>
-        <a href="offers.html">Offers</a>
-        <a href="cart.html" id="navBagLink">Bag (0)</a>
-      </nav>
-    </div>
-  </header>
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="site-name" href="../index.html">TUBE COFFEE</a>
+        <nav class="site-nav" aria-label="Customer navigation">
+          <a href="../index.html">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="offers.html">Coupons</a>
+          <a href="cart.html" class="nav-bag" id="navBagLink">Bag (0)</a>
+        </nav>
+      </div>
+    </header>
 
-  <main class="container page" id="main">
-    <section class="status-card" id="confirmationEmpty" hidden>
-      <h1>Order not found</h1>
-      <p class="status-subtitle">We couldn't find that order in this browser. Place a demo order to see your confirmation here.</p>
-      <a href="menu.html" class="btn-place-order btn-link">Browse menu</a>
-    </section>
+    <main class="container page" id="main">
+      <section class="status-card" id="confirmationEmpty" hidden>
+        <h1>Order not found</h1>
+        <p class="status-subtitle">
+          We couldn't find that order in this browser. Place a demo order to see your confirmation
+          here.
+        </p>
+        <a href="menu.html" class="btn-place-order btn-link">Browse menu</a>
+      </section>
 
-    <section class="status-card confirmation-card" id="confirmationContent" hidden>
-      <div class="success-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
+      <section class="status-card confirmation-card" id="confirmationContent" hidden>
+        <div class="success-badge" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="32"
+            height="32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+
+        <h1>Your order is in!</h1>
+        <p class="status-subtitle">Thank you for ordering with us.</p>
+
+        <p class="order-eyebrow" id="confirmOrderCode">ORDER #TC-0000 / DEMO</p>
+
+        <ul class="summary-items confirmation-items" id="confirmItems"></ul>
+
+        <div class="confirmation-meta">
+          <p id="confirmDiscount" hidden></p>
+          <p id="confirmPickup"></p>
+          <p id="confirmPaymentMethod"></p>
+        </div>
+
+        <a href="../index.html" class="btn-place-order btn-link">Back to home</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="logo">
+        <h2>TUBE COFFEE</h2>
+        <p>A little joy in every cup.</p>
       </div>
 
-      <h1>Your order is in!</h1>
-      <p class="status-subtitle">Thank you for ordering with us.</p>
+      <div class="footer-right">
+        <nav class="navigation" aria-label="Footer navigation">
+          <a href="../index.html">Explore</a>
+          <a href="menu.html">Menu</a>
+          <a href="offers.html">Coupons</a>
+          <a href="cart.html">Your bag</a>
+        </nav>
 
-      <p class="order-eyebrow" id="confirmOrderCode">ORDER #TC-0000 · DEMO</p>
-
-      <ul class="summary-items confirmation-items" id="confirmItems"></ul>
-
-      <div class="confirmation-meta">
-        <p id="confirmDiscount" hidden></p>
-        <p id="confirmPickup"></p>
-        <p id="confirmPaymentMethod"></p>
+        <div class="footer-note">
+          <span>Please support us</span>
+          <span>/</span>
+          <a href="../../admin/html/login.html" class="staff-link">Staff demo</a>
+        </div>
       </div>
-
-      <a href="../index.html" class="btn-place-order btn-link">Back to home</a>
-    </section>
-  </main>
-
-  <footer class="container site-footer">
-    <div class="logo">
-      <h2>TUBE COFFEE</h2>
-      <p>A little joy in every cup.</p>
-    </div>
-
-    <div class="footer-right">
-      <nav class="navigation" aria-label="Footer navigation">
-        <a href="../index.html">Explore</a>
-        <a href="menu.html">Menu</a>
-        <a href="offers.html">Coupons</a>
-        <a href="cart.html">Your cart</a>
-      </nav>
-
-      <div class="footer-note">
-        <span>Please support us</span>
-        <span>·</span>
-        <a href="../../admin/html/login.html" class="staff-link">Staff demo</a>
-      </div>
-    </div>
-  </footer>
-</body>
+    </footer>
+  </body>
 </html>
-

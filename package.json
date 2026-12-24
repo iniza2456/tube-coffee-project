@@ -1,0 +1,9 @@
+{
+  "name": "tube-coffee-project",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "format": "npx --yes prettier --write \"tube-coffee/**/*.{html,css,js}\" \"tests/**/*.js\""
+  }
+}

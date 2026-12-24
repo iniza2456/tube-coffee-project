@@ -1,57 +1,64 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Choose how you want your TUBE Coffee drink made.">
-  <title>Customize your drink | TUBE Coffee</title>
-  <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/products.css">
-  <script type="module" src="../../js/products.js"></script>
-</head>
-<body class="drink-page" data-page="drink">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-content">
-      <a class="site-name" href="../index.html">TUBE COFFEE</a>
-      <nav class="site-nav" aria-label="Customer navigation">
-        <a href="../index.html">Home</a>
-        <a href="../index.html#newDrinks">New Drinks</a>
-        <a href="menu.html">Menu</a>
-        <a href="offers.html">Coupons</a>
-        <a class="nav-cart" href="cart.html">Cart · <span id="cartCount">0</span></a>
-      </nav>
-    </div>
-  </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Choose how you want your TUBE Coffee drink made." />
+    <title>Customize your drink | TUBE Coffee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="../../css/products.css" />
+    <script type="module" src="../../js/products.js"></script>
+  </head>
+  <body class="drink-page" data-page="drink">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-  <main class="container page drink-page" id="main">
-    <nav class="drink-breadcrumb" aria-label="Breadcrumb">
-      <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="menu.html">Menu</a><span aria-hidden="true">/</span><span id="drinkBreadcrumbName">Drink</span>
-    </nav>
-    <div id="drinkDetails" class="drink-details"></div>
-  </main>
-
-  <!-- Site Footer & Staff Demo Link -->
-  <footer class="container site-footer">
-    <div class="logo">
-      <h2>TUBE COFFEE</h2>
-      <p>A little joy in every cup.</p>
-    </div>
-
-    <div class="footer-right">
-      <nav class="navigation" aria-label="Footer navigation">
-        <a href="../index.html">Explore</a>
-        <a href="menu.html">Menu</a>
-        <a href="offers.html">Coupons</a>
-        <a href="cart.html">Your cart</a>
-      </nav>
-
-      <div class="footer-note">
-        <span>Please support us</span>
-        <span>·</span>
-        <a href="../admin/html/login.html" class="staff-link">Staff demo</a>
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="site-name" href="../index.html">TUBE COFFEE</a>
+        <nav class="site-nav" aria-label="Customer navigation">
+          <a href="../index.html">Home</a>
+          <a href="menu.html" aria-current="page">Menu</a>
+          <a href="offers.html">Coupons</a>
+          <a class="nav-bag" href="cart.html">Bag (0)</a>
+        </nav>
       </div>
-    </div>
-  </footer>
-</body>
+    </header>
+
+    <main class="container page" id="main">
+      <nav class="drink-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="menu.html">Menu</a>
+        <span aria-hidden="true">/</span>
+        <span id="drinkBreadcrumbName">Drink</span>
+      </nav>
+      <div id="drinkDetails" class="drink-details"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="logo">
+        <h2>TUBE COFFEE</h2>
+        <p>A little joy in every cup.</p>
+      </div>
+      <div class="footer-right">
+        <nav class="navigation" aria-label="Footer navigation">
+          <a href="../index.html">Explore</a>
+          <a href="menu.html">Menu</a>
+          <a href="offers.html">Coupons</a>
+          <a href="cart.html">Your bag</a>
+        </nav>
+        <div class="footer-note">
+          <span>Please support us</span>
+          <span>/</span>
+          <a href="../../admin/html/login.html" class="staff-link">Staff demo</a>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>
