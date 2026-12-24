@@ -1,6 +1,14 @@
 import { readStore, writeStore } from "./storage.js";
+import {
+  addToCart,
+  bindBagSync,
+  formatCents,
+  makeUniqueId,
+  resolveAssetUrl,
+  el
+} from "./shared.js";
 
-const categories = [
+const MENU_CATEGORIES = [
   { id: "best-sellers", label: "Best Sellers & Signature Drinks" },
   { id: "iced-coffee", label: "Iced Coffee" },
   { id: "hot-coffee", label: "Hot Coffee & Drinks" },
@@ -8,930 +16,640 @@ const categories = [
   { id: "frappes", label: "Frappes" }
 ];
 
-// The menu uses this list until staff saves products in the shared store.
-const menuProducts = [
-  {
-    id: "iced-thnol-coffee",
-    name: "Iced Thnol Coffee",
-    description: "Cambodian-style sweet, creamy milk coffee.",
-    category: "iced-coffee",
-    priceCents: 243,
-    image: "assets/Iced-Thnol-Coffee.jpeg",
-    active: true,
-    featured: true,
-    hasSizePrice: true
-  },
-  {
-    id: "coconut-cream-latte",
-    name: "Coconut Cream Latte",
-    description: "Coffee with fresh coconut water and creamy milk.",
-    category: "iced-coffee",
-    priceCents: 243,
-    image: "assets/Coconut-Cream-Latte.jpeg",
-    active: true,
-    featured: true
-  },
-  {
-    id: "osmanthus-matcha",
-    name: "Osmanthus Matcha",
-    description: "Matcha with subtle floral osmanthus syrup.",
-    category: "milk-tea-juice-soda",
-    priceCents: 299,
-    image: "assets/Osmanthus-Matcha.jpeg",
-    active: true,
-    featured: true
-  },
-  {
-    id: "fresh-passion-juice",
-    name: "Fresh Passion Juice",
-    description: "Bright, refreshing passion fruit juice.",
-    category: "milk-tea-juice-soda",
-    priceCents: 243,
-    image: "assets/Fresh-Passion-Juice.jpeg",
-    active: true,
-    featured: true
-  },
-  {
-    id: "iced-latte",
-    name: "Iced Latte",
-    description: "Espresso and smooth milk over ice.",
-    category: "iced-coffee",
-    priceCents: 243,
-    image: "assets/Iced-Latte.jpeg",
-    active: true,
-    featured: true,
-    hasSizePrice: true
-  },
-  {
-    id: "iced-americano",
-    name: "Iced Americano",
-    description: "Espresso topped with chilled water.",
-    category: "iced-coffee",
-    priceCents: 207,
-    image: "assets/Iced-Americano.jpeg",
-    active: true
-  },
-  {
-    id: "iced-cappuccino",
-    name: "Iced Cappuccino",
-    description: "Espresso, chilled milk, and a soft foam finish.",
-    category: "iced-coffee",
-    priceCents: 243,
-    image: "assets/Iced-Cappuccino.jpeg",
-    active: true
-  },
-  {
-    id: "iced-mocha",
-    name: "Iced Mocha",
-    description: "Coffee and chocolate blended with milk over ice.",
-    category: "iced-coffee",
-    priceCents: 243,
-    image: "assets/Iced-Mocha.jpeg",
-    active: true
-  },
-  {
-    id: "iced-vanilla-latte",
-    name: "Iced Vanilla Latte",
-    description: "Espresso and milk with a touch of vanilla.",
-    category: "iced-coffee",
-    priceCents: 280,
-    image: "assets/Iced-Vanilla-Latte.jpeg",
-    active: true
-  },
-  {
-    id: "iced-caramel-latte",
-    name: "Iced Caramel Latte",
-    description: "Espresso, milk, and sweet caramel over ice.",
-    category: "iced-coffee",
-    priceCents: 280,
-    image: "assets/Iced-Caramel-Latte.jpeg",
-    active: true
-  },
-  {
-    id: "iced-caramel-macchiato",
-    name: "Iced Caramel Macchiato",
-    description: "Layered espresso, milk, and caramel.",
-    category: "iced-coffee",
-    priceCents: 341,
-    image: "assets/Iced-Caramel-Latte.jpeg",
-    active: true
-  },
-  {
-    id: "espresso",
-    name: "Espresso",
-    description: "A short, rich shot of espresso.",
-    category: "hot-coffee",
-    priceCents: 195,
-    image: "assets/Expresso.png",
-    active: true,
-    temperature: "hot"
-  },
-  {
-    id: "hot-americano",
-    name: "Hot Americano",
-    description: "Espresso served with hot water.",
-    category: "hot-coffee",
-    priceCents: 207,
-    image: "assets/Hot-Americano.jpeg",
-    active: true,
-    temperature: "hot"
-  },
-  {
-    id: "hot-thnol-coffee",
-    name: "Hot Thnol Coffee",
-    description: "Cambodian-style sweet, creamy milk coffee.",
-    category: "hot-coffee",
-    priceCents: 243,
-    image: "assets/Hot-Thnol-Coffee.jpeg",
-    active: true,
-    temperature: "hot"
-  },
-  {
-    id: "hot-latte-cappuccino-mocha",
-    name: "Hot Latte / Cappuccino / Mocha",
-    description: "Choose a classic hot coffee favorite.",
-    category: "hot-coffee",
-    priceCents: 243,
-    image: "assets/Hot Latte-Cappuccino-Mocha.jpeg",
-    active: true,
-    temperature: "hot"
-  },
-  {
-    id: "hot-matcha-latte",
-    name: "Hot Matcha Latte",
-    description: "Smooth matcha whisked with warm milk.",
-    category: "hot-coffee",
-    priceCents: 243,
-    image: "assets/Hot-Matcha-Latte.jpeg",
-    active: true,
-    temperature: "hot"
-  },
-  {
-    id: "hot-chocolate-milk",
-    name: "Hot Chocolate Milk",
-    description: "Comforting chocolate and warm milk.",
-    category: "hot-coffee",
-    priceCents: 243,
-    image: "assets/Hot-Chocolate-Milk.jpeg",
-    active: true,
-    temperature: "hot"
-  },
-  {
-    id: "hot-caramel-vanilla-latte",
-    name: "Hot Caramel Latte / Vanilla Latte",
-    description: "A warm latte with caramel or vanilla.",
-    category: "hot-coffee",
-    priceCents: 280,
-    image: "assets/Hot Latte-Cappuccino-Mocha.jpeg",
-    active: true,
-    temperature: "hot"
-  },
-  {
-    id: "matcha-cream",
-    name: "Matcha Cream",
-    description: "Creamy matcha with a smooth finish.",
-    category: "milk-tea-juice-soda",
-    priceCents: 243,
-    image: "assets/Hot-Matcha-Latte.jpeg",
-    active: true
-  },
-  {
-    id: "iced-matcha-latte",
-    name: "Iced Matcha Latte",
-    description: "Matcha with creamy milk over ice.",
-    category: "milk-tea-juice-soda",
-    priceCents: 243,
-    image: "assets/Iced-Matcha-Latte.jpeg",
-    active: true
-  },
-  {
-    id: "green-milk-tea",
-    name: "Green Milk Tea",
-    description: "Green tea blended with creamy milk.",
-    category: "milk-tea-juice-soda",
-    priceCents: 243,
-    image: "assets/Green-Milk-Tea.jpeg",
-    active: true
-  },
-  {
-    id: "wildberry-raspberry-tea",
-    name: "Wildberry Raspberry Tea",
-    description: "Mixed berry red tea with a bright raspberry note.",
-    category: "milk-tea-juice-soda",
-    priceCents: 243,
-    image: "assets/Wildberry-Raspberry-Tea.jpeg",
-    active: true
-  },
-  {
-    id: "lychee-tea",
-    name: "Lychee Tea",
-    description: "Fragrant tea with sweet lychee.",
-    category: "milk-tea-juice-soda",
-    priceCents: 243,
-    image: "assets/Lychee-Tea.jpeg",
-    active: true
-  },
-  {
-    id: "rose-lychee-soda",
-    name: "Rose Lychee Soda",
-    description: "Lychee and rose with a sparkling finish.",
-    category: "milk-tea-juice-soda",
-    priceCents: 243,
-    image: "assets/Rose-Lychee-Soda.jpeg",
-    active: true
-  },
-  {
-    id: "honey-lime-tea",
-    name: "Honey Lime Tea",
-    description: "Tea brightened with honey and lime.",
-    category: "milk-tea-juice-soda",
-    priceCents: 243,
-    image: "assets/Honey-Lime-Tea.jpeg",
-    active: true
-  },
-  {
-    id: "honey-yuzu-soda",
-    name: "Honey Yuzu Soda",
-    description: "Citrusy yuzu and honey topped with soda.",
-    category: "milk-tea-juice-soda",
-    priceCents: 243,
-    image: "assets/Honey-Yuzu-Soda.jpeg",
-    active: true
-  },
-  {
-    id: "fresh-passion-cream",
-    name: "Fresh Passion Cream",
-    description: "Tangy passion fruit finished with cream.",
-    category: "milk-tea-juice-soda",
-    priceCents: 243,
-    image: "assets/Fresh-Passion-Cream.jpeg",
-    active: true
-  },
-  {
-    id: "chocolate-milk",
-    name: "Chocolate Milk",
-    description: "Chocolate blended with chilled milk.",
-    category: "milk-tea-juice-soda",
-    priceCents: 243,
-    image: "assets/Chocolate-Milk.jpeg",
-    active: true
-  },
-  {
-    id: "thnol-frappe",
-    name: "Thnol Frappe",
-    description: "A creamy blended Cambodian-style coffee.",
-    category: "frappes",
-    priceCents: 299,
-    image: "assets/Thnol-Frappe.jpeg",
-    active: true
-  },
-  {
-    id: "caramel-frappe",
-    name: "Caramel Frappe",
-    description: "Blended coffee with sweet caramel.",
-    category: "frappes",
-    priceCents: 299,
-    image: "assets/Caramel-Frappe.jpeg",
-    active: true
-  },
-  {
-    id: "mocha-chip-frappe",
-    name: "Mocha Chip Frappe",
-    description: "Chocolate coffee blended with crunchy chips.",
-    category: "frappes",
-    priceCents: 299,
-    image: "assets/Mocha-Chip-Frappe.jpeg",
-    active: true
-  },
-  {
-    id: "green-milk-tea-frappe",
-    name: "Green Milk Tea Frappe",
-    description: "A cool, creamy green milk tea blend.",
-    category: "frappes",
-    priceCents: 299,
-    image: "assets/Green-Milk-Tea-Frappe.jpeg",
-    active: true
-  },
-  {
-    id: "chocolate-chip-frappe",
-    name: "Chocolate Chip Frappe",
-    description: "Chocolate blended with milk and chips.",
-    category: "frappes",
-    priceCents: 299,
-    image: "assets/Chocolate-Chip-Frappe.jpeg",
-    active: true
-  },
-  {
-    id: "vanilla-frappe",
-    name: "Vanilla Frappe",
-    description: "A smooth blended drink with vanilla.",
-    category: "frappes",
-    priceCents: 299,
-    image: "assets/Vanilla-Frappe.jpeg",
-    active: true
-  },
-  {
-    id: "fresh-passion-frappe",
-    name: "Fresh Passion Frappe",
-    description: "A refreshing blended passion fruit drink.",
-    category: "frappes",
-    priceCents: 299,
-    image: "assets/Fresh-Passion-Frappe.jpeg",
-    active: true
-  }
-];
-
-const adminCategories = [
+const ADMIN_CATEGORIES = [
+  { value: "iced-coffee", label: "Iced Coffee" },
+  { value: "hot-coffee", label: "Hot Coffee & Drinks" },
+  { value: "milk-tea-juice-soda", label: "Milk, Tea, Juice & Soda" },
+  { value: "frappes", label: "Frappes" },
   { value: "coffee", label: "Coffee" },
   { value: "matcha", label: "Matcha" },
   { value: "tea", label: "Tea" },
   { value: "fruit-drinks", label: "Fruit drinks" },
   { value: "yogurt", label: "Yogurt" },
   { value: "special-drinks", label: "Special drinks" },
-  { value: "iced-coffee", label: "Iced Coffee" },
-  { value: "hot-coffee", label: "Hot Coffee & Drinks" },
-  { value: "milk-tea-juice-soda", label: "Milk, Tea, Juice & Soda" },
-  { value: "frappes", label: "Frappes" },
   { value: "non-coffee", label: "Non-coffee" }
 ];
 
-const productStoreKey = "tube-coffee:products";
-const page = document.body.dataset.page;
+const LEGACY_CATEGORY_MAP = {
+  coffee: "hot-coffee",
+  matcha: "milk-tea-juice-soda",
+  tea: "milk-tea-juice-soda",
+  "fruit-drinks": "milk-tea-juice-soda",
+  yogurt: "milk-tea-juice-soda",
+  "special-drinks": "milk-tea-juice-soda",
+  "non-coffee": "milk-tea-juice-soda"
+};
 
-function getProducts() {
-  const savedProducts = localStorage.getItem(productStoreKey);
-  if (savedProducts === null) {
-    return menuProducts;
+export function normalizeCategory(category) {
+  const value = String(category || "").toLowerCase();
+  if (MENU_CATEGORIES.some((cat) => cat.id === value)) {
+    return value;
   }
-  return readStore("products");
+  return LEGACY_CATEGORY_MAP[value] || "hot-coffee";
 }
 
-function formatPrice(priceCents) {
-  return "$" + (Number(priceCents) / 100).toFixed(2);
+export function clampQuantity(value, min = 1, max = 20) {
+  const num = Math.floor(Number(value));
+  if (!Number.isFinite(num) || num < min) return min;
+  if (num > max) return max;
+  return num;
 }
 
-function escapeHTML(value) {
-  let text = String(value);
-  text = text.split("&").join("&amp;");
-  text = text.split("<").join("&lt;");
-  text = text.split(">").join("&gt;");
-  text = text.split('"').join("&quot;");
-  text = text.split("'").join("&#39;");
-  return text;
+export function calculateDrinkPrice(basePriceCents, size = "Regular") {
+  const base = Number(basePriceCents) || 0;
+  return base + (size === "Large" ? 50 : 0);
 }
 
-function getImageUrl(imagePath) {
-  if (imagePath === "") {
-    return "";
-  }
-  if (imagePath.indexOf("http://") === 0 || imagePath.indexOf("https://") === 0) {
-    return imagePath;
-  }
-  if (imagePath.indexOf("data:image/") === 0) {
-    return imagePath;
-  }
-  return "../../" + imagePath;
-}
+export function filterProducts(products, { query = "", category = "all", status = "all" } = {}) {
+  const needle = String(query).trim().toLowerCase();
+  return products.filter((product) => {
+    const name = String(product.name || "").toLowerCase();
+    const description = String(product.description || "").toLowerCase();
+    const matchesText = !needle || name.includes(needle) || description.includes(needle);
 
-function getCategoryId(product) {
-  let i;
-  for (i = 0; i < categories.length; i++) {
-    if (categories[i].id === product.category) {
-      return categories[i].id;
-    }
-  }
-  if (product.category === "coffee") {
-    return "hot-coffee";
-  }
-  if (product.category === "matcha" || product.category === "tea" || product.category === "fruit-drinks" || product.category === "yogurt" || product.category === "special-drinks" || product.category === "non-coffee") {
-    return "milk-tea-juice-soda";
-  }
-  return "hot-coffee";
-}
+    const matchesCategory = category === "all" || product.category === category;
 
-function productIsFeatured(productId) {
-  let i;
-  for (i = 0; i < menuProducts.length; i++) {
-    if (menuProducts[i].id === productId && menuProducts[i].featured === true) {
-      return true;
-    }
-  }
-  return false;
-}
+    const isActive = product.active !== false;
+    const matchesStatus =
+      status === "all" || (status === "active" && isActive) || (status === "hidden" && !isActive);
 
-function productMatchesSearch(product, searchText) {
-  const name = product.name.toLowerCase();
-  const description = String(product.description || "").toLowerCase();
-  if (name.indexOf(searchText) !== -1 || description.indexOf(searchText) !== -1) {
-    return true;
-  }
-  return false;
-}
-
-function makeCard(product) {
-  let html = "";
-  const productId = product.id;
-  const image = getImageUrl(product.image || "");
-
-  html += '<article class="product-card">';
-  html += '<a class="product-card-image" href="drink.html?id=' + productId + '" aria-label="View ' + escapeHTML(product.name) + ' details">';
-  if (image !== "") {
-    html += '<img src="' + escapeHTML(image) + '" alt="' + escapeHTML(product.name) + '" loading="lazy">';
-  } else {
-    html += '<span class="product-image-placeholder" aria-hidden="true">TUBE COFFEE</span>';
-  }
-  html += '</a>';
-  html += '<div class="product-card-body"><div class="product-card-copy">';
-  if (productIsFeatured(product.id)) {
-    html += '<span class="product-badge">SIGNATURE</span>';
-  }
-  html += '<h3><a href="drink.html?id=' + productId + '">' + escapeHTML(product.name) + '</a></h3>';
-  html += '<p class="product-price">' + formatPrice(product.priceCents) + '</p>';
-  html += '</div><div class="product-card-actions">';
-  html += '<a class="product-details-link" href="drink.html?id=' + productId + '">View details</a>';
-  html += '<button class="button button-small" type="button" data-add-product="' + productId + '">Add to cart</button>';
-  html += '</div></div></article>';
-  return html;
-}
-
-function makeUniqueId(prefix, items) {
-  let number = 1;
-  let id = prefix + number;
-  let idExists = true;
-
-  while (idExists === true) {
-    idExists = false;
-    let i;
-    for (i = 0; i < items.length; i++) {
-      if (items[i].id === id) {
-        number = number + 1;
-        id = prefix + number;
-        idExists = true;
-        break;
-      }
-    }
-  }
-  return id;
-}
-
-function addToCart(product, size, ice, sugar, quantity) {
-  const cart = readStore("cart");
-  let itemId = makeUniqueId("cart-item-", cart.items);
-  let unitPrice = Number(product.priceCents);
-  if (size === "Large") {
-    unitPrice = unitPrice + 50;
-  }
-  cart.items.push({
-    id: itemId,
-    productId: product.id,
-    name: product.name,
-    size: size,
-    ice: ice,
-    sugar: sugar,
-    quantity: quantity,
-    unitPriceCents: unitPrice
+    return matchesText && matchesCategory && matchesStatus;
   });
-  writeStore("cart", cart);
-  updateCartCount(cart);
 }
 
-function updateCartCount(cart) {
-  if (cart === undefined) {
-    cart = readStore("cart");
-  }
-  let count = 0;
-  let i;
-  for (i = 0; i < cart.items.length; i++) {
-    count = count + Number(cart.items[i].quantity || 0);
-  }
-  const counters = document.querySelectorAll("#cartCount");
-  for (i = 0; i < counters.length; i++) {
-    counters[i].textContent = count;
-  }
+function getAdminCategoryLabel(value) {
+  const match = ADMIN_CATEGORIES.find((cat) => cat.value === value);
+  return match ? match.label : "Uncategorized";
 }
 
-function showMenu() {
-  const filterContainer = document.querySelector("#menuFilters");
-  const groupsContainer = document.querySelector("#menuGroups");
-  const searchInput = document.querySelector("#drinkSearch");
-  const resultCount = document.querySelector("#menuResultCount");
-  const emptyMessage = document.querySelector("#menuEmpty");
-  const products = getProducts();
+function buildProductCard(product) {
+  const detailHref = `drink.html?id=${encodeURIComponent(product.id)}`;
+  const imageUrl = resolveAssetUrl(product.image, 2);
 
-  function renderMenu() {
-    const searchText = searchInput.value.trim().toLowerCase();
-    let visibleCount = 0;
-    let featuredHtml = "";
-    let groupHtml = "";
-    let categoryLinks = '<a class="filter-pill is-active" href="#menuGroups">All drinks</a>';
+  const imageContent = imageUrl
+    ? el("img", { src: imageUrl, alt: product.name, loading: "lazy" })
+    : el("span", { className: "product-image-placeholder", "aria-hidden": "true" }, "TUBE COFFEE");
 
-    let i;
-    for (i = 0; i < products.length; i++) {
-      if (products[i].active !== false && productIsFeatured(products[i].id) && productMatchesSearch(products[i], searchText)) {
-        featuredHtml += makeCard(products[i]);
+  const addButton = el(
+    "button",
+    {
+      type: "button",
+      className: "button button-small",
+      onClick: () => {
+        addToCart(product);
+        addButton.textContent = "Added";
+        addButton.classList.add("is-added");
+        setTimeout(() => {
+          addButton.textContent = "Add to cart";
+          addButton.classList.remove("is-added");
+        }, 1400);
       }
-      if (products[i].active !== false && productMatchesSearch(products[i], searchText)) {
-        visibleCount = visibleCount + 1;
-      }
-    }
+    },
+    "Add to cart"
+  );
 
-    if (featuredHtml !== "") {
-      categoryLinks += '<a class="filter-pill" href="#group-best-sellers">' + categories[0].label + '</a>';
-      groupHtml += '<section class="product-group" id="group-best-sellers" aria-labelledby="heading-best-sellers">';
-      groupHtml += '<h2 id="heading-best-sellers">' + categories[0].label + '</h2>';
-      groupHtml += '<div class="product-grid">' + featuredHtml + '</div></section>';
-    }
-
-    let categoryIndex;
-    for (categoryIndex = 1; categoryIndex < categories.length; categoryIndex++) {
-      let categoryHtml = "";
-      for (i = 0; i < products.length; i++) {
-        if (products[i].active !== false && getCategoryId(products[i]) === categories[categoryIndex].id && productMatchesSearch(products[i], searchText)) {
-          categoryHtml += makeCard(products[i]);
-        }
-      }
-      if (categoryHtml !== "") {
-        categoryLinks += '<a class="filter-pill" href="#group-' + categories[categoryIndex].id + '">' + categories[categoryIndex].label + '</a>';
-        groupHtml += '<section class="product-group" id="group-' + categories[categoryIndex].id + '" aria-labelledby="heading-' + categories[categoryIndex].id + '">';
-        groupHtml += '<h2 id="heading-' + categories[categoryIndex].id + '">' + categories[categoryIndex].label + '</h2>';
-        groupHtml += '<div class="product-grid">' + categoryHtml + '</div></section>';
-      }
-    }
-
-    filterContainer.innerHTML = categoryLinks;
-    groupsContainer.innerHTML = groupHtml;
-    resultCount.textContent = visibleCount + (visibleCount === 1 ? " drink" : " drinks");
-    emptyMessage.hidden = visibleCount > 0;
-  }
-
-  groupsContainer.addEventListener("click", function (event) {
-    const button = event.target.closest("[data-add-product]");
-    if (button === null) {
-      return;
-    }
-    let i;
-    for (i = 0; i < products.length; i++) {
-      if (products[i].id === button.dataset.addProduct) {
-        let ice = "Normal ice";
-        if (products[i].temperature === "hot") {
-          ice = "No ice";
-        }
-        addToCart(products[i], "Regular", ice, "50%", 1);
-        button.textContent = "Added to cart";
-        break;
-      }
-    }
-  });
-
-  searchInput.addEventListener("input", renderMenu);
-  renderMenu();
+  return el(
+    "article",
+    { className: "product-card" },
+    el(
+      "a",
+      {
+        className: "product-card-image",
+        href: detailHref,
+        "aria-label": `View ${product.name} details`
+      },
+      imageContent
+    ),
+    el(
+      "div",
+      { className: "product-card-body" },
+      el(
+        "div",
+        { className: "product-card-copy" },
+        product.featured === true ? el("span", { className: "product-badge" }, "SIGNATURE") : null,
+        el("h3", {}, el("a", { href: detailHref }, product.name)),
+        el("p", { className: "product-price" }, formatCents(product.priceCents))
+      ),
+      el(
+        "div",
+        { className: "product-card-actions" },
+        el("a", { className: "product-details-link", href: detailHref }, "View details"),
+        addButton
+      )
+    )
+  );
 }
 
-function getQueryValue(name) {
-  const query = window.location.search;
-  const key = name + "=";
-  let start = query.indexOf(key);
-  if (start === -1) {
-    return "";
-  }
-  start = start + key.length;
-  let end = query.indexOf("&", start);
-  if (end === -1) {
-    end = query.length;
-  }
-  return query.substring(start, end);
-}
+function initMenu() {
+  const filterContainer = document.getElementById("menuFilters");
+  const groupsContainer = document.getElementById("menuGroups");
+  const searchInput = document.getElementById("drinkSearch");
+  const resultCount = document.getElementById("menuResultCount");
+  const emptyMessage = document.getElementById("menuEmpty");
+  if (!filterContainer || !groupsContainer || !searchInput) return;
 
-function showDrink() {
-  const productId = getQueryValue("id");
-  const products = getProducts();
-  let product = null;
-  let i;
-  for (i = 0; i < products.length; i++) {
-    if (products[i].id === productId && products[i].active !== false) {
-      product = products[i];
-      break;
+  const products = readStore("products").filter((p) => p.active !== false);
+  const requestedCategory = new URLSearchParams(window.location.search).get("category");
+  let activeCategory = requestedCategory ? normalizeCategory(requestedCategory) : "all";
+
+  function render() {
+    const matching = filterProducts(products, { query: searchInput.value });
+    const groups = MENU_CATEGORIES.map((category) => {
+      const items =
+        category.id === "best-sellers"
+          ? matching.filter((p) => p.featured === true)
+          : matching.filter((p) => normalizeCategory(p.category) === category.id);
+      return { ...category, items };
+    }).filter((group) => group.items.length > 0);
+
+    // Build category filter pills.
+    filterContainer.replaceChildren();
+    const makePill = (id, label) =>
+      el(
+        "button",
+        {
+          type: "button",
+          className: `filter-pill${activeCategory === id ? " is-active" : ""}`,
+          onClick: () => {
+            activeCategory = id;
+            render();
+          }
+        },
+        label
+      );
+
+    filterContainer.appendChild(makePill("all", "All drinks"));
+    groups.forEach((group) => filterContainer.appendChild(makePill(group.id, group.label)));
+
+    const visibleGroups =
+      activeCategory === "all" ? groups : groups.filter((group) => group.id === activeCategory);
+
+    // Fall back to all groups if the chosen category has no search matches.
+    const groupsToShow = visibleGroups.length > 0 ? visibleGroups : [];
+
+    groupsContainer.replaceChildren();
+    groupsToShow.forEach((group) => {
+      const section = el(
+        "section",
+        {
+          className: "product-group",
+          id: `group-${group.id}`,
+          "aria-labelledby": `heading-${group.id}`
+        },
+        el("h2", { id: `heading-${group.id}` }, group.label),
+        el("div", { className: "product-grid" }, group.items.map(buildProductCard))
+      );
+      groupsContainer.appendChild(section);
+    });
+
+    const visibleCount =
+      activeCategory === "all"
+        ? matching.length
+        : groupsToShow.reduce((sum, group) => sum + group.items.length, 0);
+
+    if (resultCount) {
+      resultCount.textContent = `${visibleCount} ${visibleCount === 1 ? "drink" : "drinks"}`;
+    }
+    if (emptyMessage) {
+      emptyMessage.hidden = visibleCount > 0;
     }
   }
 
-  const details = document.querySelector("#drinkDetails");
-  const breadcrumbName = document.querySelector("#drinkBreadcrumbName");
-  if (product === null) {
-    details.innerHTML = '<section class="drink-not-found"><p class="products-eyebrow">DRINK NOT FOUND</p><h1>We could not find that drink.</h1><p>It may have been removed or the link may be out of date.</p><a class="button" href="menu.html">Back to the menu</a></section>';
-    breadcrumbName.textContent = "Not found";
+  searchInput.addEventListener("input", render);
+  render();
+  bindBagSync();
+}
+
+function buildOptionGroup(legend, name, options, defaultValue) {
+  return el(
+    "fieldset",
+    { className: "option-group" },
+    el("legend", {}, legend),
+    el(
+      "div",
+      { className: "option-list" },
+      options.map(({ value, label }) =>
+        el(
+          "label",
+          { className: "option-pill" },
+          el("input", {
+            type: "radio",
+            name,
+            value,
+            checked: value === defaultValue
+          }),
+          el("span", {}, label)
+        )
+      )
+    )
+  );
+}
+
+function initDrink() {
+  const details = document.getElementById("drinkDetails");
+  const breadcrumbName = document.getElementById("drinkBreadcrumbName");
+  if (!details) return;
+
+  const productId = new URLSearchParams(window.location.search).get("id");
+  const product = readStore("products").find((p) => p.id === productId && p.active !== false);
+
+  if (!product) {
+    details.replaceChildren(
+      el(
+        "section",
+        { className: "drink-not-found" },
+        el("p", { className: "products-eyebrow" }, "DRINK NOT FOUND"),
+        el("h1", {}, "We could not find that drink."),
+        el("p", {}, "It may have been removed or the link may be out of date."),
+        el("a", { className: "button", href: "menu.html" }, "Back to the menu")
+      )
+    );
+    if (breadcrumbName) breadcrumbName.textContent = "Not found";
+    bindBagSync();
     return;
   }
 
-  breadcrumbName.textContent = product.name;
-  let imageHtml = '<span class="product-image-placeholder" aria-hidden="true">TUBE COFFEE</span>';
-  const image = getImageUrl(product.image || "");
-  if (image !== "") {
-    imageHtml = '<img src="' + escapeHTML(image) + '" alt="' + escapeHTML(product.name) + '">';
-  }
-  let iceHtml = '<fieldset class="option-group"><legend>Ice level</legend><div class="option-list"><label class="option-pill"><input type="radio" name="ice" value="Less ice"><span>Less ice</span></label><label class="option-pill"><input type="radio" name="ice" value="Normal ice" checked><span>Normal ice</span></label></div></fieldset>';
-  if (product.temperature === "hot" || getCategoryId(product) === "hot-coffee") {
-    iceHtml = '<input type="hidden" name="ice" value="No ice">';
-  }
+  if (breadcrumbName) breadcrumbName.textContent = product.name;
+  document.title = `${product.name} | TUBE Coffee`;
 
-  details.innerHTML = '<div class="drink-photo">' + imageHtml + '</div>' +
-    '<section class="drink-config" aria-labelledby="drinkName">' +
-    '<p class="products-eyebrow">' + escapeHTML(product.category) + '</p>' +
-    '<h1 id="drinkName">' + escapeHTML(product.name) + '</h1>' +
-    '<p class="drink-description">' + escapeHTML(product.description || "Made fresh for your next little joy.") + '</p>' +
-    '<p class="drink-price" id="drinkPrice">' + formatPrice(product.priceCents) + '</p>' +
-    '<form id="drinkForm">' +
-    '<fieldset class="option-group"><legend>Size</legend><div class="option-list">' +
-    '<label class="option-pill"><input type="radio" name="size" value="Regular" checked><span>Regular</span></label>' +
-    '<label class="option-pill"><input type="radio" name="size" value="Large"><span>Large +$0.50</span></label>' +
-    '</div></fieldset>' + iceHtml +
-    '<fieldset class="option-group"><legend>Sugar level</legend><div class="option-list">' +
-    '<label class="option-pill"><input type="radio" name="sugar" value="0%"><span>0%</span></label>' +
-    '<label class="option-pill"><input type="radio" name="sugar" value="50%" checked><span>50%</span></label>' +
-    '<label class="option-pill"><input type="radio" name="sugar" value="100%"><span>100%</span></label>' +
-    '</div></fieldset>' +
-    '<div class="quantity-control"><label for="drinkQuantity">Quantity</label><div class="quantity-stepper">' +
-    '<button type="button" data-quantity-change="-1" aria-label="Decrease quantity">−</button>' +
-    '<input id="drinkQuantity" name="quantity" type="number" value="1" min="1" max="20" inputmode="numeric">' +
-    '<button type="button" data-quantity-change="1" aria-label="Increase quantity">+</button>' +
-    '</div></div>' +
-    '<button class="button drink-add-button" type="submit"><span>Add to cart</span><strong id="addButtonPrice">' + formatPrice(product.priceCents) + '</strong></button>' +
-    '<p class="drink-feedback" id="drinkFeedback" role="status" aria-live="polite"></p></form></section>';
+  const imageUrl = resolveAssetUrl(product.image, 2);
+  const photo = el(
+    "div",
+    { className: "drink-photo" },
+    imageUrl
+      ? el("img", { src: imageUrl, alt: product.name })
+      : el("span", { className: "product-image-placeholder", "aria-hidden": "true" }, "TUBE COFFEE")
+  );
 
-  const form = document.querySelector("#drinkForm");
-  const quantityInput = document.querySelector("#drinkQuantity");
-  const addButtonPrice = document.querySelector("#addButtonPrice");
+  const isHot =
+    product.temperature === "hot" || normalizeCategory(product.category) === "hot-coffee";
+  const priceDisplay = el(
+    "p",
+    { className: "drink-price", id: "drinkPrice" },
+    formatCents(product.priceCents)
+  );
+  const addButtonPrice = el("strong", { id: "addButtonPrice" }, formatCents(product.priceCents));
+  const feedback = el("p", {
+    className: "drink-feedback",
+    id: "drinkFeedback",
+    role: "status",
+    "aria-live": "polite"
+  });
+
+  const quantityInput = el("input", {
+    id: "drinkQuantity",
+    name: "quantity",
+    type: "number",
+    value: "1",
+    min: "1",
+    max: "20",
+    inputmode: "numeric"
+  });
+
+  const form = el(
+    "form",
+    { id: "drinkForm" },
+    buildOptionGroup(
+      "Size",
+      "size",
+      [
+        { value: "Regular", label: "Regular" },
+        { value: "Large", label: "Large +$0.50" }
+      ],
+      "Regular"
+    ),
+    isHot
+      ? el("input", { type: "hidden", name: "ice", value: "No ice" })
+      : buildOptionGroup(
+          "Ice level",
+          "ice",
+          [
+            { value: "Less ice", label: "Less ice" },
+            { value: "Normal ice", label: "Normal ice" }
+          ],
+          "Normal ice"
+        ),
+    buildOptionGroup(
+      "Sugar level",
+      "sugar",
+      [
+        { value: "0%", label: "0%" },
+        { value: "50%", label: "50%" },
+        { value: "100%", label: "100%" }
+      ],
+      "50%"
+    ),
+    el(
+      "div",
+      { className: "quantity-control" },
+      el("label", { for: "drinkQuantity" }, "Quantity"),
+      el(
+        "div",
+        { className: "quantity-stepper" },
+        el(
+          "button",
+          {
+            type: "button",
+            "aria-label": "Decrease quantity",
+            onClick: () => {
+              quantityInput.value = String(clampQuantity(Number(quantityInput.value) - 1));
+              updatePrice();
+            }
+          },
+          "-"
+        ),
+        quantityInput,
+        el(
+          "button",
+          {
+            type: "button",
+            "aria-label": "Increase quantity",
+            onClick: () => {
+              quantityInput.value = String(clampQuantity(Number(quantityInput.value) + 1));
+              updatePrice();
+            }
+          },
+          "+"
+        )
+      )
+    ),
+    el(
+      "button",
+      { className: "button drink-add-button", type: "submit" },
+      el("span", {}, "Add to cart"),
+      addButtonPrice
+    ),
+    feedback
+  );
 
   function updatePrice() {
-    let price = Number(product.priceCents);
-    const size = form.querySelector("input[name='size']:checked").value;
-    if (size === "Large") {
-      price = price + 50;
-    }
-    const quantity = Number(quantityInput.value);
-    document.querySelector("#drinkPrice").textContent = formatPrice(price);
-    addButtonPrice.textContent = formatPrice(price * quantity);
+    const size = form.querySelector('input[name="size"]:checked')?.value || "Regular";
+    const unitPrice = calculateDrinkPrice(product.priceCents, size);
+    const quantity = clampQuantity(quantityInput.value);
+    priceDisplay.textContent = formatCents(unitPrice);
+    addButtonPrice.textContent = formatCents(unitPrice * quantity);
   }
 
   form.addEventListener("change", updatePrice);
-  quantityInput.addEventListener("input", function () {
-    let quantity = Number(quantityInput.value);
-    if (quantity < 1) {
-      quantity = 1;
-    }
-    if (quantity > 20) {
-      quantity = 20;
-    }
-    quantityInput.value = quantity;
+  quantityInput.addEventListener("input", updatePrice);
+  quantityInput.addEventListener("blur", () => {
+    quantityInput.value = String(clampQuantity(quantityInput.value));
     updatePrice();
   });
 
-  form.addEventListener("click", function (event) {
-    const button = event.target.closest("[data-quantity-change]");
-    if (button === null) {
-      return;
-    }
-    let quantity = Number(quantityInput.value);
-    quantity = quantity + Number(button.dataset.quantityChange);
-    if (quantity < 1) {
-      quantity = 1;
-    }
-    if (quantity > 20) {
-      quantity = 20;
-    }
-    quantityInput.value = quantity;
-    updatePrice();
-  });
-
-  form.addEventListener("submit", function (event) {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const size = form.querySelector("input[name='size']:checked").value;
-    const sugar = form.querySelector("input[name='sugar']:checked").value;
-    const iceInput = form.querySelector("input[name='ice']:checked");
-    let ice = "No ice";
-    if (iceInput !== null) {
-      ice = iceInput.value;
-    }
-    const quantity = Number(quantityInput.value);
-    addToCart(product, size, ice, sugar, quantity);
-    document.querySelector("#drinkFeedback").textContent = product.name + " added to your cart.";
+    const size = form.querySelector('input[name="size"]:checked')?.value || "Regular";
+    const sugar = form.querySelector('input[name="sugar"]:checked')?.value || "50%";
+    const iceInput = form.querySelector(
+      'input[name="ice"]:checked, input[name="ice"][type="hidden"]'
+    );
+    const ice = iceInput ? iceInput.value : "No ice";
+    const quantity = clampQuantity(quantityInput.value);
+    quantityInput.value = String(quantity);
+
+    addToCart(product, { size, ice, sugar, quantity });
+    feedback.textContent = `${product.name} added to your bag.`;
   });
+
+  details.replaceChildren(
+    photo,
+    el(
+      "section",
+      { className: "drink-config", "aria-labelledby": "drinkName" },
+      el("p", { className: "products-eyebrow" }, getAdminCategoryLabel(product.category)),
+      el("h1", { id: "drinkName" }, product.name),
+      el("p", { className: "drink-description" }, product.description || "Made fresh daily."),
+      priceDisplay,
+      form
+    )
+  );
+
+  bindBagSync();
 }
 
-function getAdminCategoryLabel(categoryValue) {
-  let i;
-  for (i = 0; i < adminCategories.length; i++) {
-    if (adminCategories[i].value === categoryValue) {
-      return adminCategories[i].label;
-    }
+function initAdminProducts() {
+  const rows = document.getElementById("adminProductRows");
+  const searchInput = document.getElementById("adminProductSearch");
+  const categoryFilter = document.getElementById("adminCategoryFilter");
+  const statusFilter = document.getElementById("adminStatusFilter");
+  const emptyMessage = document.getElementById("adminProductEmpty");
+  if (!rows || !searchInput || !categoryFilter || !statusFilter) return;
+
+  categoryFilter.replaceChildren(
+    el("option", { value: "all" }, "All categories"),
+    ...ADMIN_CATEGORIES.map((cat) => el("option", { value: cat.value }, cat.label))
+  );
+
+  function render() {
+    const products = readStore("products");
+    const filtered = filterProducts(products, {
+      query: searchInput.value,
+      category: categoryFilter.value,
+      status: statusFilter.value
+    });
+
+    rows.replaceChildren();
+    if (emptyMessage) emptyMessage.hidden = filtered.length > 0;
+
+    filtered.forEach((product) => {
+      const imageUrl = resolveAssetUrl(product.image, 2);
+      const isActive = product.active !== false;
+
+      const thumb = el(
+        "span",
+        { className: "admin-product-thumb" },
+        imageUrl
+          ? el("img", { src: imageUrl, alt: "", loading: "lazy" })
+          : el("span", { "aria-hidden": "true" }, "TUBE")
+      );
+
+      const tr = el(
+        "tr",
+        {},
+        el(
+          "td",
+          {},
+          el(
+            "div",
+            { className: "admin-product-cell" },
+            thumb,
+            el(
+              "span",
+              {},
+              el("strong", { className: "admin-product-name" }, product.name),
+              el("small", { className: "admin-product-description" }, product.description || "")
+            )
+          )
+        ),
+        el("td", {}, getAdminCategoryLabel(product.category)),
+        el("td", {}, formatCents(product.priceCents)),
+        el(
+          "td",
+          {},
+          el(
+            "span",
+            { className: `status-pill ${isActive ? "status-completed" : "is-hidden"}` },
+            isActive ? "Active" : "Hidden"
+          )
+        ),
+        el(
+          "td",
+          {},
+          el(
+            "a",
+            {
+              className: "admin-table-action",
+              href: `product-form.html?id=${encodeURIComponent(product.id)}`,
+              "aria-label": `Edit ${product.name}`
+            },
+            "Edit"
+          )
+        )
+      );
+
+      rows.appendChild(tr);
+    });
   }
-  return "Uncategorized";
+
+  searchInput.addEventListener("input", render);
+  categoryFilter.addEventListener("change", render);
+  statusFilter.addEventListener("change", render);
+  render();
 }
 
-function showAdminProducts() {
-  const products = getProducts();
-  const rows = document.querySelector("#adminProductRows");
-  const searchInput = document.querySelector("#adminProductSearch");
-  const categoryFilter = document.querySelector("#adminCategoryFilter");
-  const statusFilter = document.querySelector("#adminStatusFilter");
-  const emptyMessage = document.querySelector("#adminProductEmpty");
+function initAdminProductForm() {
+  const form = document.getElementById("adminProductForm");
+  if (!form) return;
 
-  let categoryOptions = '<option value="all">All categories</option>';
-  let i;
-  for (i = 0; i < adminCategories.length; i++) {
-    categoryOptions += '<option value="' + adminCategories[i].value + '">' + adminCategories[i].label + '</option>';
-  }
-  categoryFilter.innerHTML = categoryOptions;
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get("id") || "";
+  const removeId = params.get("remove") || "";
+  const products = readStore("products");
+  const existingIndex = productId ? products.findIndex((p) => p.id === productId) : -1;
+  const existingProduct = existingIndex >= 0 ? products[existingIndex] : null;
+  const productToRemove = removeId ? products.find((p) => p.id === removeId) : null;
 
-  function renderRows() {
-    const searchText = searchInput.value.trim().toLowerCase();
-    let rowsHtml = "";
-    let visibleCount = 0;
-    let i;
-
-    for (i = 0; i < products.length; i++) {
-      const product = products[i];
-      const name = product.name.toLowerCase();
-      const description = String(product.description || "").toLowerCase();
-      const matchesText = name.indexOf(searchText) !== -1 || description.indexOf(searchText) !== -1;
-      let matchesCategory = true;
-      if (categoryFilter.value !== "all" && product.category !== categoryFilter.value) {
-        matchesCategory = false;
-      }
-      let matchesStatus = true;
-      if (statusFilter.value === "active" && product.active === false) {
-        matchesStatus = false;
-      }
-      if (statusFilter.value === "hidden" && product.active !== false) {
-        matchesStatus = false;
-      }
-
-      if (matchesText && matchesCategory && matchesStatus) {
-        visibleCount = visibleCount + 1;
-        const image = getImageUrl(product.image || "");
-        let thumbnail = '<span aria-hidden="true">☕</span>';
-        if (image !== "") {
-          thumbnail = '<img src="' + escapeHTML(image) + '" alt="" loading="lazy">';
-        }
-        const visibility = product.active === false ? "Hidden" : "Active";
-        let visibilityClass = "admin-status-pill";
-        if (product.active === false) {
-          visibilityClass = visibilityClass + " is-hidden";
-        }
-        rowsHtml += '<tr><td><div class="admin-product-cell"><span class="admin-product-thumb">' + thumbnail + '</span><span>';
-        rowsHtml += '<strong class="admin-product-name">' + escapeHTML(product.name) + '</strong>';
-        rowsHtml += '<small class="admin-product-description">' + escapeHTML(product.description || "") + '</small></span></div></td>';
-        rowsHtml += '<td>' + escapeHTML(getAdminCategoryLabel(product.category)) + '</td>';
-        rowsHtml += '<td>' + formatPrice(product.priceCents) + '</td>';
-        rowsHtml += '<td><span class="' + visibilityClass + '">' + visibility + '</span></td>';
-        rowsHtml += '<td><a class="admin-edit-link" href="product-form.html?id=' + product.id + '" aria-label="Edit ' + escapeHTML(product.name) + '">✎</a></td></tr>';
-      }
-    }
-    rows.innerHTML = rowsHtml;
-    emptyMessage.hidden = visibleCount > 0;
-  }
-
-  searchInput.addEventListener("input", renderRows);
-  categoryFilter.addEventListener("change", renderRows);
-  statusFilter.addEventListener("change", renderRows);
-  renderRows();
-}
-
-function showAdminProductForm() {
-  const productId = getQueryValue("id");
-  const removeId = getQueryValue("remove");
-  const products = getProducts();
-  let existingProduct = null;
-  let productToRemove = null;
-  let existingIndex = -1;
-  let i;
-
-  for (i = 0; i < products.length; i++) {
-    if (products[i].id === productId) {
-      existingProduct = products[i];
-      existingIndex = i;
-    }
-    if (products[i].id === removeId) {
-      productToRemove = products[i];
-    }
-  }
-
-  const form = document.querySelector("#adminProductForm");
-  const layout = document.querySelector("#adminProductFormLayout");
-  const removePanel = document.querySelector("#removeConfirmation");
-  const errorMessage = document.querySelector("#adminProductFormError");
-  const nameInput = document.querySelector("#productName");
-  const categoryInput = document.querySelector("#productCategory");
-  const priceInput = document.querySelector("#productPrice");
-  const descriptionInput = document.querySelector("#productDescription");
-  const visibilityInput = document.querySelector("#productVisibility");
-  const imagePathInput = document.querySelector("#productImagePath");
-  const photoPreview = document.querySelector("#productPhotoPreview");
-  const photoNote = document.querySelector("#productPhotoNote");
-  const removeLink = document.querySelector("#removeProductLink");
-  const pageTitle = document.querySelector("#adminProductFormTitle");
-  const breadcrumb = document.querySelector("#adminProductBreadcrumb");
+  const layout = document.getElementById("adminProductFormLayout");
+  const removePanel = document.getElementById("removeConfirmation");
+  const errorMessage = document.getElementById("adminProductFormError");
+  const nameInput = document.getElementById("productName");
+  const categoryInput = document.getElementById("productCategory");
+  const priceInput = document.getElementById("productPrice");
+  const descriptionInput = document.getElementById("productDescription");
+  const visibilityInput = document.getElementById("productVisibility");
+  const imagePathInput = document.getElementById("productImagePath");
+  const photoPreview = document.getElementById("productPhotoPreview");
+  const photoNote = document.getElementById("productPhotoNote");
+  const removeLink = document.getElementById("removeProductLink");
+  const pageTitle = document.getElementById("adminProductFormTitle");
+  const breadcrumb = document.getElementById("adminProductBreadcrumb");
 
   function showPhoto(imagePath) {
-    photoPreview.innerHTML = "";
-    if (imagePath === "") {
-      const message = document.createElement("span");
-      message.textContent = "Choose a product photo.";
-      photoPreview.appendChild(message);
+    if (!photoPreview) return;
+    photoPreview.replaceChildren();
+    const url = resolveAssetUrl(imagePath, 2);
+    if (!url) {
+      photoPreview.appendChild(el("span", {}, "Choose a product photo."));
       return;
     }
-    const photo = document.createElement("img");
-    photo.src = getImageUrl(imagePath);
-    photo.alt = "Product photo preview";
-    photoPreview.appendChild(photo);
+    photoPreview.appendChild(el("img", { src: url, alt: "Product photo preview" }));
   }
 
-  if (removeId !== "") {
-    layout.hidden = true;
-    removePanel.hidden = false;
-    if (productToRemove === null) {
-      document.querySelector("#removeProductName").textContent = "This product no longer exists.";
-      document.querySelector("#confirmRemoveProduct").hidden = true;
+  if (removeId) {
+    if (layout) layout.hidden = true;
+    if (removePanel) removePanel.hidden = false;
+    const removeName = document.getElementById("removeProductName");
+    const confirmBtn = document.getElementById("confirmRemoveProduct");
+    const cancelLink = document.getElementById("cancelRemoveProduct");
+
+    if (!productToRemove) {
+      if (removeName) removeName.textContent = "This product no longer exists.";
+      if (confirmBtn) confirmBtn.hidden = true;
       return;
     }
-    pageTitle.textContent = "Remove product?";
-    breadcrumb.textContent = "Remove product";
-    document.querySelector("#removeProductName").textContent = productToRemove.name;
-    document.querySelector("#cancelRemoveProduct").href = "product-form.html?id=" + productToRemove.id;
-    document.querySelector("#confirmRemoveProduct").addEventListener("click", function () {
-      const remainingProducts = [];
-      let i;
-      for (i = 0; i < products.length; i++) {
-        if (products[i].id !== productToRemove.id) {
-          remainingProducts.push(products[i]);
-        }
-      }
-      writeStore("products", remainingProducts);
+
+    if (pageTitle) pageTitle.textContent = "Remove product?";
+    if (breadcrumb) breadcrumb.textContent = "Remove product";
+    if (removeName) removeName.textContent = productToRemove.name;
+    if (cancelLink) {
+      cancelLink.href = `product-form.html?id=${encodeURIComponent(productToRemove.id)}`;
+    }
+    confirmBtn?.addEventListener("click", () => {
+      const remaining = products.filter((p) => p.id !== productToRemove.id);
+      writeStore("products", remaining);
       window.location.href = "products.html";
     });
     return;
   }
 
-  if (productId !== "" && existingProduct === null) {
-    errorMessage.textContent = "That product could not be found. Return to the product list and try again.";
-    form.querySelector("button[type='submit']").disabled = true;
+  if (productId && !existingProduct) {
+    errorMessage.textContent = "That product could not be found. Return to the product list.";
+    form.querySelector('button[type="submit"]').disabled = true;
     return;
   }
 
-  if (existingProduct !== null) {
-    pageTitle.textContent = "Edit product";
-    breadcrumb.textContent = "Edit product";
-    document.querySelector("#adminProductFormDescription").textContent = "Update this drink and its menu visibility.";
+  if (existingProduct) {
+    if (pageTitle) pageTitle.textContent = "Edit product";
+    if (breadcrumb) breadcrumb.textContent = "Edit product";
+    const descEl = document.getElementById("adminProductFormDescription");
+    if (descEl) descEl.textContent = "Update this drink and its menu visibility.";
     nameInput.value = existingProduct.name;
     categoryInput.value = existingProduct.category;
     priceInput.value = (Number(existingProduct.priceCents) / 100).toFixed(2);
-    descriptionInput.value = existingProduct.description;
+    descriptionInput.value = existingProduct.description || "";
     visibilityInput.value = existingProduct.active === false ? "hidden" : "active";
     imagePathInput.value = existingProduct.image || "";
-    removeLink.hidden = false;
-    removeLink.href = "product-form.html?remove=" + existingProduct.id;
+    if (removeLink) {
+      removeLink.hidden = false;
+      removeLink.href = `product-form.html?remove=${encodeURIComponent(existingProduct.id)}`;
+    }
     showPhoto(imagePathInput.value);
   }
 
-  imagePathInput.addEventListener("input", function () {
-    showPhoto(imagePathInput.value.trim());
-    photoNote.textContent = "Use a path from the assets folder.";
+  imagePathInput?.addEventListener("input", () => {
+    showPhoto(imagePathInput.value);
+    if (photoNote) photoNote.textContent = "Use a path from the assets folder.";
   });
 
-  form.addEventListener("submit", function (event) {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     errorMessage.textContent = "";
+
     const name = nameInput.value.trim();
     const category = categoryInput.value;
     const description = descriptionInput.value.trim();
     const price = Number(priceInput.value);
     const priceCents = Math.round(price * 100);
 
-    if (name === "" || category === "" || description === "" || isNaN(price) || priceCents < 1 || priceCents > 99999) {
-      errorMessage.textContent = "Enter a name, category, description, and a price from $0.01 to $999.99.";
+    if (
+      !name ||
+      !category ||
+      !description ||
+      !Number.isFinite(price) ||
+      priceCents < 1 ||
+      priceCents > 99999
+    ) {
+      errorMessage.textContent =
+        "Enter a name, category, description, and a price from $0.01 to $999.99.";
       return;
     }
 
-    let productIdToSave = "";
-    if (existingProduct !== null) {
-      productIdToSave = existingProduct.id;
-    } else {
-      productIdToSave = makeUniqueId("product-", products);
-    }
-
-    const productToSave = {
-      id: productIdToSave,
-      name: name,
-      description: description,
-      category: category,
-      priceCents: priceCents,
+    const updatedFields = {
+      id: existingProduct ? existingProduct.id : makeUniqueId("product-", products),
+      name,
+      description,
+      category,
+      priceCents,
       image: imagePathInput.value.trim(),
       active: visibilityInput.value === "active"
     };
 
-    if (existingProduct !== null) {
-      products[existingIndex] = productToSave;
+    // Preserve extra fields like featured and temperature when editing an existing drink.
+    if (existingProduct) {
+      products[existingIndex] = { ...existingProduct, ...updatedFields };
     } else {
-      products.push(productToSave);
+      products.push(updatedFields);
     }
 
     writeStore("products", products);
@@ -939,17 +657,10 @@ function showAdminProductForm() {
   });
 }
 
-if (page === "menu") {
-  showMenu();
-  updateCartCount();
-}
-if (page === "drink") {
-  showDrink();
-  updateCartCount();
-}
-if (page === "admin-products") {
-  showAdminProducts();
-}
-if (page === "admin-product-form") {
-  showAdminProductForm();
+if (typeof document !== "undefined") {
+  const page = document.body?.dataset.page;
+  if (page === "menu") initMenu();
+  else if (page === "drink") initDrink();
+  else if (page === "admin-products") initAdminProducts();
+  else if (page === "admin-product-form") initAdminProductForm();
 }

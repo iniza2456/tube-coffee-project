@@ -1,71 +1,181 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Add or edit a TUBE Coffee drink.">
-  <title>Product | TUBE Coffee Staff</title>
-  <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/products.css">
-  <script type="module" src="../../js/products.js"></script>
-</head>
-<body class="admin-product-form-page" data-page="admin-product-form">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-content">
-      <a class="site-name" href="../../cutomer/index.html">TUBE Coffee</a>
-      <nav class="site-nav" aria-label="Staff navigation">
-        <a href="../index.html">Dashboard</a>
-        <a href="products.html" aria-current="page">Products</a>
-        <a href="coupons.html">Coupons</a>
-        <a href="orders.html">Orders</a>
-      </nav>
-    </div>
-  </header>
-  <main class="container page admin-content" id="main">
-        <p class="admin-breadcrumb"><a href="products.html">Products</a> &gt; <strong id="adminProductBreadcrumb">New product</strong></p>
-        <div class="admin-page-heading admin-form-heading">
-          <div><h1 id="adminProductFormTitle">New product</h1><p id="adminProductFormDescription">Add a drink to the storefront menu.</p></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Add or edit a TUBE Coffee drink." />
+    <title>Product | TUBE Coffee Staff</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="../../css/products.css" />
+    <script type="module" src="../../js/products.js"></script>
+  </head>
+  <body data-page="admin-product-form">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="admin-shell">
+      <aside class="admin-sidebar" aria-label="Staff sidebar">
+        <a class="admin-brand" href="../../cutomer/index.html">
+          <span class="admin-brand-text">
+            <strong>TUBE COFFEE</strong>
+          </span>
+        </a>
+
+        <p class="admin-nav-label">Store management</p>
+        <nav class="admin-nav" aria-label="Staff navigation">
+          <a href="../index.html">Overview</a>
+          <a href="products.html" aria-current="page">Products</a>
+          <a href="coupons.html">Coupons</a>
+          <a href="orders.html">Orders</a>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+          <a class="admin-btn-outline" href="../../cutomer/index.html">Open storefront</a>
+          <a class="admin-exit-link" href="../../cutomer/index.html">Exit demo</a>
         </div>
-        <div class="admin-form-layout" id="adminProductFormLayout">
-          <form class="admin-product-form" id="adminProductForm" novalidate>
-            <label class="admin-field" for="productName">Drink name<input id="productName" name="name" type="text" maxlength="80" placeholder="Enter drink name" required></label>
-            <div class="admin-form-row">
-              <label class="admin-field" for="productCategory">Category
-                <select id="productCategory" name="category" required>
-                  <option value="" disabled selected>Select a category</option>
-                  <option value="coffee">Coffee</option><option value="matcha">Matcha</option><option value="tea">Tea</option>
-                  <option value="fruit-drinks">Fruit drinks</option><option value="yogurt">Yogurt</option><option value="special-drinks">Special drinks</option>
-                  <option value="iced-coffee">Iced Coffee</option><option value="hot-coffee">Hot Coffee &amp; Drinks</option>
-                  <option value="milk-tea-juice-soda">Milk, Tea, Juice &amp; Soda</option><option value="frappes">Frappes</option><option value="non-coffee">Non-coffee</option>
+      </aside>
+
+      <div class="admin-main-wrap">
+        <header class="admin-topbar">
+          <p class="admin-breadcrumb">
+            <a href="products.html">Products</a> /
+            <strong id="adminProductBreadcrumb">New product</strong>
+          </p>
+          <span class="admin-location-pill">BKK1 / Phnom Penh</span>
+        </header>
+
+        <main class="admin-main" id="main">
+          <a class="admin-back-link" href="products.html">&lt; Back to products</a>
+
+          <div class="admin-page-heading">
+            <div>
+              <h1 id="adminProductFormTitle">New product</h1>
+              <p id="adminProductFormDescription">Add a drink to the storefront menu.</p>
+            </div>
+          </div>
+
+          <div class="admin-form-layout" id="adminProductFormLayout">
+            <form class="admin-product-form" id="adminProductForm" novalidate>
+              <label class="admin-field" for="productName">
+                Drink name
+                <input
+                  id="productName"
+                  name="name"
+                  type="text"
+                  maxlength="80"
+                  placeholder="Enter drink name"
+                  required
+                />
+              </label>
+
+              <div class="admin-form-row">
+                <label class="admin-field" for="productCategory">
+                  Category
+                  <select id="productCategory" name="category" required>
+                    <option value="" disabled selected>Select a category</option>
+                    <option value="iced-coffee">Iced Coffee</option>
+                    <option value="hot-coffee">Hot Coffee &amp; Drinks</option>
+                    <option value="milk-tea-juice-soda">Milk, Tea, Juice &amp; Soda</option>
+                    <option value="frappes">Frappes</option>
+                    <option value="coffee">Coffee</option>
+                    <option value="matcha">Matcha</option>
+                    <option value="tea">Tea</option>
+                    <option value="fruit-drinks">Fruit drinks</option>
+                    <option value="yogurt">Yogurt</option>
+                    <option value="special-drinks">Special drinks</option>
+                    <option value="non-coffee">Non-coffee</option>
+                  </select>
+                </label>
+
+                <label class="admin-field" for="productPrice">
+                  Price (USD)
+                  <input
+                    id="productPrice"
+                    name="price"
+                    type="number"
+                    min="0.01"
+                    max="999.99"
+                    step="0.01"
+                    placeholder="0.00"
+                    inputmode="decimal"
+                    required
+                  />
+                </label>
+              </div>
+
+              <label class="admin-field" for="productDescription">
+                Description
+                <textarea
+                  id="productDescription"
+                  name="description"
+                  rows="3"
+                  maxlength="240"
+                  placeholder="Describe the drink"
+                  required
+                ></textarea>
+              </label>
+
+              <label class="admin-field" for="productVisibility">
+                Visibility
+                <select id="productVisibility" name="visibility">
+                  <option value="active">Active</option>
+                  <option value="hidden">Hidden</option>
                 </select>
               </label>
-              <label class="admin-field" for="productPrice">Price (USD)<input id="productPrice" name="price" type="number" min="0.01" max="999.99" step="0.01" placeholder="0.00" inputmode="decimal" required></label>
+
+              <p class="admin-form-error" id="adminProductFormError" role="alert"></p>
+
+              <div class="admin-form-actions">
+                <button class="admin-primary-button" type="submit">Save product</button>
+                <a class="admin-secondary-button" href="products.html">Cancel</a>
+                <a class="admin-danger-link" id="removeProductLink" href="#" hidden>
+                  Remove product
+                </a>
+              </div>
+            </form>
+
+            <section class="admin-photo-panel" aria-labelledby="productPhotoHeading">
+              <h2 id="productPhotoHeading">Product image</h2>
+              <div class="admin-photo-preview" id="productPhotoPreview">
+                <span>Choose a product photo.</span>
+              </div>
+              <label class="admin-field admin-image-path-field" for="productImagePath">
+                Image path
+                <input
+                  id="productImagePath"
+                  type="text"
+                  placeholder="assets/Iced-Latte.jpeg"
+                  autocomplete="off"
+                />
+              </label>
+              <p class="admin-photo-note" id="productPhotoNote">
+                Enter a path from the assets folder.
+              </p>
+            </section>
+          </div>
+
+          <section class="admin-remove-confirm" id="removeConfirmation" hidden>
+            <h2>Remove product?</h2>
+            <p>
+              Remove <strong id="removeProductName"></strong> from the storefront menu and product
+              list?
+            </p>
+            <div class="admin-form-actions">
+              <button class="admin-danger-button" id="confirmRemoveProduct" type="button">
+                Remove product
+              </button>
+              <a class="admin-secondary-button" id="cancelRemoveProduct" href="products.html">
+                Cancel
+              </a>
             </div>
-            <label class="admin-field" for="productDescription">Description<textarea id="productDescription" name="description" rows="3" maxlength="240" placeholder="Describe the drink" required></textarea></label>
-            <label class="admin-field" for="productVisibility">Visibility<select id="productVisibility" name="visibility"><option value="active">Active</option><option value="hidden">Hidden</option></select></label>
-            <p class="admin-form-error" id="adminProductFormError" role="alert"></p>
-            <div class="admin-form-actions"><button class="admin-primary-button" type="submit">Save product</button><a class="admin-secondary-button" href="products.html">Cancel</a><a class="admin-danger-link" id="removeProductLink" href="#" hidden>Remove product</a></div>
-          </form>
-          <section class="admin-photo-panel" aria-labelledby="productPhotoHeading">
-            <h2 id="productPhotoHeading">Product image</h2>
-            <div class="admin-photo-preview" id="productPhotoPreview"><span>Choose a product photo.</span></div>
-            <label class="admin-field admin-image-path-field" for="productImagePath">Image path
-              <input id="productImagePath" type="text" placeholder="assets/Iced-Latte.jpeg" autocomplete="off">
-            </label>
-            <p class="admin-photo-note" id="productPhotoNote">Enter a path from the assets folder.</p>
           </section>
-        </div>
-        <section class="admin-remove-confirm" id="removeConfirmation" hidden>
-          <span class="admin-remove-icon" aria-hidden="true">▣</span>
-          <h2>Remove product?</h2>
-          <p>Remove <strong id="removeProductName"></strong> from the storefront menu and product list?</p>
-          <p class="admin-form-error" id="removeProductError" role="alert"></p>
-          <div class="admin-form-actions"><button class="admin-danger-button" id="confirmRemoveProduct" type="button">Remove product</button><a class="admin-secondary-button" id="cancelRemoveProduct" href="products.html">Cancel</a></div>
-        </section>
-  </main>
-  <footer class="container site-footer">
-    <a href="../../cutomer/index.html">Return to the storefront</a>
-  </footer>
-</body>
+        </main>
+      </div>
+    </div>
+  </body>
 </html>

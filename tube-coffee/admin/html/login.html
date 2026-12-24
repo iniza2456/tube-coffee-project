@@ -1,51 +1,73 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Staff sign-in | TUBE Coffee</title>
-  <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/home.css">
-  <script type="module" src="../../js/home.js"></script>
-</head>
-<body data-page="admin-login">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="login-topbar">
-    <div class="login-topbar-inner">
-      <a class="admin-brand" href="../../cutomer/index.html">
-        <span class="admin-brand-text">
-          <strong>TUBE COFFEE</strong>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Staff sign-in | TUBE Coffee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <script type="module" src="../../js/home.js"></script>
+  </head>
+  <body data-page="admin-login">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="login-topbar">
+      <div class="login-topbar-inner">
+        <a class="admin-brand" href="../../cutomer/index.html">
+          <span class="admin-brand-text">
+            <strong>TUBE COFFEE</strong>
           </span>
-      </a>
-      <a class="login-storefront-btn" href="../../cutomer/index.html">Storefront</a>
-    </div>
-  </header>
-
-  <main class="login-main" id="main">
-    <section class="login-grid" aria-label="Staff sign-in">
-      <div class="login-media">
-        <img src="../../assets/Tube-alldrinks.jpg" alt="TUBE Coffee drinks">
+        </a>
+        <a class="login-storefront-btn" href="../../cutomer/index.html">Storefront</a>
       </div>
+    </header>
 
-      <div class="login-card">
-        <div class="login-lock-badge" aria-hidden="true">🔒</div>
-        <h1>Staff access</h1>
-        <p class="login-subtitle">Enter the demo workspace to manage drinks, coupons and pickup orders.</p>
+    <main class="login-main" id="main">
+      <section class="login-grid" aria-label="Staff sign-in">
+        <div class="login-media">
+          <img src="../../assets/Tube-alldrinks.jpg" alt="TUBE Coffee drinks" />
+        </div>
 
-        <form class="login-form" action="../index.html" method="get">
-          <label for="demoEmail">Demo email</label>
-          <input id="demoEmail" name="email" type="email" value="staff@example.com" required>
+        <div class="login-card">
+          <div class="login-lock-badge" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+          </div>
+          <h1>Staff access</h1>
+          <p class="login-subtitle">
+            Enter the demo workspace to manage drinks, coupons, and pickup orders.
+          </p>
 
-          <label for="demoPasscode">Demo passcode</label>
-          <input id="demoPasscode" name="passcode" type="password" value="••••••••" required>
+          <form class="login-form" action="../index.html" method="get">
+            <label for="demoEmail">Demo email</label>
+            <input id="demoEmail" name="email" type="email" value="staff@example.com" required />
 
-          <button class="login-submit-btn" type="submit">Enter demo workspace</button>
-        </form>
+            <label for="demoPasscode">Demo passcode</label>
+            <input id="demoPasscode" name="passcode" type="password" value="demo1234" required />
 
-        <p class="login-note">This preview uses sample data.</p>
-      </div>
-    </section>
-  </main>
-</body>
+            <button class="login-submit-btn" type="submit">Enter demo workspace</button>
+          </form>
+
+          <p class="login-note">This preview uses sample data stored locally in your browser.</p>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>
-
