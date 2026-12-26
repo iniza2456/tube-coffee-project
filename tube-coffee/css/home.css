@@ -208,7 +208,7 @@ body[data-page="index"] .hero-panel {
 
 .drink-actions {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 8px;
   margin-top: auto;
 }
@@ -216,12 +216,16 @@ body[data-page="index"] .hero-panel {
 .btn-detail,
 .btn-cart {
   flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 10px 14px;
+  padding: 10px 8px;
   border-radius: 999px;
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
   text-decoration: none;
   transition:

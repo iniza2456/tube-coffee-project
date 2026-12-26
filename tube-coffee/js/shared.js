@@ -26,11 +26,15 @@ export function resolveAssetUrl(imagePath, pageDepth) {
   return `${"../".repeat(depth)}${normalized}`;
 }
 
-export function getCartCount(cart = readStore("cart")) {
+export function getCartCount(cart = readStore("cart"), products = readStore("products")) {
   const items = Array.isArray(cart?.items) ? cart.items : [];
+  const productList = Array.isArray(products) ? products : null;
   return items.reduce((sum, item) => {
     const qty = Math.floor(Number(item.quantity));
-    return Number.isFinite(qty) && qty > 0 ? sum + qty : sum;
+    if (!Number.isFinite(qty) || qty <= 0) return sum;
+    const product = productList ? productList.find((p) => p.id === item.productId) : null;
+    if (product && product.active === false) return sum;
+    return sum + qty;
   }, 0);
 }
 
@@ -48,7 +52,7 @@ export function bindBagSync() {
   updateBagCount();
   window.addEventListener("pageshow", () => updateBagCount());
   window.addEventListener("storage", (event) => {
-    if (event.key === "tube-coffee:cart") {
+    if (event.key === "tube-coffee:cart" || event.key === "tube-coffee:products") {
       updateBagCount();
     }
   });

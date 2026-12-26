@@ -105,6 +105,22 @@ describe("shared.js", () => {
     assert.equal(cart.items[2].ice, "No ice");
     assert.equal(getCartCount(cart), 5);
   });
+
+  it("excludes hidden products from getCartCount so header matches cart totals", () => {
+    const products = [
+      { id: "iced-latte", name: "Iced Latte", priceCents: 250, active: false },
+      { id: "espresso", name: "Espresso", priceCents: 200, active: true }
+    ];
+    const cart = {
+      items: [
+        { id: "1", productId: "iced-latte", name: "Iced Latte", unitPriceCents: 250, quantity: 2 },
+        { id: "2", productId: "espresso", name: "Espresso", unitPriceCents: 200, quantity: 1 }
+      ],
+      couponCode: null
+    };
+    assert.equal(getCartCount(cart, products), 1);
+    assert.equal(getCartTotals(cart, [], products).itemCount, 1);
+  });
 });
 
 describe("cart-coupons.js getCartTotals", () => {

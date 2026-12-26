@@ -189,6 +189,15 @@ function initCheckout() {
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) renderSummary(getCurrentPricing());
   });
+  window.addEventListener("storage", (event) => {
+    if (
+      event.key === "tube-coffee:cart" ||
+      event.key === "tube-coffee:coupons" ||
+      event.key === "tube-coffee:products"
+    ) {
+      renderSummary(getCurrentPricing());
+    }
+  });
 }
 
 function initPayment() {

@@ -160,11 +160,13 @@ function initCart() {
 
   function updateItemQuantity(itemId, delta) {
     const cart = readStore("cart");
+    if (!Array.isArray(cart.items)) return;
     const target = cart.items.find((item) => (item.id || item.productId) === itemId);
     if (!target) return;
     const nextQty = Math.floor(Number(target.quantity)) + delta;
     if (nextQty <= 0) {
       cart.items = cart.items.filter((item) => (item.id || item.productId) !== itemId);
+      if (cart.items.length === 0) cart.couponCode = null;
     } else {
       target.quantity = Math.min(20, nextQty);
     }
@@ -174,7 +176,9 @@ function initCart() {
 
   function removeItem(itemId) {
     const cart = readStore("cart");
+    if (!Array.isArray(cart.items)) return;
     cart.items = cart.items.filter((item) => (item.id || item.productId) !== itemId);
+    if (cart.items.length === 0) cart.couponCode = null;
     writeStore("cart", cart);
     render();
   }
@@ -305,7 +309,11 @@ function initCart() {
   render();
   bindBagSync();
   window.addEventListener("storage", (event) => {
-    if (event.key === "tube-coffee:cart" || event.key === "tube-coffee:coupons") {
+    if (
+      event.key === "tube-coffee:cart" ||
+      event.key === "tube-coffee:coupons" ||
+      event.key === "tube-coffee:products"
+    ) {
       render();
     }
   });
@@ -462,7 +470,7 @@ function initAdminCouponForm() {
       errorEl.textContent = "Enter a discount amount greater than 0.";
       return;
     }
-    if (type === "percent" && rawAmount > 100) {
+    if (type === "percent" && (rawAmount < 1 || rawAmount > 100)) {
       errorEl.textContent = "Percentage discount must be between 1 and 100.";
       return;
     }

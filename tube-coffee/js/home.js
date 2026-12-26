@@ -34,6 +34,7 @@ function renderNewDrinks() {
         : el("span", { className: "drink-thumb-fallback", "aria-hidden": "true" }, "TUBE")
     );
 
+    let resetTimer = null;
     const addButton = el(
       "button",
       {
@@ -43,7 +44,8 @@ function renderNewDrinks() {
           addToCart(product);
           addButton.textContent = "Added";
           addButton.classList.add("is-added");
-          setTimeout(() => {
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
             addButton.textContent = "Add to cart";
             addButton.classList.remove("is-added");
           }, 1400);
@@ -148,11 +150,22 @@ function renderAdminDashboard() {
   });
 }
 
+function initAdminLogin() {
+  const form = document.querySelector(".login-form");
+  if (!form) return;
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    window.location.href = "../index.html";
+  });
+}
+
 if (typeof document !== "undefined") {
   const currentPage = document.body?.dataset.page;
   if (currentPage === "index") {
     initHome();
   } else if (currentPage === "admin-index") {
     renderAdminDashboard();
+  } else if (currentPage === "admin-login") {
+    initAdminLogin();
   }
 }

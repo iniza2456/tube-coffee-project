@@ -90,6 +90,7 @@ function buildProductCard(product) {
     ? el("img", { src: imageUrl, alt: product.name, loading: "lazy" })
     : el("span", { className: "product-image-placeholder", "aria-hidden": "true" }, "TUBE COFFEE");
 
+  let resetTimer = null;
   const addButton = el(
     "button",
     {
@@ -99,7 +100,8 @@ function buildProductCard(product) {
         addToCart(product);
         addButton.textContent = "Added";
         addButton.classList.add("is-added");
-        setTimeout(() => {
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
           addButton.textContent = "Add to cart";
           addButton.classList.remove("is-added");
         }, 1400);
@@ -152,6 +154,12 @@ function initMenu() {
   const requestedCategory = new URLSearchParams(window.location.search).get("category");
   let activeCategory = requestedCategory ? normalizeCategory(requestedCategory) : "all";
 
+  const availableCategories = MENU_CATEGORIES.filter((category) =>
+    category.id === "best-sellers"
+      ? products.some((p) => p.featured === true)
+      : products.some((p) => normalizeCategory(p.category) === category.id)
+  );
+
   function render() {
     const matching = filterProducts(products, { query: searchInput.value });
     const groups = MENU_CATEGORIES.map((category) => {
@@ -162,7 +170,7 @@ function initMenu() {
       return { ...category, items };
     }).filter((group) => group.items.length > 0);
 
-    // Build category filter pills.
+    // Keep all populated categories visible so the active filter pill never disappears while searching.
     filterContainer.replaceChildren();
     const makePill = (id, label) =>
       el(
@@ -179,13 +187,10 @@ function initMenu() {
       );
 
     filterContainer.appendChild(makePill("all", "All drinks"));
-    groups.forEach((group) => filterContainer.appendChild(makePill(group.id, group.label)));
+    availableCategories.forEach((cat) => filterContainer.appendChild(makePill(cat.id, cat.label)));
 
-    const visibleGroups =
+    const groupsToShow =
       activeCategory === "all" ? groups : groups.filter((group) => group.id === activeCategory);
-
-    // Fall back to all groups if the chosen category has no search matches.
-    const groupsToShow = visibleGroups.length > 0 ? visibleGroups : [];
 
     groupsContainer.replaceChildren();
     groupsToShow.forEach((group) => {
