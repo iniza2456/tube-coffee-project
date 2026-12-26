@@ -47,56 +47,8 @@
           <p class="status-subtitle" id="paymentSubtitle"></p>
 
           <div class="khqr-box" id="khqrPanel" hidden>
-            <div class="khqr-header">KHQR</div>
-            <div class="khqr-body">
-              <svg
-                class="khqr-code"
-                viewBox="0 0 120 120"
-                width="168"
-                height="168"
-                role="img"
-                aria-label="Simulated KHQR code for demo payment"
-              >
-                <rect width="120" height="120" fill="#ffffff" />
-                <rect x="8" y="8" width="32" height="32" fill="#1a1a1a" />
-                <rect x="14" y="14" width="20" height="20" fill="#ffffff" />
-                <rect x="18" y="18" width="12" height="12" fill="#1a1a1a" />
-                <rect x="80" y="8" width="32" height="32" fill="#1a1a1a" />
-                <rect x="86" y="14" width="20" height="20" fill="#ffffff" />
-                <rect x="90" y="18" width="12" height="12" fill="#1a1a1a" />
-                <rect x="8" y="80" width="32" height="32" fill="#1a1a1a" />
-                <rect x="14" y="86" width="20" height="20" fill="#ffffff" />
-                <rect x="18" y="90" width="12" height="12" fill="#1a1a1a" />
-                <rect x="48" y="10" width="8" height="8" fill="#1a1a1a" />
-                <rect x="62" y="10" width="8" height="8" fill="#1a1a1a" />
-                <rect x="52" y="24" width="14" height="8" fill="#1a1a1a" />
-                <rect x="48" y="48" width="24" height="24" rx="4" fill="#b43c2f" />
-                <text
-                  x="60"
-                  y="64"
-                  text-anchor="middle"
-                  fill="#ffffff"
-                  font-size="11"
-                  font-weight="700"
-                >
-                  $
-                </text>
-                <rect x="10" y="50" width="8" height="8" fill="#1a1a1a" />
-                <rect x="24" y="54" width="12" height="8" fill="#1a1a1a" />
-                <rect x="12" y="64" width="10" height="8" fill="#1a1a1a" />
-                <rect x="82" y="50" width="10" height="8" fill="#1a1a1a" />
-                <rect x="98" y="50" width="12" height="14" fill="#1a1a1a" />
-                <rect x="84" y="64" width="8" height="8" fill="#1a1a1a" />
-                <rect x="48" y="82" width="10" height="10" fill="#1a1a1a" />
-                <rect x="64" y="86" width="10" height="10" fill="#1a1a1a" />
-                <rect x="84" y="84" width="12" height="8" fill="#1a1a1a" />
-                <rect x="100" y="82" width="10" height="18" fill="#1a1a1a" />
-                <rect x="48" y="100" width="14" height="10" fill="#1a1a1a" />
-                <rect x="70" y="102" width="22" height="8" fill="#1a1a1a" />
-              </svg>
-              <p class="khqr-merchant">TUBE COFFEE / DEMO</p>
-              <p class="khqr-amount" id="khqrAmount">$0.00</p>
-            </div>
+            <img class="khqr-image" src="../../assets/aba-khqr.png" alt="ABA KHQR payment code" />
+            <p class="khqr-amount" id="khqrAmount">$0.00</p>
           </div>
 
           <div class="demo-panel" id="cashPanel" hidden>

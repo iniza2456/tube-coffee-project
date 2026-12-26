@@ -26,9 +26,9 @@ const PAYMENT_LABELS = {
     subtitle: "Pay at the counter when your order is ready."
   },
   khqr: {
-    title: "KHQR Demo",
-    badge: "KHQR / DEMO",
-    subtitle: "Simulated KHQR screen only. No real scan or transfer required."
+    title: "ABA KHQR",
+    badge: "ABA KHQR",
+    subtitle: "Scan the ABA KHQR code below with your banking app, then confirm your order."
   },
   card: {
     title: "Card Payment Demo",
